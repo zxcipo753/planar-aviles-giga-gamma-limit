@@ -3031,7 +3031,8 @@ $t$ of those of $Du$. The threshold is variational and domain dependent. This co
 Theorem~\ref{selectionthm}.\qed
 
 \section*{Scope of the companion checks}
-The proofs are analytic. The companion program checks identities for the fluxes,
+\subsection*{Symbolic and finite checks}
+The companion program checks identities for the fluxes,
 determinants, profiles, signed turns and height costs. It tests finite component counts
 on triangulated disks, including paired functions with four disjoint open vertex stars
 removed. Further checks concern the polygonal turning formula on affine examples,
@@ -3040,8 +3041,41 @@ strip factors in \e{x29}, the oriented tails in the proof of \e{x10} and the
 radial test in \sref{zero}. These tests do not certify the continuum compactness,
 covering, trace, gluing or recovery arguments.
 
+\subsection*{Formalization}
+Lean 4 verifies the dual variation estimate in Lemma~\ref{pair}, the chartwise fractional regularity criterion and the \(8/3\) wall cost, and gives conditional proofs of the admissibility criterion and the strong \(W^{1,1}\) envelope formula in Theorem~\ref{dirichlet} under explicit analytic hypotheses that include Sobolev trace results and, for the envelope formula, lower bounds, structure, density, boundary estimates and both BV and clamped collar recovery.
+The dual bound compares entropy productions on open sets using compactly supported
+$C^1$ tests. Identifying the resulting positive measures with the variations of the
+distributional divergences remains analytic. For unit traces with zero tangential
+component, the wall measure identity also requires measurability of $W_{\partial}$.
+
+The trace operator is abstract. The admissibility proof uses trace laws, extension of
+compatible jets and the embedding $W^{1,2}\subset L^4$. The envelope proof fixes $u$
+and uses local lift data. Its interior lower bound assumes eikonal closure and a
+bound on the total polynomial mass for sequences already converging to $u$.
+The collar hypothesis supplies diffuse competitors and is as strong as recovery
+for finite-cost eikonal states with locally BV gradient that agree with the
+distance in a collar.
+
+Under the fractional normal hypothesis \e{x1} in graph coordinates, we verified in Lean~4 the local lift and its almost-everywhere gradient limit, the uniform directional variation bound in \e{x31}, and the squared translation estimate \e{x32} with $r^{1/4}$ in place of $r^{1/12}$, together with dyadic summability of the normalized increments.
+On a bounded open set, Lipschitz charts suffice for the directional bound.
+The lift limit holds along chart curves. Patching assumes eventual differentiability
+along a common approach, and identification with the Sobolev trace remains analytic.
+For all small $r$ and $|h|\le r/16$, the direct proof of \e{x32} uses neither the
+localized determinant estimate \e{x28} nor the wall bound in \e{x31}. The separate
+graph wall estimate assumes an integral comparison with an almost-everywhere bound
+on the integrand.
+
+For BV gluing one supplies uniform convergence of the original potentials,
+decay of the integral error in the vector fields, a compact-set cost bound
+with nonnegative constant and compatible patches with area and cost bounds.
+Regularity is required at the selected indices. Lean proves the selection and
+the upper bound on total cost. The patch construction, identification of the
+jump measures and weak-star convergence remain analytic. Neither development
+proves Theorems~\ref{main}--\ref{selectionthm} in full.
+
+\hyphenation{formalization}
 \section*{Acknowledgments}
-AI assistance disclosure: Parts of the proof exploration, verification scripting, and manuscript editing were carried out with assistance from Antigravity and Codex. All mathematical claims, proofs, and verification artifacts were reviewed and are taken full responsibility for by the authors.
+AI assistance disclosure: Parts of the proof exploration, verification scripting, Lean 4 formalization, and manuscript editing were carried out with assistance from Antigravity and Codex. All mathematical claims, proofs, and verification artifacts were reviewed and are taken full responsibility for by the authors.
 
 \begin{thebibliography}{ADLM}
 \bibitem[ADLM]{ADLM}
