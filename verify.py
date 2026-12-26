@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Local symbolic identities and exact finite tests for PROOF.md.
+"""Symbolic and finite checks for the Aviles-Giga manuscript.
 
 Requires Python 3 and SymPy. No PDE theorem or infinite covering is
 certified here. A failed check raises even under python -O.
@@ -12,8 +12,8 @@ os.environ["MKL_NUM_THREADS"] = "1"
 os.environ["VECLIB_MAXIMUM_THREADS"] = "1"
 
 from fractions import Fraction as Q
-from itertools import combinations
-from math import ceil
+from itertools import combinations, product
+from math import atan2, ceil, fsum, pi
 import sympy as S
 
 
@@ -246,7 +246,7 @@ def strip_sources():
 
 
 def determinant_and_flatness():
-    """Sections 15-16. The flux columns use physical coordinates."""
+    """The flux columns use physical coordinates."""
     t, z = S.symbols("t z", real=True)
     x, y = S.symbols("x y", real=True)
     c, d = unit(t)
@@ -605,10 +605,9 @@ def coupled_holes():
 
 
 def boundary_caps():
-    x, R, k, C, t, z = S.symbols("x R k C t z", positive=True)
-    tbase = -k*R+k*x*x/R+C*R*R
-    zero(S.diff(tbase,R)+k+k*x*x/R**2-2*C*R, "cap coarea derivative")
-    zero(S.diff(2*S.sqrt(t),t)-1/S.sqrt(t), "grazing ray majorant")
+    x, R, k, sigma, z = S.symbols("x R k sigma z", positive=True)
+    tbase = (sigma-k)*R+k*x*x/R
+    zero(S.diff(tbase,R)+k+k*x*x/R**2-sigma, "cap coarea derivative")
     # For a lower parabola the reflection defect of a horizontal state
     # is at most twice the absolute slope. At the opposite edge angle
     # the inward normal must still have a positive component.
@@ -623,7 +622,159 @@ def boundary_caps():
         require(2*(2*k0) <= 4*k0, "horizontal reflection")
         for coord in (Q(0),Q(1,2),Q(3,4),Q(1)):
             require(-k0-k0*coord**2+k0/4 < -k0/2, "dilation margin")
-    print("PASS  free-boundary cap derivatives, grazing integral and 320 inflow tests")
+    print("PASS  free-boundary cap derivatives and 320 inflow tests")
+
+
+def clipping_and_translation():
+    t = S.symbols("t", real=True)
+    # Match the value and first two derivatives of the angular coefficient.
+    theta, a0, a1, a2 = S.symbols("theta a0 a1 a2", real=True)
+    b0 = -a1*S.cos(2*t)/4 + a2*S.sin(2*t)/8
+    b1 = -a1*S.sin(2*t)/4 - a2*S.cos(2*t)/8
+    angular = -2*b0*S.sin(2*theta) + 2*b1*S.cos(2*theta) + a0 + a2/4
+    for j, target in enumerate((a0, a1, a2)):
+        zero(S.trigsimp(S.diff(angular, theta, j).subs(theta, t)-target),
+             f"two polynomial productions, angular match of order {j}")
+    c, s = S.cos(t), S.sin(t)
+    p, perp = S.Matrix((c, s)), S.Matrix((-s, c))
+    q = S.Matrix((1, 0))
+    b = S.Function("b")(t)
+    Y = (1-c)*b
+    B = Y.diff(t)*p-Y*perp
+    for expr in B.diff(t)-(Y.diff(t, 2)+Y)*p:
+        zero(S.expand(expr), "angular entropy derivative")
+    zero(S.trigsimp(B.dot(q-p)+(1-c)**2*b.diff(t)),
+         "two-state entropy contraction")
+    w = S.symbols("w", real=True)
+    H = S.sqrt(1-w*w)+w*S.asin(w)
+    zero(H.diff(w)-S.asin(w), "convex free-edge integrand")
+    zero(H.diff(w, 2)-1/S.sqrt(1-w*w), "free-edge second derivative")
+    a, b, f1, f2, g1, g2 = S.symbols("a b f1 f2 g1 g2")
+    J = S.Matrix([[f1, f2], [g1, g2]])
+    R = S.Matrix([[0, -1], [1, 0]])
+    h = S.Matrix([a, b])
+    for expr in J*h-h*J.trace()-R*J.T*R*h:
+        zero(expr, "translation decomposition")
+    r, eps = S.symbols("r eps", positive=True)
+    # Radial test in the frame with n=(1,0).  slope stands for r L'(r).
+    w, tang, weight, slope = S.symbols("w tang weight slope", real=True)
+    U = S.Matrix([[1, -1], [1, 1]])/S.sqrt(2)
+    z = S.Matrix((w, tang))
+    ref = S.Matrix((-1, 0))
+    diff0 = phi(*z) - phi(*ref)
+    diff1 = U*(phi(*(U.T*z))-phi(*(U.T*ref)))
+    radial = (weight+slope)*diff0[0]+2*weight*diff1[1]
+    target = S.Rational(4, 3)*(weight*(1+w)**2*(2-w)+slope*(1+w**3))
+    zero(S.rem(S.expand(radial-target), tang**2+w**2-1, tang),
+         "radial test on the unit circle")
+    zero(target.subs({weight: 1, slope: 0})-(2-w)*(2+2*w)**2/3,
+         "disk fourth-power density")
+    zero(1+w**3-3*(1+w)/4-(1+w)*(w-S.Rational(1, 2))**2,
+         "logarithmic radial test")
+    zero(16*S.pi*r**2-3*r*(S.Rational(8, 3)*2*S.pi*r),
+         "reversed distance saturates the disk estimate")
+    core = 2*S.pi*r*(2/eps+(1-(r/eps)**2)**2/eps)
+    zero(S.integrate(core, (r, 0, eps))-7*S.pi*eps/3, "disk core energy")
+    zero(4*S.sqrt(2)/2*S.sqrt(2)**3/3-S.Rational(8, 3), "square walls")
+    print("PASS  angular matching and contraction, convexity, translation, radial tests, disk core and square")
+
+
+def fejer_and_traces():
+    count = 0
+    for j in range(-19, 20):
+        c, s = unit(Q(j, 7))
+        x, y = Q(1), Q(0)
+        u, v = Q(0), Q(0)
+        chord2 = (1-c)**2+s*s
+        for n in range(1, 36):
+            u, v = u+x, v+y
+            x, y = c*x-s*y, s*x+c*y
+            if n < 2:
+                continue
+            K = (u*u+v*v)/n
+            require(chord2*K == ((1-x)**2+y*y)/n, "Fejer kernel identity")
+            prod = -(1-c)**2*Q(4, 3)*(K-1)
+            hi = chord2**2/3
+            require(hi-4*chord2/(3*n) <= prod <= hi,
+                    "two-sided clipping inequalities")
+            count += 1
+    require(count == 1326, "Fejer sample count")
+    for j in range(-100, 101):
+        ny, nx = unit(Q(j, 101))
+        nu = (nx, ny)
+        slope = -nx/ny
+        length = 1/ny
+        require(length**2 == 1+slope**2, "surface factor")
+        q0 = (slope/length, -1/length)
+        diff = tuple(a-b for a,b in zip(q0,nu))
+        width = Q(1, 2)*length
+        require(width*dot(diff,diff)**2/3 == length*Q(8, 3),
+                "inner strip jump cost")
+        for flux in ((1,0), (0,1)):
+            require(width*dot(diff,flux) == -length*dot(nu,flux),
+                    "oriented boundary flux")
+    print(f"PASS  {count} rational Fejer checks and 201 tilted graph normals")
+
+
+def oriented_tails():
+    """Discrete marginal laws test the contraction, not diffuse recovery."""
+    laws = count = 0
+    for r in range(1, 5):
+        for weights in product((1, 2, 4), repeat=r):
+            atoms = {sign*(k+1): Q(w, 2*sum(weights))
+                     for k,w in enumerate(weights) for sign in (-1,1)}
+            laws += 1
+            for k in range(-r-1, r+1):
+                s = Q(2*k+1, 2)
+                tail = sum((w*((0 < s < z)-(z < s < 0))
+                            for z,w in atoms.items()), Q(0))
+                for t in (Q(1, 7), Q(2, 3), Q(1)):
+                    b, a = unit(t)
+                    step = a if s > 0 else -a
+                    normal = sum(w*(a if s>z else -a) for z,w in atoms.items())
+                    require(step-normal == 2*a*tail, "oriented marginal tail")
+                    defect = 1-b*b-normal*normal
+                    require(2*a*tail*defect*(step+normal) == defect**2,
+                            "well energy from the oriented tail")
+                    count += 1
+    require((laws, count) == (120, 3276), "marginal count")
+    print(f"PASS  {count} exact step profiles for {laws} symmetric marginal laws")
+
+
+def polygonal_graphs():
+    """Affine states on graph boxes, oriented with the region on the left.
+
+    Positive vertical derivative gives a deformation onto a bottom interval
+    for every nonempty strict sublevel. Thus the Euler integral is M-min V.
+    """
+    residuals = []
+    reflex = 0
+    for n in range(3, 10):
+        for pattern in range(8):
+            top = [(j/n, 1+((j*7+pattern*3+j*j*(pattern+1)) % 13)/21)
+                   for j in range(n, -1, -1)]
+            vertices = [(0., 0.), (1., 0.)]+top
+            edges = [(c-a,d-b) for (a,b),(c,d) in
+                     zip(vertices,vertices[1:]+vertices[:1])]
+            for index in range(-4, 5):
+                ny, nx = map(float, unit(Q(index, 5)))
+                p = nx,ny
+                V = [dot(p,pt) for pt in vertices]
+                M = max(V)+1.
+                turns, flux = [], []
+                for i,(a,b) in enumerate(edges):
+                    c,d = edges[i-1]
+                    turn = atan2(c*b-d*a,c*a+d*b)
+                    reflex += turn < 0
+                    turns.append((M-V[i])*turn)
+                    normal = b*nx-a*ny
+                    tangent = abs(a*nx+b*ny)
+                    flux.append(normal+atan2(tangent,normal)*tangent)
+                residuals.append(abs(2*pi*(M-min(V))-fsum(turns)-fsum(flux)))
+    require(len(residuals)==504 and reflex>0, "reflex graph cases")
+    require(max(residuals)<1.e-11, "affine polygonal turning identity")
+    print(f"PASS  {len(residuals)} affine polygon tests, max residual {max(residuals):.3g}")
+
 
 
 if __name__ == "__main__":
@@ -642,4 +793,8 @@ if __name__ == "__main__":
     finite_topology()
     coupled_holes()
     boundary_caps()
+    clipping_and_translation()
+    fejer_and_traces()
+    oriented_tails()
+    polygonal_graphs()
     print("EXIT 0  Symbolic and finite checks passed. The analytic proof is not machine-certified.")

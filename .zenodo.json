@@ -1,9 +1,9 @@
 {
-  "title": "The planar Aviles–Giga Γ-limit with free boundary",
+  "title": "The Aviles–Giga Γ-limit on planar Lipschitz domains with free and clamped boundary conditions",
   "upload_type": "publication",
   "publication_type": "preprint",
   "publication_date": "2026-12-26",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "access_right": "open",
   "license": "mit",
   "creators": [
@@ -16,16 +16,16 @@
       "orcid": "0009-0008-3096-1669"
     }
   ],
-  "description": "<p>On a bounded planar domain with C² boundary, the strong W¹,¹ Γ-limit of the Aviles–Giga energy for scalar potentials with free boundary equals the lower semicontinuous envelope of the cubic jump energy on globally BV unit gradients. At each potential with finite Γ-lower limit, the common value is one third of the integral of the cubed jump amplitude over the approximate jump set of the gradient. It also equals the total variation of the normalized pair of polynomial entropy productions.</p><p>The density theorem constructs exact unit gradients of bounded variation whose potentials converge uniformly and strongly in W¹,¹. Their cubic jump measures converge on the closed domain without boundary excess. Paths parametrized by potential height and a joint count of components for two opposite boundary traces give an interior estimate. Replacing the actual jumps in thin lenses and treating the free boundary by intrinsic distance extensions gives the sharp coefficient.</p>",
+  "description": "<p>On every bounded Lipschitz domain in the plane, the strong W¹,¹ Γ-limit of the Aviles–Giga functional with free boundary is the relaxation of the cubic jump energy on potentials with globally BV unit gradients. At finite energy the value is one third of the integral of the cubed jump amplitude. It equals the variation of the normalized pair of polynomial entropy productions. The approximation uses exact eikonal potentials, and their wall measures converge on the closure without boundary excess.</p><p>For the exact traces v = 0 and ∂νv = −1 the diffuse admissible class is nonempty precisely when the outward unit normal belongs to H¹ᐟ² on the boundary. In that case a zero-trace potential of finite free energy pays an additional 8/3 per unit length where the interior gradient trace points outwards. Otherwise the clamped limit is infinite. A corner with distinct side normals excludes all diffuse competitors.</p><p>The construction combines descent in potential height, signed turning at polygonal approximations to boundary graphs, and clipping to the interior distance. An estimate on dyadic strips permits recovery with both traces fixed. Further results give quantitative compactness, a characterization of the zero states, and convergence of almost minimizers.</p>",
   "keywords": [
     "Aviles–Giga functional",
     "Γ-convergence",
-    "calculus of variations",
     "eikonal equation",
-    "functions of bounded variation",
+    "bounded variation",
     "entropy production",
-    "line energy",
-    "relaxation"
+    "Lipschitz domains",
+    "clamped boundary conditions",
+    "fractional Sobolev spaces"
   ],
   "language": "eng"
 }

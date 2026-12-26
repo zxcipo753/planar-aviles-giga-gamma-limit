@@ -1,12 +1,12 @@
 \documentclass[11pt,reqno,oneside]{amsart}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern,amssymb,mathtools,booktabs}
-\usepackage[paperwidth=8.5in,paperheight=11in,textwidth=6.15in,textheight=8.75in,headheight=14pt,headsep=17pt,centering]{geometry}
+\usepackage[paperwidth=8.5in,paperheight=11in,textwidth=6.15in,textheight=8.85in,headheight=14pt,headsep=17pt,centering]{geometry}
 \usepackage[expansion=false]{microtype}
 \usepackage{xcolor}
 \definecolor{ink}{RGB}{22,60,87}
 \usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,bookmarksnumbered=true,
- pdftitle={The planar Aviles-Giga Gamma-limit with free boundary},
+ pdftitle={The Aviles-Giga Gamma-limit on planar Lipschitz domains with free and clamped boundary conditions},
  pdfauthor={Qian Peng and Peiwei Wu}]{hyperref}
 \usepackage{iftex}
 \ifPDFTeX
@@ -42,44 +42,47 @@
  \smallskip\small\@date\par\medskip\endgroup}
 \makeatother
 \begin{document}
-\title[The planar Aviles--Giga limit with free boundary]{The planar Aviles--Giga $\Gamma$-limit\\[2pt] with free boundary}
+
+\title[The Aviles--Giga limit on planar Lipschitz domains]{The Aviles--Giga $\Gamma$-limit on planar Lipschitz domains\\[3pt] with free and clamped boundary conditions}
 \author[Q. Peng]{Qian Peng}
 \thanks{Corresponding author. \href{mailto:qianpeng@student.unimelb.edu.au}{qianpeng@student.unimelb.edu.au}.}
 \author[P. Wu]{Peiwei Wu}
 \date{December 26, 2026}
 \begin{abstract}
-Every finite-energy limit of the planar Aviles--Giga functional with free boundary admits
-approximation by exact eikonal potentials with globally BV gradients at the cubic cost of its jumps.
-On bounded $C^2$ domains this identifies the strong $W^{1,1}$ $\Gamma$-limit with the relaxation of
-the cubic line energy.
-We parametrize descending paths by the drop of the potential and integrate the turning of level
-curves for two upper extensions, one for each sign.
-A joint count of components cancels the boundary variation on a test circle.
-The resulting local estimate becomes sharp after replacing the true jumps in thin lenses and
-treating the free boundary separately.
+On every bounded planar Lipschitz domain we identify the strong $W^{1,1}$
+$\Gamma$-limit of the Aviles--Giga functional with free boundary.
+Each finite-energy limit admits approximation by exact unit gradients in global BV
+at the cubic cost of its jumps, with no excess on the boundary.
+The proof combines descent in potential height with a count of level curves for two opposite data.
+At a Lipschitz graph we control signed turning even when total curvature is infinite.
+For the exact data $u=0$ and $\partial_\nu u=-1$, admissibility is equivalent to
+$\nu\in H^{1/2}$ on the boundary. In that case a zero-trace limit pays, in addition
+to the interior energy, $8/3$ per unit length where its gradient points outwards.
+We obtain this cost by clipping to the distance and recovering the prescribed traces
+in a shrinking strip. We also give quantitative compactness and describe the zero states.
 \end{abstract}
 \maketitle
-\vspace{-1.1em}
+\vspace{-.7em}
 
-\section{The relaxation and the density theorem}\label{statement}
+\section{Free and clamped limits}\label{statement}
 
-Variation counts the size of a fold, while its optimal transition cost is cubic in that size.
-Infinitely many small folds can therefore have finite energy even where the gradient has infinite variation.
-We show that the cubic cost can still be attained by approximation within the eikonal constraint.
+A fold of size $s$ costs order $s$ in gradient variation and only order $s^3$ in transition
+energy. Infinitely many small folds may thus have finite energy and infinite variation.
+To recover the energy one must approximate all these folds by gradients of a single potential.
+The boundary adds a second difficulty. Even the distance to the sides of a square, a function
+with just four folds, cannot be recovered with both its boundary data prescribed exactly.
 
-Let $\Omega\subset\R^2$ be a bounded $C^2$ domain. All potentials are real valued.
-On $X=W^{1,1}(\Omega)$ with its strong topology consider
+Let $\Omega\subset\R^2$ be a bounded Lipschitz domain. We work componentwise if there are
+several components. On $X=W^{1,1}(\Omega)$ with its strong topology put
 \begin{equation}\label{eq:1}
  A_\epsilon(u)=\int_\Omega\left(\epsilon |D^2u|^2+
                    \frac{(1-|Du|^2)^2}{\epsilon}\right)\,dx,
         \qquad u\in W^{2,2}(\Omega).
 \end{equation}
-We use the Frobenius norm and set $A_\epsilon=+\infty$ elsewhere.
-Both the potential and its normal derivative are free on $\partial\Omega$.
-Write $A_-$ and $A_+$ for the $\Gamma$-lower and $\Gamma$-upper limits as $\epsilon\downarrow0$.
-
-Write $p=Du$, let $J_p$ be its approximate jump set with traces $p^\pm$, and put $j(s)=s^3/3$.
-For a unit gradient write $\lambda$ for the cubic jump measure, and define
+The norm is Frobenius. Set $A_\epsilon=+\infty$ elsewhere. Both traces are free.
+Write $A_-,A_+$ for the $\Gamma$-lower and $\Gamma$-upper limits as $\epsilon\downarrow0$.
+Let $J_p$ denote the approximate jump set of $p=Du$ with traces $p^\pm$. With
+$j(s)=s^3/3$ define, for a unit gradient, its jump measure $\lambda$ and put
 \begin{equation}\label{eq:2}
  \lambda=j(|p^+-p^-|)\,\HH\rest J_p,\qquad
  F(u)=
@@ -88,72 +91,136 @@ For a unit gradient write $\lambda$ for the cubic jump measure, and define
  +\infty&\text{otherwise}.
  \end{cases}
 \end{equation}
-Let $\bar F$ be the lower semicontinuous envelope of $F$ on $X$.
-For a competitor $v$, denote its cubic integral on a Borel set $B$ by $J(v;B)$.
+Denote the lower semicontinuous envelope of $F$ on $X$ by $\bar F$ and the cubic jump
+measure of a competitor $v$ on a Borel set $B$ by $J(v;B)$.
 
-\begin{theorem}[Free boundary]\label{main}
-For every $u\in X$ one has $A_-(u)=A_+(u)=\bar F(u)$.
-If $A_-(u)<\infty$, then $|Du|=1$ almost everywhere and $\bar F(u)=\lambda(\Omega)$.
-In this case there are potentials $v_j$ with $Dv_j\in BV(\Omega;\mathbb S^1)$ such that $v_j\to u$
-uniformly and strongly in $X$ and
-\[
-                J(v_j;\cdot)\ \rightharpoonup^*\ \lambda
-                      \quad\text{on }\bu ,
-\]
-where both measures are extended by zero on $\partial\Omega$.
-\end{theorem}
-
-\newpage
-The finite lower-energy hypothesis is part of the jump formula.
-We do not assume $Du\in BV_{\rm loc}$ or $\HH(J_p)<\infty$, and we do not infer admissibility from
-finiteness of the bare jump integral.
-At an approximate jump the averages of $|p-p^\pm|$ on the corresponding half-balls tend to zero,
-with $p^+\ne p^-$ and normal $n_p$ directed from the minus to the plus side.
-
-\topic{A second expression for the limit}
-For a unit vector $n$, define the vector field $\Phi_n$ in the positively oriented orthonormal frame
-$(n,n^\perp)$, with both input and output in that frame, by
+\topic{The two fluxes}
+For a unit $n$, in the positively oriented frame $(n,n^\perp)$ for both argument and output, put
 \[
  \Phi_n(z)=2\big(z_1-z_1^3/3-z_1z_2^2,\,
                       -z_2+z_2^3/3+z_2z_1^2\big).
 \]
-Return the output to physical coordinates. For $n_0=(1,0)$ and $n_1=2^{-1/2}(1,1)$ set
+Return the output to physical coordinates. With $n_0=(1,0)$ and $n_1=2^{-1/2}(1,1)$ set
 \begin{equation}\label{eq:3}
  \mu_u=\big(\operatorname{div}\Phi_{n_0}(p),
                   \operatorname{div}\Phi_{n_1}(p)\big),\qquad M_u=|\mu_u|.
 \end{equation}
-The variation uses the Euclidean norm of the pair. We take the total mass to be infinite if the
-distributions do not define a finite vector measure.
+We use Euclidean variation and assign infinite mass if the distributions fail to define
+a finite measure. In the notation of Ambrosio, De Lellis and Mantegazza
+\cite[Definition~3.1 and Theorem~3.2]{ADLM}, the eikonal class is
+\[
+ \mathrm{AG}_e(\Omega)=
+ \{u\in X: |Du|=1\ \text{a.e.},\ M_u(\Omega)<\infty\}.
+\]
+Our two fluxes carry a factor of two relative to their normalization.
 
-In proving Theorem~\ref{main} we will also obtain $M_u=\lambda$ as measures on the finite
-lower-energy class. Thus on this class
+\begin{theorem}[Free boundary and density]\label{main}
+The strong $W^{1,1}$ $\Gamma$-limit of $A_\epsilon$ is $\bar F$.
+It is finite exactly on $\mathrm{AG}_e(\Omega)$. For each $u$ in this class,
+$M_u=\lambda$ as measures in $\Omega$ and
 \begin{equation}\label{eq:4}
          A_-(u)=A_+(u)=\bar F(u)=\lambda(\Omega)=M_u(\Omega).
 \end{equation}
+There are potentials $v_i$ on neighborhoods of $\bu$ with locally BV unit gradients,
+in particular $Dv_i\in BV(\Omega;\mathbb S^1)$, such that $v_i\to u$ uniformly on $\bu$
+and strongly in $X$, and
+\[
+             J(v_i;\cdot)\rest\bu \ \rightharpoonup^*\ \lambda
+                         \quad\text{on }\bu .
+\]
+The measures on the left include any walls of the extensions on $\partial\Omega$.
+The limit is extended by zero there.
+\end{theorem}
 
+The finite lower-energy hypothesis matters. We assume neither $Du\in BV_{\rm loc}$ nor
+$\HH(J_p)<\infty$. Finiteness of the bare jump integral alone is not our criterion.
+At a jump the mean errors from $p^\pm$ on the two half-balls tend to zero, with $p^+\ne p^-$
+and $n_p$ pointing from the minus to the plus side.
+
+\topic{Exact boundary data}
+Write $\nu$ for the outward normal, $ds=d\HH$ on $\partial\Omega$, and $A_\epsilon^D$ for
+\e{1} restricted to
+\[
+ \operatorname{Tr}v=0,\qquad (\operatorname{Tr}Dv)\cdot\nu=-1 ,
+\]
+with value $+\infty$ off this class. The traces are Sobolev traces for every $\epsilon>0$.
+We impose no sign condition in the interior. Use $p_{\rm in}(x)$ for the strong
+one-sided mean trace of $p$, characterized by
+\[
+ \lim_{r\downarrow0} r^{-2}\int_{\Omega\cap B_r(x)}
+                          |p(y)-p_{\rm in}(x)|\,dy=0 .
+\]
+
+\begin{theorem}[Clamped boundary]\label{dirichlet}
+The diffuse admissible class is nonempty if and only if
+$\nu\in H^{1/2}(\partial\Omega;\R^2)$. The strong $W^{1,1}$ $\Gamma$-limit $\mathcal D$ exists. If the
+condition fails, $\mathcal D$ and all $A_\epsilon^D$ are identically
+$+\infty$. Otherwise
+\[
+ \mathcal D(u)=
+ \begin{cases}
+   \lambda(\Omega)+\dfrac83\HH(W_{\partial}),&\bar F(u)<\infty,\quad\operatorname{Tr}u=0,\\
+   +\infty,&\text{otherwise},
+ \end{cases}
+ \qquad W_{\partial}=\{x\in\partial\Omega:p_{\rm in}(x)=\nu(x)\}.
+\]
+In the finite case $p_{\rm in}$ exists and belongs to $\{-\nu,\nu\}$ for length-a.e. boundary point.
+\end{theorem}
+
+Here $H^{1/2}$ is the fractional Sobolev space in boundary charts. Within the Lipschitz
+class the condition is equivalent to local $H^{3/2}$ regularity of the graph functions.
+It includes every bounded $C^2$ domain and excludes genuine corners.
+On a disk, both signs of the distance have zero interior cost. The inward distance
+has zero clamped cost, while its negative pays $8/3$ along the entire circumference.
+
+\begin{theorem}[Compactness and selection]\label{selectionthm}
+Put $P=\HH(\partial\Omega)$, $S=|\Omega|$, and extend gradients by zero, denoted by a tilde.
+For $E=A_\epsilon(v)<\infty$ and $h\in\R^2$,
+\[
+ \|\widetilde{Dv}(\cdot+h)-\widetilde{Dv}\|_{L^4(\R^2)}^4
+ \le C_*\big(|h|(E+P)+\sqrt{S\epsilon E}+\epsilon E\big)
+\]
+with a numerical constant. For either finite limit energy the estimate holds with that
+energy and $\epsilon=0$. Bounded-energy families as $\epsilon\downarrow0$ are relatively
+compact in $W^{1,4}$ after fixing the component means in the free case.
+
+The free limit vanishes exactly on eikonal potentials with all smooth entropy productions zero.
+Equivalently, in every interior ball the gradient is a signed radial field about a point
+of the ball or is continuous with straight characteristics extending across the ball.
+For connected $\Omega$ the clamped minimum is zero precisely on disks, with the inward
+distance as unique minimizer.
+
+For free data, and for clamped data with $\nu\in H^{1/2}$, the minima converge.
+The limits of sequences with vanishing excess over the minimum are precisely the limit
+minimizers. Along a sequence converging to such a minimizer, vanishing excess is
+equivalent to convergence of the energy measures on $\bu$ to $\lambda$ in the free case
+and to $\lambda+\tfrac83\HH\rest W_{\partial}$ in the clamped case.
+\end{theorem}
+
+Both $\Gamma$-limits also hold in strong $W^{1,3}$ and, more generally,
+in strong $W^{1,s}$ for each finite $s\ge1$ by \sref{compact}. The disk
+estimates are in \sref{zero}, and a separation estimate for the minimizing
+set on a fixed domain follows in \sref{minima}.
+
+\topic{The two inequalities}
 For any $\epsilon_i\downarrow0$ and $u_i\to u$ in $X$ with finite lower limit $L$ of the energies,
-pass to a subsequence attaining $L$ on which the energy measures converge weakly on $\bu$ to $m$.
-Our argument gives
+choose a subsequence attaining $L$ on which the energy measures converge weakly on $\bu$ to $m$.
+We will prove
 \begin{equation}\label{eq:5}
  \underbrace{\bar F(u)\le\lambda(\Omega)}_{\text{BV approximation}}
           \le M_u(\Omega)\le m(\Omega)\le m(\bu)=L .
 \end{equation}
-The first inequality is the density assertion. In the other direction the BV recovery theorem of
-Conti--De Lellis \cite[Theorem~1]{CDL} and independently Poliakovsky \cite[Corollary~1.1(i)]{P07}
-gives
+Conversely we need
 \begin{equation}\label{eq:6}
                        A_+\le \bar F .
 \end{equation}
-Indeed for each $v$ of finite $F$, recovery holds in every finite $W^{1,p}$, in particular in $X$.
-The unit-gradient condition gives a Lipschitz representative by the local boundary charts and the
-intrinsic length bound.
-Take $v_j\to u$ with $F(v_j)\to\bar F(u)<\infty$ and use the recovery for $v_j$ over successive
-sufficiently small ranges of $\epsilon$ with both errors at most $1/j$.
-This proves \e{6}. With our normalization the normal profile $\epsilon s'=a^2-s^2$ costs
-$2\int_{-a}^a(a^2-s^2)\,ds=8a^3/3$.
-The passage from this profile to BV data is the content of the recovery theorem.
+For BV gradients this is the recovery problem of Conti--De Lellis \cite[Theorem~1]{CDL}
+and Poliakovsky \cite[Corollary~1.1(i)]{P07}. With our normalization the normal
+profile $\epsilon s'=a^2-s^2$ costs $2\int_{-a}^a(a^2-s^2)\,ds=8a^3/3$.
+We give a localized proof in \sref{kernels}. It works on compact sets and allows us to
+change kernels before reaching a rough boundary.
 
-\section{Background and proof in five steps}\label{guide}
+\section{Background and strategy}\label{guide}
 
 Aviles and Giga introduced the problem in the study of liquid crystals and investigated the defect
 energy and its lower semicontinuity \cite{AG87,AG96,AG99}.
@@ -161,15 +228,23 @@ Jin and Kohn \cite{JK} used polynomial entropies to calibrate folds.
 Ambrosio, De Lellis and Mantegazza \cite[Theorems~3.9 and~6.1]{ADLM} identified the line energy on
 BV gradients and established the entropy lower bound.
 Their normalization includes a factor $1/2$ in \e{1}, so the cubic coefficient there is $1/6$.
-The distinction between the BV theorem and recovery for general bounded-energy limits is explicit in
-Conti's report on joint work with De Lellis \cite[pp.~1894--1895]{C06} and in Ignat's survey
-\cite[Section~6]{Ign}.
+Conti and De Lellis \cite[Conjecture~1 and Theorem~1]{CDL} formulated the recovery
+problem with the traces $(0,-1)$ and proved recovery on bounded $C^2$ domains
+for BV unit gradients, preserving these traces when the limit has them.
+The distinction between the BV theorem and recovery for general bounded-energy
+limits is explicit in Conti's report \cite[pp.~1894--1895]{C06} and in Ignat's
+survey \cite[Section~6]{Ign}. In Theorem~\ref{dirichlet} the scalar trace is
+preserved in the limit but the normal derivative can reverse sign. The cost
+of this reversal is part of the limit functional.
 Poliakovsky's estimate for interior convolutions \cite[Theorem~1.4]{P17} involves additional bounds
 on increments of the gradient.
 
 The pointwise structure theorem of De Lellis and Otto \cite{DLO} supplies the
 length-almost-everywhere alternative used below.
-At zero production the kinetic rigidity theorem is due to Jabin, Otto and Perthame \cite{JOP}.
+The compactness theory includes the results of \cite{ADLM,DMKO}.
+Ghiraldin and Lamy \cite{GL} related finite entropy production to critical Besov
+regularity and the kinetic formulation. At zero production the kinetic rigidity theorem
+is due to Jabin, Otto and Perthame \cite{JOP}.
 Lorent and Peng studied rigidity for two vanishing entropies \cite{LP18} and factorization for
 integrable productions \cite{LP23}.
 Lamy and Marconi \cite{LM} obtained concentration for a class of entropies under supercritical Besov regularity.
@@ -180,8 +255,8 @@ Here the available productions are measures. Even vanishing mean oscillation wil
 a direction that may change with the scale.
 
 \topic{Concentration and approximation}
-Two contemporaneous manuscripts claim concentration of entropy productions.
-Jin \cite[Theorem~1]{Jin}, in a contribution merged into AIM on December 24, 2026, assumes locally
+Two recent manuscripts address concentration of entropy productions.
+Kaiwen Jin \cite[Theorem~1]{Jin}, in a contribution merged into AIM on December 24, 2026, assumes locally
 finite production for every $C^{1,1}$ entropy of a divergence-free unit field.
 Tan, Wang and Wu \cite[Theorems~A and~B]{TWW}, submitted on December 24, 2026, assume local
 finiteness for the two Jin--Kohn productions and also give directional increment limits.
@@ -192,15 +267,39 @@ For the field $p^\perp=(-p_2,p_1)$ their pair $(A,B)$ satisfies
 \]
 Thus their density $|p^+-p^-|^3/12$ corresponds exactly to \e{2}.
 
-Our proof is independent of both manuscripts. Their concentration assertions overlap the consequence
-proved at the end of \sref{finish}.
-Neither states or proves the global BV approximation at the sharp cost or the free-boundary relaxation \e{4}.
+These concentration results overlap the consequence at the end of \sref{finish}.
+Our proofs do not invoke either concentration theorem. The question of approximation
+at the sharp cost requires a further argument.
 Lower semicontinuity of the flux variation gives $M_u(\Omega)\le\bar F(u)$ on unit gradients, even
 if one already knows $M_u=\lambda$.
 To reverse this inequality one must construct competitors with a single scalar potential, unit
-gradient and controlled total cost throughout the domain.
+gradient and controlled total cost throughout the domain. In \sref{lower} we show how the
+fourth-order estimate and Taylor argument of \cite[Lemmas~2.1--2.2]{TWW}
+give an intrinsic description of the finite class using \e{3} alone.
 
-\topic{Proof in five steps}
+\topic{Boundary data and zero states}
+For the trace pair $(0,-1)$ the classical range characterization for second-order traces
+on Lipschitz domains gives the admissibility criterion directly
+\cite[Theorem~1.1]{Gey}. We include a lift with bounded gradient since it also enters
+the recovery. A lift alone gives no small bound on the well energy in \e{1}.
+The problem is to pass from the free approximation to this lift at the cost of exactly
+the reversed part of the trace.
+
+Ignat and Merlet \cite{IM} discuss the jump term across a prescribed exterior
+extension for line energies. For smooth boundaries Marconi \cite[Section~1.3]{Mar}
+incorporates boundary layers by continuing the potential as negative distance
+outside and proves convergence of clamped minimizers to the distance on ellipses
+\cite[Theorem~1.1]{Mar}. Here the normal may have only fractional regularity,
+and even an admissible domain need not admit a smooth distance collar. The disk case of the zero-energy
+classification goes back to
+Jabin, Otto and Perthame \cite{JOP}. On the unit disk Lorent
+\cite[Theorem~1.2]{Lor} estimated the gradient of a minimizer with zero scalar
+trace up to a choice of sign. Lamy and Marconi \cite{LMV} proved quantitative
+vortex stability for $C^{1,1}$ domains. Our disk estimates use the center of
+the disk and the sign prescribed by the clamped data. On a general domain the selection assertion
+characterizes limits of almost minimizers, leaving open uniqueness when the minimum is positive.
+
+\topic{Five steps for the free problem}
 \step{1}{Measure bounds}
 We localize the Hessian determinant identity and identify the jump part by differentiation.
 This gives $\lambda\le M_u\le m$ in $\Omega$. The measure $m$ may still have diffuse mass.
@@ -218,7 +317,8 @@ A joint count of boundary components cancels the variation of the trace on a tes
 The directed segments control components disjoint from the circle.
 
 \step{4}{A local estimate}
-We obtain a single sequence of exact eikonal potentials with a bound by $C\lambda$ on each fixed interior compact set.
+We obtain a single sequence of exact eikonal potentials with a bound by $C\lambda$ on each fixed interior
+compact set.
 The constant can be large. Only the bound on a compact remainder of arbitrarily small jump mass will
 enter the last step.
 
@@ -228,7 +328,18 @@ These operations give the first inequality in \e{5}. Equality of the measures fo
 
 The local replacements used twice in this argument are developed in \secs{cones}{selection}.
 The construction for Steps~2--4 occupies \secs{comparison}{limits}.
-The proof ends in \secs{boundary}{finish}.
+The boundary estimates, global approximation and local diffuse recovery occupy
+\secs{boundary}{finish}.
+
+\topic{From free to clamped data}
+In \secs{admissible}{graph} we construct the lift, localize the lower bound across
+the boundary and identify the trace on a graph. Write $d$ for the interior distance.
+For a finite-energy $u$ of zero trace we have $u\le d$. Clipping a free approximant
+to $d$ after a small upward shift produces the correct data near the boundary,
+at the expense of a new interface. We estimate that interface by averaging the shift
+in \secs{contact}{clip}. The final recovery uses a summable estimate for increments of
+$Dd$ on dyadic strips in \secs{fractional}{recover}. It does not require
+$Dd\in BV(\Omega)$. We prove Theorem~\ref{selectionthm} in \secs{compact}{minima}.
 \begin{center}
 \small
 \begin{tabular}{@{}ll@{}}
@@ -252,10 +363,12 @@ Interpolation with strong $L^1$ convergence gives strong $L^3$ convergence.
 In particular the cubic fields converge in $L^1$.
 
 \begin{lemma}\label{measures}
-In $\Omega$ one has $M_u\le m$. For each smooth entropy $\Phi$ one also has $|\operatorname{div}\Phi(p)|\le C_\Phi m$.
+In $\Omega$ one has $M_u\le m$. For each smooth entropy $\Phi$ one also has
+$|\operatorname{div}\Phi(p)|\le C_\Phi m$.
 \end{lemma}
 \begin{proof}
-For a smooth potential with Hessian $H$ the divergence in the frame $(n,\tau)$ is $2(1-|p|^2)(H_{nn}-H_{\tau\tau})$.
+For a smooth potential with Hessian $H$ the divergence in the frame $(n,\tau)$ is
+$2(1-|p|^2)(H_{nn}-H_{\tau\tau})$.
 Rotation through $\theta$ combines the divergences in \e{3} with coefficients $\cos(2\theta)$ and $\sin(2\theta)$.
 In particular
 \begin{equation}\label{eq:7}
@@ -293,9 +406,95 @@ Contracting with $H_i$ gives $|\operatorname{div}\Phi(p_i)|\le C_\Phi |1-|p_i|^2
 Young's inequality and convergence of the fluxes now give the second assertion on the same subsequence.
 \end{proof}
 
+\topic{Two translation inequalities} For bounded compactly supported fields $F,G$ with finite divergence
+measures, let $\Delta_h F=F(\cdot+h)-F$. Then
+\begin{equation*}\tag{10a}\label{eq:x18}
+ \left|\int\det(\Delta_h F,\Delta_h G)\right|
+ \le 2|h|\left(\|G\|_\infty|\operatorname{div}F|+
+                     \|F\|_\infty|\operatorname{div}G|\right),
+\end{equation*}
+with total masses on the right. For smooth fields decompose
+\[
+ \Delta_h F=h\int_0^1\operatorname{div}F(\cdot+th)\,dt+
+       \nabla^\perp\int_0^1 h^\perp\cdot F(\cdot+th)\,dt.
+\]
+Integrate the second determinant by parts against $\operatorname{div}\Delta_h G$. Mollification proves
+\e{x18} in general.
+
+We also need a local version of \e{x18}. For fields $F,G$ with measure divergences and norms bounded by a fixed constant, a
+cutoff $0\le\phi\le1$ supported inside, and a neighborhood $V$ containing all translated supports for
+shifts in $[0,h]$ along the segment, the same proof gives
+\begin{equation*}\tag{10b}\label{eq:x28}
+ \left|\int\phi\det(\Delta_h F,\Delta_h G)\right|
+ \le C|h|\left\{(|\operatorname{div}F|+|\operatorname{div}G|)(V)
+                  +\int |D\phi|\,|\Delta_h G|\,dx\right\}.
+\end{equation*}
+The derivative on $\phi$ occurs only in the integration by parts of the rotated gradient. Local
+mollification proves this also for Lipschitz cutoffs with a margin in $V$.
+
+For unit states $p,q$ at chord distance $2a$ put $b=\sqrt{1-a^2}$ and write $\Delta\Phi_i=\Phi_{n_i}(p)-\Phi_{n_i}(q)$. We have
+\[
+ \det(\Delta\Phi_0,\Delta\Phi_1)
+     =\frac{32}{3}a^4(1-2a^2/3)
+     =\frac{32}{9}a^4(1+2b^2)\ge\frac29|p-q|^4 .
+\]
+
+Indeed rotate the states to $(b,\pm a)$. The output rotation and the double-angle
+rotation of the pair, obtained by expanding the polynomials, both have determinant one. The differences there are $(0,-8a^3/3)$ and $(4a(1-2a^2/3),0)$.
+
+\begin{lemma}[Two polynomial productions suffice]\label{pair}
+If $p=Du$ has unit length a.e. and $M_u(\Omega)<\infty$, then every smooth
+entropy in \e{10} satisfies $|\operatorname{div}\Phi(p)|\le C_\Phi M_u$.
+\end{lemma}
+\begin{proof}
+We adapt the angular matching argument of Tan, Wang and Wu
+\cite[Lemmas~2.1--2.2]{TWW} to the fluxes in \e{3}.
+For $0\le\eta\le1$ smooth with compact support in an open $V\Subset\Omega$ put
+\[
+ Q_r(x)=\frac{1}{r|B_r|}\int_{B_r}|p(x+h)-p(x)|^4\,dh,
+ \qquad x\in\operatorname{supp}\eta .
+\]
+Apply \e{x28} to $\boldsymbol\Phi=(\Phi_{n_0},\Phi_{n_1})$ evaluated at $p$,
+with $\phi=\eta$. The translated supports lie in $V$ for $|h|\le r$ small.
+The cutoff term in braces tends to zero uniformly for such shifts by
+translation continuity in $L^1_{\rm loc}$. The chord bound, averaging in $h$
+and division by $r$ give
+\[
+             \limsup_{r\downarrow0}\int\eta Q_r\,dx\le C M_u(V).
+\]
+
+The coefficient pair in \e{10} for $\boldsymbol\Phi$ is
+$A(\theta)=(-2\sin 2\theta,2\cos 2\theta)$. For a fixed angle $t$ choose
+\[
+ b=-\frac{a'(t)}4(\cos 2t,\sin 2t)+\frac{a''(t)}8(\sin 2t,-\cos 2t),
+ \qquad c=-a(t)-\frac{a''(t)}4 .
+\]
+Then $b\cdot A(\theta)-c$ agrees with $a(\theta)$ through order two at $t$.
+Since $\partial_\theta q^\perp=-q$, integrating the Taylor remainder along
+a shortest arc and matching the value by a constant vector $C_t$ give
+\[
+   |\Phi(w)-b\cdot\boldsymbol\Phi(w)-c w^\perp-C_t|
+                      \le C_\Phi |w-q(t)|^4,\qquad |w|=1 .
+\]
+At a.e. $x$ choose $q(t)=p(x)$. Keep these coefficients fixed while testing
+against the gradient of a nonnegative smooth mollifier $\rho_r(x-\cdot)$
+of radius $r$. The constant drops out and $\operatorname{div}p^\perp=0$.
+Since $\|D\rho_r\|_\infty\le Cr^{-3}$,
+\[
+ |(\operatorname{div}\Phi(p))*\rho_r(x)|
+      \le C_\Phi\big((M_u*\rho_r)(x)+Q_r(x)\big).
+\]
+Given an open $U\Subset\Omega$ and $\psi\in C_c^\infty(U)$, take $\eta=1$
+on its support with $\operatorname{supp}\eta\subset V\Subset U$.
+Integration and passage to the limit give
+$|\langle\operatorname{div}\Phi(p),\psi\rangle|
+ \le C_\Phi\|\psi\|_\infty M_u(U)$.
+Duality on open sets and exhaustion give the claim.
+\end{proof}
+
 \topic{The pointwise input}
 The rotation $p\mapsto p^\perp$ converts our field into a divergence-free field.
-Theorem~1(a)--(c) of De Lellis and Otto \cite{DLO} applies by Lemma~\ref{measures}.
+Theorem~1(a)--(c) of De Lellis and Otto \cite{DLO} applies by Lemma~\ref{measures} or~\ref{pair}.
 At $\HH$-almost every interior point there is either an approximate jump or
 \begin{equation}\label{eq:11}
       \lim_{r\downarrow0}\frac{1}{|B_r|}\int_{B_r(x)}|p(y)-p_{x,r}|\,dy=0,
@@ -309,6 +508,16 @@ $o(1)$ from the linear function of slope $p_{x,r}/|p_{x,r}|$.
 Indeed a violating subsequence has a further uniformly convergent subsequence by the Lipschitz
 bound, and the $L^1$ convergence of the gradients identifies its limit.
 This uses no convergence of the directions along the full family of scales.
+
+\topic{A class independent of diffuse approximation}
+Call $u$ admissible for the \emph{interior construction} if $|Du|=1$ a.e. and
+there is a finite positive measure $m$ in $\Omega$ such that
+$|\operatorname{div}\Phi(Du)|\le C_\Phi m$ for every smooth entropy.
+This class equals $\mathrm{AG}_e(\Omega)$. Necessity follows by taking the two
+polynomial fluxes, and Lemma~\ref{pair} gives sufficiency with $m=M_u$.
+We can also take for $m$ the restriction of the original energy limit in \e{5}.
+In both cases $M_u\le m$ and the pointwise theorem just quoted applies.
+Every BV unit gradient belongs to this class by the chain rule below.
 
 \section{Differentiation at the jumps}\label{jumps}
 
@@ -369,7 +578,8 @@ Yet the largest extension inside $B_1$ creates a joining cost of at least $9/8$.
 
 Indeed on the upper arc $|x|<1/2$ the exterior state $p$ satisfies $p\cdot\nu\ge b\sqrt3/2-a/2>3/4$,
 where $\nu$ is the outward normal.
-At a point off the breakpoints a saturated chord from another point of the circle would have to end in direction $p$.
+At a point off the breakpoints a saturated chord from another point of the circle would have to end in
+direction $p$.
 Its length would be $2p\cdot\nu$, with horizontal displacement greater than $3a/2$.
 It crosses an opposite-slope strip and cannot be saturated by $u_a$.
 The trace alternatives in \sref{arcs} thus force the interior state to be $p-2(p\cdot\nu)\nu$.
@@ -386,8 +596,12 @@ competitors to which they apply.
 All interior patches have closure in $\Omega$.
 We use the continuous representative of each unit-gradient potential.
 It is $1$-Lipschitz on convex subdomains, and on $\bu$ for its intrinsic length metric.
-For the latter assertion one uses the local Lipschitz bound on interior paths and approximates paths
-in the closure by inward displacement in a boundary collar.
+Indeed the intrinsic metric is locally bounded by a constant times Euclidean distance in
+each Lipschitz graph chart, giving continuity up to the boundary and compactness on each
+closed component. Subdivide any rectifiable path in the closure into portions lying in
+interior balls or smaller charts. Translate each chart portion slightly in its own
+inward vertical direction, use the interior length bound and pass to the limit at its
+two endpoints. Summation gives the assertion.
 For $1$-Lipschitz data $f$ on a compact set $S$ the largest such extension is
 \begin{equation}\label{eq:14}
 E(x)=\min_{y\in S}\{f(y)+|x-y|\}.
@@ -647,9 +861,10 @@ uniformly on $\bu$ to $u$ and satisfy
 For a fixed center, frame and lens shape, coarea for dilations gives convergence of the sliced
 gradients in $L^1$ on almost every boundary.
 Indeed the dilation parameter is a smooth coordinate along each open arc, with nonvanishing transverse Jacobian.
-On this same full-measure set of radii, for every $l$ the tangential derivative of the data is
-locally BV and both traces of $Dv_l$ equal its slice almost everywhere, by BV slicing and the trace
-theorem.
+For these radii, BV slicing and the trace theorem give, for every $l$,
+both traces of $Dv_l$ equal to its slice almost everywhere. In particular the arclength
+derivative of the scalar data $v_l$ is locally BV. It is the tangential component
+of that slice.
 One applies these facts on countably many compact charts.
 The slice of $Du$ is just a restriction obtained by coarea. We need no BV trace of $Du$.
 A finite measure charges at most countably many of the disjoint boundaries of the dilates.
@@ -682,14 +897,16 @@ This argument will also apply to disks meeting the free boundary, with the estim
 
 \section{The interior comparison}\label{comparison}
 
-We turn to the main construction. The local estimate will be used only after fixing the patches of \sref{selection}.
+We turn to the main construction. The local estimate will be used only after fixing the patches of
+\sref{selection}.
 We work on one component of $\Omega$ at a time.
-In the remainder of the proof $m$ is the measure of \e{5}.
+We assume only admissibility for the interior construction, with measure $m$ as in \sref{lower}.
 Its role in the construction is to find scales at which the potential is approximately affine.
 We use $\lambda\le M_u\le m$ in $\Omega$ and the entropy bounds of Lemma~\ref{measures}, allowing
 $m$ to have arbitrary excess over $\lambda$.
 
-For either sign $U=\pm u$ denote by $J_U^+$ and $J_U^-$ the convex and concave jumps of the potential, respectively.
+For either sign $U=\pm u$ denote by $J_U^+$ and $J_U^-$ the convex and concave jumps of the potential,
+respectively.
 At either type of jump write
 \begin{equation}\label{eq:25}
  a=|p^+-p^-|/2,\qquad b=\sqrt{1-a^2},\qquad
@@ -750,7 +967,7 @@ We will reserve disks in which a path may depart from the height rule.
 \section{A single sequence for all interior compact sets}\label{rough}
 
 \begin{proposition}\label{coarse}
-There exist potentials $v_l$ defined on open neighborhoods of $\bu$, with unit gradient locally BV
+For each $u\in\mathrm{AG}_e(\Omega)$ there exist semialgebraic potentials $v_l$ on open neighborhoods of $\bu$, with unit gradient locally BV
 there, such that $v_l\to u$ uniformly on $\bu$ and strongly in $X$, and
 \begin{equation}\label{eq:29}
        \limsup_{l\to\infty} J(v_l;P)\le C\lambda(P)
@@ -769,9 +986,8 @@ Finiteness at the circle comparison stage permits one choice of index for all it
 In a blow-up at $x$ on scale $r$ the control measure becomes $m_{x,r}(B)=m(x+rB)/r$ on sets
 contained in the rescaled open domain.
 This scaling follows by testing a divergence after the change of variables.
-\topic{The determinant on the state circle}
-
-On a fixed ball, or locally inside a limiting half-plane, rescaled unit gradients for which the
+\topic{The determinant on the state circle} On a fixed ball, or locally inside a limiting half-plane,
+rescaled unit gradients for which the
 rescaled masses of $m$ tend to zero on compact subsets converge strongly locally in $L^2$ along a
 subsequence. Their limit is a unit gradient with zero entropy productions. In fact the divergences
 of the two rescaled bounded polynomial fields tend to zero locally in $H^{-1}$. They tend to zero in
@@ -780,15 +996,7 @@ the flux bound. Use Sobolev interpolation on smaller balls. The div--curl lemma 
 rotating the second field gives the determinant commutation identity for their Young measure. This
 determinant is a function of two states on the circle. It is distinct from the Hessian determinant
 in \e{9}.
-For unit states $p,q$ at chord distance $2a$ write $\Delta\Phi_i=\Phi_{n_i}(p)-\Phi_{n_i}(q)$. We have
-\[
- \det(\Delta\Phi_0,\Delta\Phi_1)
-     =\frac{32}{3}a^4(1-2a^2/3)
-     =\frac{32}{9}a^4(1+2b^2)\ge\frac29|p-q|^4 .
-\]
-
-Rotate the states to $(b,\pm a)$, using the double-angle rotation of the fields (also immediate by
-expanding their polynomials). The differences there are $(0,-8a^3/3)$ and $(4a(1-2a^2/3),0)$.
+We use the chord determinant computed in \sref{lower}.
 Writing $\nu$ for the Young measure, the integral of this determinant against $\nu\otimes\nu$ is
 twice
 \[
@@ -1153,12 +1361,14 @@ different prices on different indexed edges are allowed.
 
 \section{Turning and interior components for finite sources}\label{turn}
 
-Use bounded polygonal enlargements $\Omega_n\supset\bar\Omega$ converging from outside, contained in
-the outer tubular enlargement of width $1/n$ for all sufficiently large $n$. They may be obtained by
-polygonal approximation of outward parallel curves. Their intrinsic distances on $\bar\Omega$
-converge uniformly to the intrinsic distance there. Indeed they cannot exceed it, and any
-discrepancy along converging pairs would give, by taking a limit of bounded-length curves, a shorter
-curve in $\bar\Omega$. Intrinsic distance is continuous there by the smooth boundary charts. Work
+Use polygonal enlargements $\Omega_n\supset\bu$ lying within distance $1/n$ of $\bu$.
+Cover the closure by the interiors of finitely many small squares. Enlarge them
+slightly and generically so that no unrelated sides are collinear and no vertex lies on
+another side. Take the interior of the union of the closed squares, keeping different
+components separated. The intrinsic distances on $\bu$ converge uniformly to the intrinsic
+distance there. They cannot exceed it. Any discrepancy along convergent pairs would give,
+by compactness of paths of bounded speed, a shorter limiting curve in $\bu$.
+Here we used continuity of intrinsic distance from \sref{cones}. Work
 with the closed polygonal length space. Form
 \[
        v_n(z)=\min_{(y,s)\text{ a priced source}}
@@ -1384,7 +1594,7 @@ $m_i^++m_i^-\le N_i+1$ and the loss is zero for $N_i=0$.
 The integral of $\sum_i N_i$ is bounded by the indicated sum of arc lengths by the area formula.
 Values giving an endpoint on $\partial D$ form a countable exceptional set.
 
-\topic{Unmarked arcs} Take nested finite subsets of it dense in $E_D$, including endpoints of all
+\topic{Unmarked arcs} Take nested finite subsets of $E_D$ with dense union, including endpoints of all
 complementary intervals in their union. For a trace $G_n=v_n|_{\partial D}$ let $V_n^b=\int|G_n'|$.
 Its limsup is at most $\int_{E_D}|F'|+\ell_D$. Given a nonempty finite set of marks, use their
 cyclic partition, allowing one interval with coincident endpoints for a single mark.
@@ -1472,7 +1682,8 @@ radius. Each doubled test disk used here lies in $B_{C\eta}$. Thus
 \begin{equation}\label{eq:42}
 J(\widehat v;B)\le C\lambda(B_{C\eta})+C\eta
 \end{equation}
-simultaneously for all such $B$, with universal constants. The radii and the final generic choices
+simultaneously for all such $B$, with constants independent of $B$ and $\eta$. The radii and the final
+generic choices
 need not depend on $B$.
 
 Overlaps do not cause a convergence problem. The sum of the repair radii is bounded by
@@ -1493,232 +1704,320 @@ finite test circles by slicing. We then take one member far enough along the seq
 make the repairs. In particular the convergence on test circles is on the complement of the fixed
 holes, and no uniform estimate on the complexity of the paths as the mesh decreases was used. For
 any compact $B\Subset\Omega$, \e{42} applies eventually. Continuity from above of $\lambda$ gives
-\e{29}. This proves Proposition~\ref{coarse}.\qed
+\e{29}. The repairs retain semialgebraicity. Every new source lies on a circle with
+semialgebraic data and the Euclidean cone minimum is semialgebraic by projection.
+One may restrict to a finite union of open boxes around $\bu$. No constraint is imposed
+on the complexity of these finite descriptions. This proves Proposition~\ref{coarse}.\qed
 
 Near a nonconvex boundary a general inward change of variables need not preserve the unit-gradient
 constraint. We keep \e{29} as an interior estimate and construct new boundary patches.
 
-\section{Patches meeting the free boundary}\label{boundary}
+\section{Boundary planes and turning at a polygonal graph}\label{boundary}
 
-We first prove the boundary blow-up fact and two estimates for an intrinsic cone fill. In the
-argument $O(1)$ constants can depend on the fixed $C^2$ domain. Work in a tubular neighborhood with
-$C^2$ outward parallel enlargements $\Omega^h$ for small $h>0$. They have uniform local graph,
-curvature and tubular radius bounds. Whenever an old field is given with locally BV gradient on a
-neighborhood of $\bar\Omega$, choose $\overline{\Omega^h}$ inside that neighborhood. A finite
-sequence of operations can use decreasing positive $h$.
+A Lipschitz graph may have infinite total curvature. We approximate the graph from outside, retain the
+signs of the turns and
+sum them against the values of the potential. We first identify the plane used for
+the comparison.
 
-\topic{Boundary blow-ups} For length-a.e. $x\in\partial\Omega$, the trace of $u$ is differentiable in arclength and
-\begin{equation}\label{eq:43}
-m(B_r(x)\cap\Omega)/r\longrightarrow 0 .
-\end{equation}
-Indeed $m\rest\Omega$ extended by zero is singular to length on the smooth boundary. Differentiate
-with respect to that length, whose mass in $B_r(x)$ is $2r+o(r)$. This removes even a possible
-nonzero boundary part of the original limiting energy. In coordinates with outer normal upwards,
-rescale at such a point. From any sequence of scales one can extract uniform convergence on compact
-parts of the closed limiting lower half-plane, in the sense of the moving domains, by the local
-Lipschitz bounds (the intrinsic-to-chord ratio tends to one). The boundary trace of the limit is
-$cx$ on the horizontal line after subtraction of the base value, for some $|c|\le1$. By \e{43} and
-\sref{rigidity} the gradient converges strongly on interior compact sets to a zero-production field.
-This convergence extends in the integral sense to bounded portions reaching the boundary by the unit
-bounds and the small area of thin strips.
-
-The limit $U$ is affine. For $|c|=1$, the inequalities $|U(x,t)-cs|\le\sqrt{(x-s)^2+t^2}$ as
-$s\to\pm\infty$ give $U(x,t)=cx$. For $|c|<1$ a radial field is impossible by its boundary trace.
-Every characteristic is then a straight chord continued to the boundary or infinity. A horizontal
-characteristic would carry derivative of absolute value one along an entire line at fixed distance
-from the boundary, inconsistent with $|c|<1$ by the Lipschitz bound. Every other characteristic
-meets the boundary. Saturation of the chord from that boundary point and comparison with adjacent
-boundary points force its horizontal gradient component to equal $c$ (differentiate the distance at
-the contact). Continuity fixes the vertical sign. Thus for a sequence of arbitrarily small radii
-there is a fixed limiting unit vector $e$ and the normalized potentials and gradients converge
-uniformly and in $L^1$, respectively, to the plane and its gradient. We need no uniqueness of the
-sign among subsequences.
-
-\topic{The intrinsic fill} Let $L$ be a small disk or one of the convex lenses below that intersects
-the boundary. On $S=\partial L\cap\overline{\Omega^h}$ retain the values $f$ of the old potential.
-In $L\cap\Omega^h$ take
-\begin{equation}\label{eq:44}
-E(z)=\min_{y\in S}\{f(y)+d_{\Omega^h}(y,z)\},
-\end{equation}
-or use its negative with negated data. Only patches with $S\ne\varnothing$ are used. This agrees on
-$S$ by intrinsic compatibility. On the physical domain we need estimates only in $L\cap\Omega$.
-Short minimizing paths exist by compactness. Any final part inside an interior ball until it meets a
-source or the sphere is straight and saturated. Hence the gradient is unit a.e. and locally BV in
-the open patch, with negative semidefinite singular Hessian for \e{44}. Near a compact portion of
-the data arc in $\Omega^h$ the local BV assertion of \sref{arcs} holds for generic slices. Indeed
-sufficiently close sources use Euclidean chords. All arrivals from farther away have a fixed
-positive length of straight final segment in a smaller ball. They can be represented by cones from
-the surrounding sphere, using the extension on the entire ball defined by the same infimum. The
-local and distant source argument of \sref{arcs} applies verbatim. Thus on a neighborhood of the
-physical closure the joined gradient is locally BV provided the arc derivative is locally BV there
-and no unhandled lens vertex is present. This is why a positive outside collar is retained for each
-finite construction.
-
-\topic{Short geodesics}
-We record a uniform geometric fact for the closed parallel domains.
-A minimizing curve parametrized by arclength has continuous velocity in its interior, with
-oscillation at most $Cs$ on any sufficiently short subinterval of length $s$.
-To prove this, compare the subarc with its chord, projecting the part of the chord outside the
-domain back onto the boundary.
-The signed distance has uniformly bounded second derivatives in the tubular strip. Since the
-endpoints belong to the closed domain, the chord lies at most $Cs^2$ outside it.
-The projection on that strip has derivative norm at most $1+Cs^2$ at this distance and we use the
-identity on the inside.
-Thus the chord length is at least $s(1-Cs^2)$.
-For the unit velocity $d$ and its average $\bar d_I$ on the interval $I$, we obtain
-\[
-     \frac1{|I|}\int_I |d-\bar d_I|^2=1-|\bar d_I|^2\le Cs^2 .
-\]
-The averages on $I$ and any subinterval of half its length differ by at most $Cs$.
-Halve successively toward either of two Lebesgue points in $I$ and sum the geometric series.
-This gives the oscillation estimate on a dense set, hence a continuous representative.
-In particular, at every contact strictly inside the parameter interval the velocity is tangent,
-since signed distance, taken positive inside, has a minimum there.
-The chord comparison also shows that intrinsic distances between points of a patch of diameter
-$O(R)$ are at most $1+CR^2$ times Euclidean distance.
-
-\begin{lemma}[Boundary disks]\label{bdisk}
-For a disk $L$ of sufficiently small radius $R$ meeting the free boundary, with nonempty circular data in \e{44},
-\begin{equation}\label{eq:45}
-                        J(E;L\cap\Omega)\le C R
-\end{equation}
-uniformly in the thickness of the outer collar.
+\begin{lemma}[One-sided trace]\label{trace}
+For every potential admissible for the interior construction the strong mean trace
+$p_{\rm in}$ exists at length-a.e. boundary point. Its tangential component is the
+arclength derivative of the boundary value. At these points the based potential
+converges after dilation to the plane with this gradient on the limiting half-plane.
 \end{lemma}
 \begin{proof}
-The issue in a nonconvex domain is that a straight minimizing segment may graze the boundary.
-Visibility from its source at a single target does not imply visibility of nearby targets.
+Fix a boundary chart. At length-a.e. point $x$ the graph is differentiable, its slope
+has a Lebesgue value, the potential trace is differentiable in the chart, and
+$m(B_r(x)\cap\Omega)=o(r)$. For the last assertion differentiate the interior measure,
+extended by zero, with respect to length on the graph. They are mutually singular and
+the graph length in the ball is $2r+o(r)$.
 
-\emph{The last contact.}
-Take an Alexandrov point $z\in L\cap\Omega$ of $E$ and a minimizing path from an active source $y$ to $z$.
-Let $q$ be the last contact with $\partial\Omega^h$ strictly after the source, or $q=y$ if there is no such contact.
-This definition includes a contact at which the direction does not change.
-The final segment is straight with unit direction $p=DE(z)$. Put
-\[
-                 \ell=|z-q|,\qquad
-                 w=z-\theta\ell p,\quad 0<\theta<1 .
-\]
-Then $[w,z]\Subset\Omega^h$. For every $z'$ sufficiently close to $z$ the segment $[w,z']$ remains in $\Omega^h$.
-The infimum in \e{44} is defined on the whole collar domain for this comparison. Saturation along
-the minimizing path yields
-\[
- E(z')\le E(w)+|z'-w|,\qquad E(z)=E(w)+|z-w|.
-\]
-The touching cone gives $\Delta_{\rm ac}E(z)\le1/(\theta\ell)$ in dimension two.
-Letting $\theta\uparrow1$ gives $1/\ell$ as an upper bound.
-Local semiconcavity supplies Alexandrov points almost everywhere and the singular Laplacian is nonpositive.
+Take any sequence of radii tending to zero and use tangent coordinates $(X,T)$ with the
+outer normal pointing up. The rescaled domains tend locally to the lower half-plane.
+The Lipschitz bound in the original chart gives uniform equicontinuity of the based
+potentials up to the moving boundary. Pass to a locally uniform limit $U$, for instance
+by first extending with the common chart Lipschitz constant. Every chord in a compact
+subset of the open half-plane is eventually interior, so $U$ is Euclidean $1$-Lipschitz up
+to the line. By \sref{rigidity} the rescaled gradients converge strongly on interior
+compact sets along a further subsequence and $DU$ has zero entropy productions.
+Thin strips have arbitrarily small relative area, giving convergence in mean also up
+to the boundary on bounded rescaled sets.
 
-\emph{The two estimates.}
-If $q=y$, the entire arrival is straight from the circle.
-With center $x_0$ write $X=(z-x_0)/R$.
-Formula \e{19} gives $\ell\ge cR$ on $|X|\le3/4$ and wherever the weight $\chi(X\cdot p)$ of \sref{disk} is positive.
-If $q\ne y$, tangency at the interior contact and Taylor's formula for signed distance give
-\[
- d(z,\partial\Omega^h)\le C\ell^2,\qquad
- \Delta_{\rm ac}E(z)\le\frac1\ell
-                \le\frac{C}{\sqrt{d(z,\partial\Omega^h)}} .
-\]
-This also covers a straight path tangent to the boundary between $y$ and $z$.
-Here $d$ denotes Euclidean distance to the indicated set.
-Each parallel level has length at most $CR$ in the disk, uniformly for the collars under consideration.
-By coarea on the part with distance below $R$ and the area bound on its complement,
-\[
- \int_{L\cap\Omega}\frac{dz}{\sqrt{d(z,\partial\Omega^h)}}
-       \le CR\int_0^R t^{-1/2}\,dt+C R^2R^{-1/2}
-       \le C R^{3/2}.
-\]
-All constants come from the fixed tubular charts. The $C/R$ bound for the first case has integral $O(R)$.
+The trace is $U(X,0)=cX$, $|c|\le1$. If $|c|=1$, use
+$|U(X,T)-cs|\le\sqrt{(X-s)^2+T^2}$ as $s\to\pm\infty$. This gives $U(X,T)=cX$.
+If $|c|<1$ a signed radial potential has the wrong line trace. A horizontal characteristic
+would have slope of absolute value one on an entire horizontal line, contrary to the
+bound $|U(X,T)-cX|\le |T|$. Each remaining characteristic meets the boundary.
+For an interior point of that characteristic the distance inequality just used is
+an equality at the contact parameter $s$. Differentiating the touching bound in $s$
+fixes the horizontal component of the gradient to be $c$. Continuity fixes the
+vertical sign. Thus every such limit is a plane.
 
-\emph{Integration.}
-Multiply disk and physical-boundary cutoffs exhausting $L\cap\Omega$. The integral of the gradient
-of their product is $O(R)$.
-In the inner disk the preceding bounds on the positive Laplacian and the cutoff argument of
-\sref{arcs} control the gradient variation on $|X|\le 2/3$ by $CR$.
-On the outer annulus use $\chi(X\cdot p)p$.
-Its explicit derivative contributes at most $C/R$ per unit area, and the positive diffuse divergence
-coming from the Hessian has just been bounded in integral.
-The negative jump in \e{20} therefore controls the weighted jumps with total bound $CR$.
-The rotating entropy of \sref{disk} has spatial derivative $O(1/R)$, and every state outside its
-chosen arc has weight one.
-Applying \e{16} on the remaining walls proves \e{45}.
+The normal sign is unique at every point under consideration. The set of cluster values of the averages
+of the gradient over $B_r(x)\cap\Omega$ is connected by continuity in $r>0$. Every sequence tending to
+zero has a subsequence with the plane property just proved, so at most two cluster values are possible.
+There is only one. Since it has norm one, expanding the squared distance to this vector
+gives convergence in mean. The preceding compactness argument now gives convergence
+of the based potentials on the full sequence.
 \end{proof}
 
-The surviving join has length at most $2\pi R$. For disks wholly in the interior we use Lemma~\ref{disklemma}.
-Boundary repair disks may be centered on the physical boundary and taken so small that it is a
-single graph in the chart.
-Generic radii give regular arcs up to the physical boundary by slicing the slightly extended old field.
+\topic{The intrinsic extension} In one fixed chart take a local polygonal box $B$ below a polygonal graph
+lying strictly above the physical graph. The box sides and bottom are far from the intended patch. Take
+the graph close enough that the old semialgebraic eikonal field is defined on a neighborhood of the
+closed box, shrinking the chart box if needed. Let $L$ be a disk or parabolic lens, $D=L\cap B$, and
+$S_L=\partial L\cap\bar B$. Only transverse intersections are used, without vertices at crossings. On $D$
+use
+\begin{equation}\label{eq:x5}
+ V(z)=\min_{y\in S_L}\{f(y)+d_{\bar B}(y,z)\},
+\end{equation}
+where $f$ is the old potential on $S_L$, possibly after negation. Negate back after filling. The
+intrinsic distance in the closed box makes all prices compatible. The extension agrees on $S_L$, and can
+be glued on a neighborhood of the physical closure. Indeed the part of $\partial B$ near the lens or disk
+is strictly outside $\bu$. One may restrict the new neighborhood to avoid that artificial boundary. Each
+component has data on its boundary in the uses below.
 
-\topic{Small cost at an affine boundary point} Take the full lens $L_\kappa$ of \e{21} centered in
-the tangent frame with the physical region below the horizontal line in the limit.
+The minimum is semialgebraic, eikonal and locally semiconcave inside $D$ by the last straight segment
+argument. For the unit constraint one may use a small interior ball free of sources. The last crossing by
+a minimizing path represents the function inside as the infimum of unit distance cones from the sphere
+with the values of the same extension. In particular its gradient has unit norm almost everywhere. The
+gradient is BV up to the edges from within. To see the finiteness directly, bounded semialgebraic
+components of the gradient have uniformly finitely many monotonicity intervals on almost every line
+parallel to either coordinate axis, by finite cell decomposition, with a bound depending on this one
+construction. Slice and integrate the one-dimensional variations. The smooth pieces have only finitely
+many separating arcs of finite length. The derivative has no Cantor part, by smoothness off these arcs
+and the BV structure theorem. All interior jumps of $V$ are concave by semiconcavity. Write $K^-(V;D)$
+for their $k$-cost, $k=2(a-b\arccos b)$ as in \e{25}.
 
-Choose the sign of the potential so that $e_t\ge0$ and use \e{44} for that sign. For $e_t>0$ fix
-$0<\kappa\le1/4$ with $2\kappa |e_x|< e_t/2$. For $e_t=0$ take $\kappa$ arbitrarily small as
-specified below. Consider a sequence of radii $R\to0$ with the affine blow-up just established,
-allowing bounded dilation factors in $[1,2]$. The outer collar in \e{44} is chosen with $h/R^2\to0$.
-We translate the lens outward by $C_\Omega R^2$, choosing $C_\Omega$ large enough that the tips are
-strictly outside $\overline{\Omega^h}$. This translation vanishes upon normalization. The normalized
-data tend uniformly to the respective plane, and we require $L^1$ convergence of the old exterior
-gradient on the physical data arc to $e$. These are the conditions for the following estimate,
-equally for a sequence of old fields having these data.
+Orient every boundary with the region on its left. Let $d\Theta$ be signed curvature on smooth arcs plus
+signed exterior turns in $(-\pi,\pi)$ at vertices. Write $n$ for the outer normal and set
+\[
+ H(n,p)=n\cdot p+\arccos(n\cdot p)\,|p\cdot\tau|.
+\]
+For $m_0<\min V\le\max V<M$ the turning identity is
+\begin{equation}\label{eq:x6}
+ K^-(V;D)=2\pi\int_{m_0}^M\chi(\{V<t\}\cap\bar D)\,dt
+       -\int_{\partial D}(M-V)\,d\Theta
+       -\int_{\partial D}H(n,DV)\,ds .
+\end{equation}
+Here $\chi$ is the ordinary Euler characteristic, equal at regular heights to
+that of the closed sublevel by a collar deformation. All gradient traces
+are taken from within $D$.
 
-For any $\zeta>0$ the surviving cost, including joins, can be made at most $\zeta R$ after omitting
-disks of total radius at most $\zeta R$ around the two tips. The estimate concerns $L\cap\Omega$.
+To extend \e{35}, we give the regularity details at the arcs. In a finite smooth semialgebraic
+stratification, after splitting arcs at finitely many points, each incident two-dimensional piece has a
+continuous limiting gradient on the open arc. Indeed the frontier of the graph of the bounded smooth
+semialgebraic gradient has dimension at most one. Over a generic point of an arc its fiber is finite and
+the cluster set from a connected local side is connected. Exclude the remaining finite set, including
+endpoints. Tangential derivatives from both sides agree with the trace derivative. Omit their critical
+values and constant values on all arcs. The levels then meet the arcs transversally, are smooth on open
+pieces and have the one-sided normals just described. The integrated smooth-level curvature equals
+$\int_D \Delta_{\rm ac} V$ by coarea, with absolute integrability by BV. A concave wall contributes
+$-2b\arccos b$ in integrated turning and $-2a$ to the distributional Laplacian. Summing and using the
+divergence formula gives the normal flux plus $K^-$. The angle at a regular level-boundary intersection
+is $\arccos(n\cdot DV)$. The fixed vertices below the level contribute their signed turns, which
+integrate with weight $M-V$. Applying planar turning componentwise including interior loops gives \e{x6}.
+In particular arbitrarily many reflex vertices are allowed.
 
-We verify it in normalized coordinates. Off any fixed tip neighborhoods the data arc is the lower
-parabola for small $R$, and the upper boundary is free. The infimum converges uniformly to the plane
-on the limiting half-lens. Indeed every point of that closed half-lens has a backwards ray in
-direction $-e$ meeting the lower arc, including its endpoints. For a horizontal direction on the
-flat boundary one uses the left or right endpoint.
+\topic{Two estimates for the right hand side} Every strict sublevel component in $\bar D$ reaches a
+strict part of $S_L$. Follow a minimizing path back to its source until its first encounter with
+$\partial L$. The path may run on the polygonal graph. It stays below the threshold, by the triangle
+inequality in the closed box. Consequently the Euler characteristic is at most the number of strict data
+intervals, counting intervals in the data set itself. For an oriented data arc with trace $f$ starting at
+$z$, the integral of this count is
+\begin{equation}\label{eq:x7}
+                  M-f(z)+\int (-\partial_s f)_+\,ds.
+\end{equation}
+Count the initial interval when $f(z)<t$ and then the downcrossings. A circle may be cut at any point for
+an upper bound.
+On the free polygonal graph the trace satisfies $n\cdot DV\ge0$ almost everywhere. Near an interior point
+of a side separated from the data, the box is locally a half-plane. A short final piece of a shortest
+arrival to a nearby interior point can be chosen with a fixed positive length. It is straight by
+convexity in that neighborhood. Let the target approach the side. The final direction has nonnegative
+outward component. Hence for $w=\partial_\tau V$ the free integrand is
+\begin{equation}\label{eq:x8}
+ H_+(w)=\sqrt{1-w^2}+w\arcsin w,\qquad -1\le w\le1.
+\end{equation}
+It is convex, with derivative $\arcsin w$. This rules out losing the upper estimate by rapid oscillation
+of the free trace.
 
-The arc sets converge to the entire lower arc including the endpoints, and distances converge to
-Euclidean distances by the preceding comparison. The coalescing and separated source alternatives
-now give the following bounds, also for limiting gradient traces.
+\topic{Repairs at arbitrary graph points} Take a disk centered at a physical boundary point. Given a
+small scale $r$, we can take a radius $R\in(r,2r)$ with at most $C_\Omega$ intersections with the graph,
+all transverse at differentiability points that are Lebesgue points of the slope. Indeed the coarea
+integral of the count on this interval is bounded by the graph length in the doubled disk, at most
+$C_\Omega r$. The images of the exceptional and stationary sets have length zero. This allows other
+full-measure slicing requirements too.
 
-\begin{enumerate}
-\item A separated source forces direction $e$, by equality in the plane comparison and the $O(R)$
-oscillation of the tangent of a minimizing path.
-\item A coalescing source off the tips gives an inward direction for the lower arc, since the chord
-points into its supporting half-plane and the final direction differs by $O(R)$ from the chord
-direction. Consequently all active directions in the surviving region lie in one fixed proper arc,
-e.g. $p_t\ge-3/4$, for small $R$.
-\item On the free boundary away from the tips sources are separated, giving convergence to $e$. On
-the lower arc the tangential component converges in $L^1$ by the old trace. If $e_t>0$ the inward
-margin therefore gives convergence of the new trace to $e$ as well. If $e_t=0$ either normal sign
-differs from $e$ by at most $4\kappa$ in the limit at a.e. trace point after taking a subsequence
-with tangential convergence. This follows because $|e\cdot n|\le2\kappa$ there.
-\end{enumerate}
+A transverse finite collection of intersections persists with the same count for a suitable polygonal
+overgraph. We give the detail since uncontrolled polygonal corrugations could introduce artificial
+components. At each root use a chart interval of radius $h$ on which the given graph differs from its
+tangent by $o(h)$. Replace it on the central half interval by the tangent plus a strictly positive
+vertical lift larger than this error and still $o(h)$. The crossing persists uniquely there by
+transversality. On the outer two quarters the signed defining function of the smooth test arc is bounded
+away from zero by $c h$. Connect there to a finely interpolated, slightly lifted overgraph, keeping the
+same sign. For instance use the lifted tangent on the half interval and a linear cutoff blend to the
+lifted original graph on the two quarters, then polygonally interpolate the blend with a further
+arbitrarily small lift, leaving the central segment straight. Both functions being blended can be chosen
+strictly above the original graph there. The approximation has a uniform Lipschitz bound. Elsewhere there
+is positive separation for each fixed choice of the intervals. The overgraphs can converge uniformly and
+in $W^{1,1}$ on the chart interval, since ordinary linear interpolation averages the derivative and the
+modified intervals shrink. Their slopes at the crossings converge to the original slopes. The
+construction works for any of the finitely crossed smooth arcs below.
 
-Take the proper-arc entropy \e{16} centered in its scalar normalization at $e$, subtracting the
-constant vector so that $|\Psi(p)|\le C|p-e|^2$ near $e$. The bounds are uniform for the possible
-$e$ on the upper semicircle by using a fixed enlarged proper arc. Use a cutoff vanishing near the
-tips and equal to one beyond twice that distance, with integrated derivative at most $C$ times the
-deletion radius. Gauss--Green on the physical portion and \e{15}--\e{16} control its surviving
-interior cost by the boundary flux and this deletion error. The flux tends to zero for $e_t>0$, and
-for horizontal $e$ has limsup at most $C\kappa^2$. The outer join costs tend to zero or are bounded
-by $C\kappa^3$ in the same two cases.
+After subtracting a constant, oscillations of the data and fill are $O_\Omega(R)$ by the local graph
+metric. Use $M,m_0$ with range $O_\Omega(R)$. In \e{x7} there are boundedly many circular arcs with total
+length at most $2\pi R$. The last term of \e{x6} is bounded by a constant times perimeter, $O_\Omega(R)$.
+The circular curvature and the junction turns cost $O_\Omega(R)$. On each graph subarc the oriented
+tangent angle has a lift in an interval of length at most $\pi$. For its successive values $\theta_j$,
+summation by parts bounds
+\begin{equation}\label{eq:x9}
+ \left|\sum_j (M-V_j)(\theta_j-\theta_{j-1})\right|
+ \le C\big(\sup |M-V|+\operatorname{Var}_{\rm arc} V\big)
+ \le C_\Omega R .
+\end{equation}
+This uses bounded angles, with no bound on the sum of absolute turns. Thus $J(V;D)\le 4K^-(V;D)\le
+C_\Omega R$. The circular join adds at most $16\pi R/3$. This bound on the whole artificial patch
+includes any new wall over the physical boundary. The estimate also permits several components cut out by
+a disk.
 
-Choose $\kappa$ first in the horizontal case and then the tip radius small enough. The omitted disks
-can be fixed before the final choice of approximant. They may be centered on the physical boundary
-and enlarged by a fixed factor, since the normalized tips tend to that boundary. This proves the
-estimate.
+\section{Boundary caps of vanishing cost}\label{caps}
 
-\section{The exact coefficient and the limiting measures}\label{finish}
+Fix a good boundary point of Lemma~\ref{trace}. Use the tangent frame $(X,T)$ centered there, with
+outward normal in the positive $T$ direction. Write $e=p_{\rm in}$ there, changing the signs of $u$, its
+approximants and $e$ if necessary so that $e_T\ge0$. When $e_T>0$ fix $0<\kappa\le1/4$ with
+$2\kappa|e_X|<e_T/2$. When $e_T=0$ use a small fixed $\kappa>0$ and send it to zero at the end. For
+$R\in[r,2r]$ use a full lens with lower and upper arcs
+\[
+ T=\sigma R\mp \kappa(R-X^2/R),\qquad -R\le X\le R.
+\]
+Here $\sigma=\sigma(r)>0$ tends to zero but dominates the rescaled deviation of the physical boundary
+from the tangent line on the working chart portion. Use a bound at least twice that deviation divided by
+$r$, increasing it by $o(1)>0$. Both tips and the upper arc are exterior. Distances in this paragraph and
+the ensuing limiting comparisons are normalized by $R$ when stated in the limiting lens.
 
-\begin{proof}[Proof of Theorem~\ref{main}]
-Take a subsequence in \e{29} satisfying \e{24}. Fix a small $\epsilon'>0$ for the patching error.
+\topic{Selecting two crossings} The chart need not be a graph in tangent coordinates. Parametrize it in
+the original horizontal variable $s$, with $s=0$ at the center and positive tangent orientation of $X$.
+On $|s|\le C r$ one has
+\[
+ X(s)=c s+o(r),\quad T(s)=o(r),\quad
+ \int_{-Cr}^{Cr}\big(|X'-c|+|T'|\big)ds=o(r),\qquad c>0 .
+\]
+All possible intersections lie on this portion for a sufficiently large fixed $C$. The lower-arc equation
+forces $|X|/R=1+o(1)$, so on each side roots lie in a fixed band $|s|\asymp r$. In those bands solve
+\[
+        T(s)=(\sigma-\kappa)\rho(s)+\kappa X(s)^2/\rho(s)
+\]
+for the positive radius $\rho$. It is Lipschitz with constant bounded for fixed $\kappa$, by the strictly
+negative radius derivative. The bands can be chosen with inner and outer endpoints having $\rho<r$ and
+$\rho>2r$ respectively. Uniformly there $\rho/|X|\to1$. Differentiation gives
+$\rho'=\operatorname{sign}(s)c+o(1)$ in normalized $L^1$. Exclude a subset of the bands of length $o(r)$
+on which the slopes or this derivative fail to be within a tolerance tending to zero of their limits,
+including nondifferentiability and exceptional Lebesgue points. Its radius image has length $o(r)$. For
+the remaining radii every root is simple and has the required sign. There is exactly one on each side,
+since two crossings of the same sign would require another crossing or a nonsimple root between them.
+Roots are interior to the lower arc by the choice of lift.
+
+The derivative of the lower graph with respect to $R$ at fixed $X$ is $\sigma-\kappa-\kappa
+X^2/R^2\le-\kappa/2$. Thus coarea and the mean affine blow-up let us select from the remaining radii with
+vanishing normalized $L^1$ gradient error on the physical data arc. Pass first to a subsequence of \e{29}
+with summable $L^1$ errors. On almost every dilate its sliced gradients converge in $L^1$ to that slice
+of $Du$, and the old traces agree across the slice almost everywhere. The old values converge uniformly.
+After fixing the radius and a sufficiently late old field, take the polygonal overgraph as close as
+needed by the crossing construction of \sref{boundary}. The two extra data pieces have arbitrarily small
+normalized length by transversality. Old values vary by at most arclength there. The overgraph has
+normalized slope error tending to zero in $L^1$ in the original graph frame, and the two endpoint slopes
+converge to the tangent slope. We have a Jordan patch with one lower data arc and one polygonal free arc.
+In particular, after choosing a sequence of such radii $R_k\downarrow0$,
+we can require the uniform potential errors divided by $R_k$ and the normalized sliced
+gradient errors relative to $u$ to be less than $1/k$ for all indices $l\ge l_k$.
+Choose the graph approximation after fixing $k,l$ so that its added arc length and
+uniform graph error are below $R_k/k$, and its slope errors at the crossings are below
+$1/k$ relative to the original slopes. We may also require its integrated slope error
+to be below $R_k/k$. This order of choice permits arbitrary sequences $l(k)\ge l_k$
+in the next comparison.
+
+\topic{Comparison with the plane} Normalize to $R=1$ and subtract the old base value before rescaling.
+The domains tend to the closed lower half of the standard lens. The intrinsic distances in the polygonal
+box converge to chord distances on this scale for endpoints in the patch. To verify the upper bound, in
+the original graph coordinates the boundary differs uniformly by $o(1)$ from an affine graph on a fixed
+enlarged rescaled chart. Move each endpoint vertically down $o(1)$ by a common amount so that the entire
+translated chord lies below the graph, and connect back vertically. The lower bound is Euclidean
+distance. The data converge to $P=e_X X+e_T T$, and every point of the limiting half-lens has a backward
+ray in direction $-e$ meeting its lower arc. For a horizontal direction at height zero use an endpoint.
+Consequently \e{x5} converges uniformly in the moving-domain sense to $P$.
+
+Along the lower arc, away from its tips, the old exterior traces tend in $L^1$ to $e$. The new tangential
+components equal the data derivatives there. For a limiting arrival of length bounded below there is a
+straight final segment of fixed positive length because this part of the lower arc stays away from the
+polygonal graph. Saturation and convergence to the plane force direction $e$. Equivalently the minimizing
+paths converge to chords by convergence of their lengths, and a straight terminal piece fixes the final
+direction. For a coalescing arrival, source and target eventually lie in a small ball
+away from the free graph, so their chord is minimizing. The chord lies in the
+inward half-plane of the supporting line at the source, and the source normals
+converge to the normal at the limiting target.
+These alternatives apply to interior traces by approximation from the patch. If $e_T>0$ the strictly
+positive inward margin thus gives convergence to $e$ in $L^1$. If $e_T=0$ any opposite normal choice has
+limiting error at most $4\kappa$ by the arc slope. Sending the size of the tip neighborhoods to zero is
+legitimate for all these \emph{boundary integrals} since the integrands are bounded. The cost of the
+exterior join tends to zero or is $O(\kappa^3)$, respectively.
+
+We compare the three terms of \e{x6} with the same terms for $P$ on the limiting half-lens.
+
+\step{1}{Sublevels} By \e{x7} and convergence of the data derivatives in $L^1$, the integrated Euler term
+has limsup bounded by the data interval expression for $P$. On the lower parabola the plane restricts to
+a convex function of $X$, since $e_T\ge0$. Every nonempty affine sublevel in the half-lens is convex and
+reaches the lower arc, with just one strict data interval. Hence the bound is exactly the plane's
+integrated Euler term.
+\step{2}{Curvature} On the lower arc curvature converges directly and the two corner turns converge by
+the endpoint slopes. On the intervening graph subtract the angle of the limiting line in the summation by
+parts of \e{x9}. The result is bounded by a constant times the two endpoint angle errors plus $\int_{\rm
+graph}|\theta-\theta_{\rm line}|\,ds=o(1)$, because $|\partial_s V|\le1$. This proves convergence of the
+signed curvature term, even for arbitrarily many bends.
+\step{3}{Boundary flux} On the lower arc $H$ converges in the integral to the plane value up to an error
+tending to zero with $\kappa$ in the horizontal case, by uniform continuity. On the free arc parametrized
+by arclength, the lengths converge and the endpoints converge. Jensen's inequality in \e{x8} gives
+\[
+ \int_{\rm free} H\,ds\ \ge\quad
+ \ell\, H_+\!\left((V_{\rm end}-V_{\rm start})/\ell\right).
+\]
+The right side converges to the free integral of the plane, since $e_T\ge0$. This is the direction of
+inequality required by the minus sign in \e{x6}.
+
+For the plane the same turning calculation gives $K^-=0$ on the limiting
+half-lens. All terms have the desired upper bounds along every such choice of
+$l(k)$, so a violating subsequence cannot exist. Thus for any prescribed $\zeta>0$, the full patch and
+its join cost at most $\zeta R$ at arbitrarily small selected radii $R$.
+For each fixed such $R$ there is an index $i_R$ so that for every $i\ge i_R$
+one can choose a sufficiently close overgraph. In the horizontal case first choose $\kappa$ so small that the
+uniform-continuity and join errors, including the factor $j\le4k$, fit the tolerance. No gradient
+convergence on the corrugated free edge is assumed. The argument bounds the entire patch through \e{x6},
+including any concentration approaching the tips.
+
+\section{Global approximation on the closure}\label{global}
+
+\begin{proposition}\label{dense}
+Every $u$ admissible for the interior construction admits semialgebraic $v_i$ on
+neighborhoods of $\bu$ with locally BV unit gradients such that
+\begin{equation}\label{eq:x4}
+ v_i\to u\ \text{uniformly on }\bu\text{ and strongly in }X,\qquad
+ \limsup_i J(v_i;\bu)\le\lambda(\Omega).
+\end{equation}
+\end{proposition}
+\begin{proof}
+Take a subsequence in \e{29} satisfying \e{24}. Fix a small $\eta>0$ for the patching error.
 This parameter is independent of the diffuse-energy parameter. We explain the choices for fixed
-$\epsilon'$ before sending it to zero.
+$\eta$ before sending it to zero.
 
 \topic{Interior jumps} First select finitely many disjoint interior jump lenses by \sref{selection}
-covering all but $\epsilon'$ of $\lambda$. They may be required to lie in an open set of area at
-most $\epsilon'$ containing $J$. The selection uses the blow-up of $u$ at jumps, differentiation of
+covering all but $\eta$ of $\lambda$. They may be required to lie in an open set of area at
+most $\eta$ containing $J_p$. The selection uses the blow-up of $u$ at jumps, differentiation of
 $\lambda$ there, and Lemma~\ref{lenslemma}. In particular $\lambda(L)/R$ tends to $2j(2a)$ at these
 points for the fixed normalized lens, since its boundary cuts the tangent in two points. This step
 uses $\lambda$, without assuming $M_u=\lambda$.
 
 For a.e. dilate the old approximants have regular traces and their sliced gradients converge to the
 slice of $Du$ by the summability just imposed. Each surviving cost for sufficiently large $l$ can
-therefore be taken at most $\lambda(L)+\epsilon'\rho(L)$ and the discarded radii at most
-$\epsilon'\rho(L)$, with $\rho=\lambda/(1+\lambda(\Omega))$. Indeed $\rho(L)/R$ tends to a strictly
+therefore be taken at most $\lambda(L)+\eta\rho(L)$ and the discarded radii at most
+$\eta\rho(L)$, with $\rho=\lambda/(1+\lambda(\Omega))$. Indeed $\rho(L)/R$ tends to a strictly
 positive number for each such fixed jump, while $\rho(B_{5R})/R$ stays bounded by differentiation.
 This gives \e{23} and permits first fixing the normalized tip radii and cost error as small
 fractions of the limiting density. Coarea over dilation factors in $[1,2]$ gives slices whose
@@ -1726,113 +2025,174 @@ normalized gradient errors for $Du$ tend to zero, by the half-ball convergence. 
 argument of \sref{selection}, then truncate the disjoint family in $\lambda$-mass.
 
 If circumscribed closed balls touch, cover the finitely many contacts by additional disks of
-arbitrarily small total radius. The sum of the costs so far is at most $\lambda(\Omega)+\epsilon'$.
+arbitrarily small total radius. The sum of the costs so far is at most $\lambda(\Omega)+\eta$.
 
-\topic{Boundary caps} Next select boundary caps of \sref{boundary} disjoint from the finitely many
-interior lenses. At every good boundary center we have the subsequence of scales from \e{43} and a
-fixed direction. For the chosen $\kappa$ take physical scales $R$ between a given scale and twice
-that scale, with the outward translation of \sref{boundary}. The lower parabolas sweep a strip with
-a regular dilation coordinate. Indeed their physical graphs in the tangent frame are
-\[
-           t=-\kappa R+\kappa x^2/R+C_\Omega R^2 ;
-\]
-the derivative in $R$ at fixed $x$ is at most $-\kappa/2$ for small $R$. The portion in the physical
-domain is on this lower arc, since the upper arc lies outside by the translation. In the tangent
-chart the physical boundary is $t=\varphi(x)$ with $|\varphi(x)|\le Cx^2$ and $|\varphi'(x)|\le
-C|x|$. Taking $C_\Omega>C+1$ puts both tips outside and leaves the lower arc strictly inside for
-$|x|\le3R/4$ once $R$ is small. Its slope on the two remaining end intervals has absolute value at
-least $3\kappa/2$ and opposite signs at the two ends. Hence it meets the physical boundary
-transversally once at each end. The same holds on thin parallel collars.
+\topic{The compact remainder} Select the boundary caps disjoint from these fixed interior patches. Their
+circumscribed balls have radii $2R$, and each open lens contains boundary length at least $c_\Omega R$ by
+the central segment in chart coordinates. Fivefold balls have boundary length at most $C_\Omega R$. Thus
+the disjoint selection of \sref{selection} applied to length gives a countable family covering the
+boundary up to length zero. Before making this selection take
+$\zeta=c_\Omega\eta/(1+\HH(\partial\Omega))$
+and $R<\eta$. Disjointness gives $\zeta\sum R\le\eta$. Cover the length-null remainder by open
+boundary-centered disks of total radii $<\eta$, then use compactness for a finite subcover. Add the
+interior tip and contact disks. The portion of $\bu$ outside all these preliminary open sets is a fixed
+compact set $P_0\Subset\Omega$ with $\lambda(P_0)\le\eta$. Its old cost is at most $C\eta+o(1)$ by
+\e{29}.
 
-Coarea, the affine blow-up and the summable errors thus allow a choice of radii with arbitrarily
-small normalized trace errors for $Du$, followed by convergence of the old sliced gradients to that
-slice.
+The finite subcover may omit some of the initially selected caps. Retain just those
+needed and keep all chosen scales and tolerances fixed. Omitted interior tip regions
+are covered by the preliminary open repair disks. The old cost estimate is thus applied
+to a fixed set before any index is chosen.
 
-The normalized potentials converge uniformly to the required accuracy by first choosing the physical
-scale and then $l$.
+Now take \emph{one} sufficiently late old field, apply the disjoint lens operations, then the disk
+repairs. Each boundary disk is enlarged by a factor in $(1,2)$ as in \sref{boundary}. After each finite
+operation restrict to a smaller neighborhood when necessary. The old field remains semialgebraic there,
+since the distance, minimization and gluing on the artificial patches are semialgebraic. The polygonal
+overgraphs can always be taken strictly inside the preceding neighborhood where required. The physical
+boundary is covered by open patches or disks. All new wall and join costs there are counted by the bounds
+on the artificial patches. Overlapping operations delete nonnegative old costs, and the last compact
+remainder uses the old cost just bounded. This gives $J(v;\bu)\le\lambda(\Omega)+C_\Omega\eta+o(1)$.
+Indeed the surviving interior lenses cost at most $\lambda(\Omega)+\eta$,
+the caps at most $\eta$, and the repair disks including joins at most
+$C_\Omega\eta$. The modifications have area $O_\Omega(\eta)$ by the area budget for
+the interior lenses, $\sum R^2\le\eta\sum R$ for the caps and the total radius bound
+for the disks. The gradients have unit norm, hence converge strongly in $L^1$ as
+$\eta\downarrow0$ and the old index tends to infinity. Equality with the old field
+off the modified sets and the common intrinsic Lipschitz bound give uniform convergence
+on the compact closure.
+\end{proof}
 
-The extension of the data arc to the outer collar adds length at most $C h/\kappa$ by
-transversality. Its additional normalized error is $O(h/(\kappa R))$ by the Lipschitz bound along
-that arc. Take $h$ as small as needed after $l$. In choosing the radius we impose generic slicing
-also in the neighborhoods on which the countably many old potentials are defined.
+\section{Localized diffuse recovery for BV gradients}\label{kernels}
 
-The estimates of \sref{boundary} give inequalities with an arbitrarily small prescribed constant
-times $R$ for the cost and omitted radii, valid at arbitrarily small chosen scales for \emph{all
-sufficiently large} $l$ with a sufficiently thin collar. Otherwise one could choose a violating
-sequence with scales tending to zero, normalized plane and trace errors tending to zero, and
-$h/R^2\to0$, contradicting that section. In the horizontal case choose $\kappa$ using the prescribed
-constant before this argument.
+\begin{lemma}\label{smooth}
+Let $K\subset\R^2$ be compact and $v$ eikonal with locally BV gradient on a neighborhood of $K$.
+There are smooth approximants on a smaller neighborhood converging locally uniformly
+and in $W^{1,1}_{\rm loc}$, whose diffuse energies integrated over $K$ have upper limit
+at most $J(v;K)$.
+\end{lemma}
+\begin{proof}
+Write $p=Dv$. We first compute the limiting measure for fixed kernels and then choose
+the kernels to match the jumps.
 
-The caps are contained in balls of radius $2R$ and cut out an open portion of the physical boundary
-of length at least $R$ for small $R$ (use $|x|\le 3R/4$). Thus the selection by circumscribed balls
-in \sref{selection}, now with boundary length, gives disjoint caps covering that boundary up to
-length zero. Their total scales are at most $\mathcal H^1(\partial\Omega)$. Use the constant
-$\epsilon'/(1+\mathcal H^1(\partial\Omega))$ above. Add open boundary-centered disks of total radii
-at most $\epsilon'$ covering the null remainder and pass to a finite subcover of the boundary. The
-sum of surviving boundary costs and the sum of omitted boundary radii are each at most $\epsilon'$.
-The cap scales can be required less than $\epsilon'$ so that the total modified area is
-$O(\epsilon')$.
-
-\topic{Fixing the remainder} Use preliminary open disks covering the omitted tip neighborhoods and
-any vertices of both kinds of patches, with total radii $O(\epsilon')$ including the boundary
-remainder disks. Take them interior for interior vertices and centered on the boundary for boundary
-omissions. The selections are finite, and the preliminary covers can be fixed independently of $l$
-by using the chosen error tolerances.
-
-The closed set in $\bar\Omega$ outside the open patches and preliminary disks is a compact
-$P\Subset\Omega$ with $\lambda(P)\le\epsilon'$. By (29) its old cost has limsup at most
-$C\epsilon'$. This order avoids using (29) on moving sets.
-
-For sufficiently large $l$ perform the lens fills, the cap fills, and then the disk repairs with
-small generic radius increases. Every cap can use a common sufficiently thin outer collar initially.
-The strict exterior placement of its vertices and the regularity of its data give BV up to the
-physical closure away from any designated omissions. For interior jump lenses Lemma~\ref{edgelemma}
-applies away from their vertices. The repair argument of \sref{selection} works here too. For each
-repair use regular arcs outside the still unremoved compact exceptional set by slicing the current
-field, and take a smaller positive collar if necessary at the free boundary. For boundary disks use
-\e{45}. At the end compactness gives global BV of the resulting gradient. Counting every surviving
-join and dropping the nonnegative deleted costs, we have
+Take a finite smooth nonnegative partition of unity $\phi_i(x)$ on a smaller neighborhood, and even
+smooth compactly supported probability kernels $\rho_i$ on the plane. Set $K_x=\sum_i\phi_i(x)\rho_i$ and
 \[
  \begin{aligned}
- F(\widetilde v)
- &\le \underbrace{\lambda(\Omega)+\epsilon'}_{\text{jump lenses}}
-       +\underbrace{\epsilon'}_{\text{caps}}
-       +\underbrace{C\epsilon'}_{\text{repairs}}
-       +\underbrace{J(v_l;P)}_{\text{old cost}}\\
- &\le \lambda(\Omega)+C'\epsilon'.
+ v_\epsilon(x)&=\int K_x(z)v(x-\epsilon z)\,dz,\\
+ P_\epsilon(x)&=\int K_x(z)p(x-\epsilon z)\,dz,\qquad
+ A_\epsilon^*(x)=\sum_i\phi_i(x)(\rho_{i,\epsilon}*Dp)(x).
  \end{aligned}
 \]
+Here the rescaled kernels use the usual area normalization. By local Lipschitz continuity and
+cancellation of derivatives of the partition,
+$Dv_\epsilon=P_\epsilon+O(\epsilon)$ and $D^2v_\epsilon=A_\epsilon^*+O(1)$.
+Translation continuity gives $P_\epsilon\to p$ in $L^1_{\rm loc}$, and the potential
+error is locally $O(\epsilon)$. The leading energies are bounded locally by the argument below, so these
+errors give $o(1)$ in integrated energy by Cauchy--Schwarz in the scaled norms.
 
-All patching preserves the eikonal condition. The modifications from the old approximants have area
-$O(\epsilon')$, so the gradients converge strongly to $Du$ as $\epsilon'\downarrow0$ with $l$ chosen
-sufficiently large. The potentials equal the old potentials away from these sets. The common
-intrinsic Lipschitz bound on the compact closure gives uniform boundedness and equicontinuity, so
-they converge uniformly as well. Therefore $\bar F(u)\le\lambda(\Omega)$.
-
-\topic{The two inequalities}
-The measure $m$ was extracted at the finite lower limit $L$ of the given sequence.
-For this very sequence Lemmas~\ref{measures} and~\ref{differentiation} and the preceding construction give
+For a jump $y$ with normal $n$ and step field $p^0$ taking values $p^\pm$ on $\{\pm z\cdot n>0\}$, define
 \[
-       \bar F(u)\le\lambda(\Omega)\le M_u(\Omega)
-                     \le m(\Omega)\le m(\bu)=L .
+ P_y(s)=\int K_y(z)p^0(sn-z)\,dz,\qquad
+ C_y(K_y)=\int_{\mathbb R} (|P_y'(s)|^2+(1-|P_y(s)|^2)^2)\,ds .
 \]
-An infinite lower limit requires no estimate. Taking the infimum over sequences gives $\bar F\le A_-$.
-With $A_-\le A_+$ and \e{6} this proves equality of the three functionals on $X$, including at
-infinite energy, and \e{4} in the finite case.
-
-\topic{Convergence of the wall measures} Write $v_j$ for the final eikonal approximants and
-$\nu_j=J(v_j;\cdot)$ on $\Omega$, extended by zero to $\bar\Omega$. Then
-\begin{equation}\label{eq:46}
-\nu_j\rightharpoonup^*\lambda
-                    \qquad\text{on }\bar\Omega .
+The leading measures
+$(\epsilon|A_\epsilon^*|^2+\epsilon^{-1}(1-|P_\epsilon|^2)^2)\,dx$
+converge locally against continuous compactly supported tests to
+\begin{equation}\label{eq:x10}
+                        C_y(K_y)\HH\rest J_p .
 \end{equation}
-Indeed any subsequential limit dominates $M_u$ in $\Omega$ by distributional convergence of \e{3}
-and lower semicontinuity on nonnegative continuous tests, since $M_{v_j}=\nu_j$ there. The limsup of
-the total masses is at most $\lambda(\Omega)$. As $\lambda\le M_u$, there is no excess and no
-boundary mass. In particular $M_u=\lambda$ as measures. \end{proof}
+To verify this, at $|Dp|$-almost every point the rescalings $p(y+\epsilon\,\cdot)$ converge in local
+$L^1$ either to a constant or to the step just described, by BV fine properties. For the Hessian square
+with test $\psi$, integrate one factor against $Dp$ to get
+\[
+ \int dDp(y):\int \psi(y+\epsilon z)K_{y+\epsilon z}(z)
+                         \epsilon A_\epsilon^*(y+\epsilon z)\,dz .
+\]
+The last scaled factor equals convolution against differentiated unscaled kernels on the rescaled field,
+with weights at the target. It is uniformly bounded and converges uniformly for bounded $z$ to zero at
+approximate continuity, and to $P_y'(z\cdot n)\otimes n$ at a jump. Since the jump derivative is
+$(p^+-p^-)\otimes n$ times length and $P_y'$ is the jump times the normal marginal of $K_y$, the limiting
+integral is the tested first square in \e{x10}.
+
+For the well term put $B_\epsilon=(1-|P_\epsilon|^2)(p+P_\epsilon)$. Then
+$B_\epsilon\cdot(p-P_\epsilon)=(1-|P_\epsilon|^2)^2$ almost everywhere. Use the exact vector measure
+identity
+\[
+ (p(x)-p(x-\epsilon z))\,dx
+  =\epsilon\int_0^1(T_{\epsilon t z})_\#(Dp\,z)\,dt ,
+ \qquad T_a(y)=y+a ,
+\]
+locally on the support of the test. It follows by testing against smooth functions and the fundamental
+theorem of calculus, then holds for bounded Borel tests as a measure identity. The resulting well
+integral is
+\[
+ \int\!\!\int_0^1\!\!\int
+   \psi(y+\epsilon tz)K_{y+\epsilon tz}(z)
+        B_\epsilon(y+\epsilon tz)\cdot(dDp(y)\,z)\,dt\,dz ,
+\]
+where the integrations are over $y,t,z$. Dominated convergence after the $z$-integration is valid since
+for fixed $t>0$ the shifted unsmoothed field converges in $L^1(dz)$ on the kernel support and the
+smoothed part converges uniformly there. Everything is bounded by a constant times $|Dp|$ on a fixed
+compact set. At approximate continuity the integrand vanishes in the limit. At a jump, writing
+$z_n=z\cdot n$, the factor $z_n\,dt$ integrates the step-model expression over the oriented interval from
+$0$ to $z_n$. Integration against $K_y(z)$ multiplies the jump vector by the upper tail of the normal
+marginal for $s>0$, or minus its lower tail for $s<0$. This is exactly $p^0(sn)-P_y(s)$. Contraction with
+$(1-|P_y(s)|^2)(p^0(sn)+P_y(s))$ gives the second square. This proves \e{x10}, as well as local
+boundedness used above.
+
+The normal profile of a jump has constant tangential part and normal part connecting $-a$ to $a$, up to
+orientation. Choose normal marginal $(a/2)\operatorname{sech}^2(as)$ and a smooth even probability
+density in the tangent direction. The normal profile is $a\tanh(as)$, giving $8a^3/3$. Truncating and
+renormalizing the even marginal smoothly approximates this cost, by the exponential tail bounds on the
+marginal and the profile defect. There is a countable family of smooth compact kernels achieving the
+pointwise infimum $j(2a)$ by taking dense positive parameters, directions and truncation lengths, using
+continuity for fixed compact kernels. The lower bound on every profile is obtained by completing the
+one-dimensional square.
+
+Minimize first over a finite initial list at each jump, breaking ties by index. For that list, all
+mixtures have $C_y\le C_{\rm list}|p^+-p^-|^2$ by the normal marginal formula and the bounded support.
+This is integrable against jump length on a compact working neighborhood. Approximate the selected
+partition by smooth weights equal to the prescribed vertices of the simplex on disjoint compact subsets
+of its classes missing arbitrarily little jump variation. This uses regularity of the finite
+jump-variation measure. The same bound controls the missing portion. Dominated convergence for the
+decreasing minima, bounded by the first kernel's cost, gives the desired integrated upper bound on $K$.
+For fixed weights take the closed-set upper bound in \e{x10}, using a compactly supported cutoff equal to
+one near $K$, then diagonalize.
+\end{proof}
+
+\section{The free limit and concentration of entropy productions}\label{finish}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+For each $u$ admissible for the interior construction, Proposition~\ref{dense}
+and Lemma~\ref{smooth} with $K=\bu$ give $A_+(u)\le\lambda(\Omega)$.
+Indeed first choose $v_i$ and then smooth it over a sufficiently small interval
+of $\epsilon$ so that both the approximation error and the excess over $J(v_i;\bu)$
+are at most $1/i$. Use successive decreasing thresholds tending to zero.
+In particular $A_+\le F$ on $X$, hence \e{6} by lower semicontinuity of the
+$\Gamma$-upper limit (or by a second diagonal choice).
+
+Conversely, a sequence of finite lower energy gives precisely the hypotheses of the
+interior construction by Lemma~\ref{measures}. The restrictions in \e{x4} give
+$\bar F(u)\le\lambda(\Omega)$ since $F(v_i|_\Omega)\le J(v_i;\bu)$.
+This proves \e{5} by Lemma~\ref{differentiation}. Taking the infimum over sequences
+gives $\bar F\le A_-$. Together with \e{6} this proves equality on all of $X$.
+By Lemma~\ref{pair} every $u\in\mathrm{AG}_e(\Omega)$ was covered by the first
+part of the proof. Conversely Lemma~\ref{measures} puts every $u$ of finite
+lower energy in this class. This proves the finiteness criterion and \e{4}.
+
+For the approximants of \e{x4} write $\nu_i=J(v_i;\cdot)\rest\bu$. Any weak limit
+of these measures dominates $M_u$ in $\Omega$ by distributional convergence in
+\e{3}, lower semicontinuity of variation and $M_{v_i}=J(v_i;\cdot)$ there.
+By \e{13} it dominates $\lambda$. The total mass bound in \e{x4} forces
+$M_u=\lambda$ and
+\begin{equation}\label{eq:46}
+ \nu_i\rightharpoonup^*\lambda\qquad\text{on }\bu .
+\end{equation}
+In particular there is no residual mass at the boundary.
+\end{proof}
 
 \topic{Entropy concentration} For any smooth entropy $\Phi$, the BV chain rule and the shorter-arc
-estimate of \sref{cones} give $|\operatorname{div}\Phi(Dv_j)|\le C_\Phi\nu_j$. Passing to the limit
+estimate of \sref{cones} give $|\operatorname{div}\Phi(Dv_i)|\le C_\Phi\nu_i$. Passing to the limit
 and using the rectifiable differentiation argument of \sref{jumps} yields
 \[
  \operatorname{div}\Phi(Du)
@@ -1842,13 +2202,843 @@ and using the rectifiable differentiation argument of \sref{jumps} yields
 where $n_p$ points from the minus to the plus side. Concentration follows here from the constructed
 BV sequence. The measure $m$ extracted from the original sequence may have excess mass.
 
+\section{Which domains admit the clamped data?}\label{admissible}
+
+The only possible gradient trace is $-\nu$. The trace characterization \cite[Theorem~1.1]{Gey}
+specializes to the following criterion. The pair $(0,-1)$ is attained by
+a $W^{2,2}(\Omega)$ potential if and only if
+\begin{equation}\label{eq:x1}
+                  \nu\in H^{1/2}(\partial\Omega;\R^2).
+\end{equation}
+We give the argument to obtain a bounded-gradient lift $G$ for later use.
+Each admissible $v$ has finite energy at every fixed $\epsilon>0$ by planar Sobolev embedding.
+
+For necessity, the trace of a $W^{1,2}$ vector field belongs to $H^{1/2}$. In a chart $y=f(x)$ the
+derivative of the scalar trace is
+$\operatorname{Tr}v_x+ f'\operatorname{Tr}v_y$. This follows by smooth approximation using the Sobolev
+extension theorem on a Lipschitz domain, the trace theorem and distributional differentiation on the
+parameter interval. Thus $\operatorname{Tr}Dv=-\nu$ almost everywhere.
+
+For sufficiency take the domain below the graph in each chart. Then $f'\in H^{1/2}$ on smaller intervals
+because $f'=-\nu_1/\nu_2$ and $\nu_2$ is bounded below there. Conversely $f'\in H^{1/2}$ implies this
+regularity of $\nu$ by the Lipschitz
+dependence of the normal on the slope. This proves the chart equivalence in
+\sref{statement}. Choose an even smooth compactly supported probability density $\rho$ on $(-1,1)$ and
+write $b_t(s)=\int\rho(z)b(s-tz)\,dz$. In a small strip put
+\[
+ X(s,t)=(s,f_t(s)-At),\qquad
+ v(X(s,t))=t h_t(s),\qquad h=\frac{A}{\sqrt{1+(f')^2}},\qquad t>0 .
+\]
+Choose $A>2+2\operatorname{Lip}f$. The coordinates are bi-Lipschitz onto an interior strip covering a
+relative neighborhood of the smaller boundary arc, since $|\partial_t f_t|\le\operatorname{Lip} f$. Both
+$X$ and $t h_t(s)$ have bounded first derivatives and square integrable second derivatives there. In
+detail, each second derivative of $f_t$ is $t^{-1}\int K(z)[f'(s-tz)-f'(s)]\,dz$ for a smooth bounded
+compactly supported kernel of zero integral, by integration by parts in $z$. The second derivatives of $t
+h_t$ have the same form with $h$ in place of $f'$. Their square integrals are bounded by a constant times
+the local fractional seminorm squared on a slightly larger interval, using Cauchy--Schwarz and the
+substitution $r=tz$ in $\int t^{-2}|b(s-tz)-b(s)|^2dt$. These estimates and the inverse matrix formula
+give $D^2v\in L^2$ in physical coordinates. At Lebesgue points, $X_s\to(1,f')$, $X_t\to(0,-A)$ by
+evenness, and $(t h_t)_s\to0,\ (t h_t)_t\to h$. The trace of $Dv$ is $(f',-1)/\sqrt{1+(f')^2}$. These
+limits compute the Sobolev trace by pullback to the strip. Glue the finitely many local lifts by a smooth
+partition on a neighborhood of the boundary, with an interior cutoff. All scalar traces vanish, so
+derivatives of the partition add nothing to the gradient trace. Call the resulting lift $G$. It belongs
+to $W^{2,2}\cap W^{1,\infty}$.
+This proves sufficiency.
+
+\topic{The obstruction at a corner} If the two one-sided normals at a corner differ, the cross term in
+the seminorm dominates
+\[
+ c\int_0^r\!\!\int_0^r\frac{ds\,dt}{(s+t)^2}=+\infty .
+\]
+The parameters are arclengths to the vertex. Deleting any finite collection of points from the trace
+prescription has no effect. Even a $C^1$ graph can fail \e{x1}. For example take $f'(s)=0$ for $s\le0$
+and $f'(s)=|\log s|^{-1/2}$ just to the right of zero. The cross integral dominates a multiple of
+$\int_0^r ds/(s|\log s|)$. The example can be localized in a smooth closed boundary by a graph cutoff.
+
+There is also a direct lower bound independent of the trace-space description. In a straight corner of
+angle $\omega\in(0,2\pi)$ between radii $r<R$, write $p=Dv$ and denote the constant side normals by
+$\nu_0,\nu_1$. Slicing the annular sector gives
+\begin{equation}\label{eq:x2}
+ \int |D^2v|^2
+ \ \ge\ \int_r^R\frac{d\rho}{\rho}
+          \int_0^\omega|\partial_\theta p|^2d\theta
+ \ \ge\ \frac{|\nu_0-\nu_1|^2}{\omega}\log\frac Rr .
+\end{equation}
+On almost every circle the endpoint values are the prescribed traces by slicing in a bi-Lipschitz
+rectangle. For a right angle this angular Cauchy--Schwarz bound has coefficient $4/\pi$. Sending $r\downarrow0$ at \emph{fixed}
+$\epsilon$ proves the obstruction. Allowing a free interval of length $r_\epsilon$ on the two sides
+instead would leave the lower bound $(4/\pi)\epsilon\log(R/r_\epsilon)$ in the right-angle example. That
+is a different admissible class.
+
+On $\Omega=(0,1)^2$,
+\[
+ d=\min(x,1-x,y,1-y),\qquad
+ J(d;\Omega)=4\frac{\sqrt2}{2}\frac{(\sqrt2)^3}{3}=\frac83.
+\]
+
+The four interfaces join the corners to the center. Although $Dd=-\nu$ in the
+one-sided sense along each open side, $\mathcal D(d)=+\infty$ on the square.
+Whenever \e{x1} fails, the diffuse functionals are all infinite. This settles
+the first case of Theorem~\ref{dirichlet}.
+
+\section{The lower bound across the boundary}\label{clower}
+
+Suppose now that \e{x1} holds and $u_i\to u$ strongly in $X$ with finite
+clamped lower energy. Pass as in \e{5} to a subsequence of finite energies
+converging to that lower limit. The trace map on $X$ gives $\operatorname{Tr}u=0$.
+By Theorem~\ref{main} and Lemma~\ref{trace}, $p_{\rm in}=\pm\nu$ a.e. on
+$\partial\Omega$. Recall the set $W_{\partial}$ of Theorem~\ref{dirichlet}.
+
+A fixed extension of $G$ suffices to handle the determinant correction in \e{8}.
+Its well energy outside the domain could be large, so we subtract its exterior
+production before estimating the variation.
+
+Extend $G$ by the Sobolev extension theorem to $W^{2,2}$ in a larger ball. Glue the diffuse potentials to
+this fixed extension outside $\Omega$. Both first and zeroth order traces agree, so these glued functions
+are $W^{2,2}$ in the ball. On the exterior the polynomial divergence pair is now a fixed $L^1$ field, say
+$f_{\rm out}$. We do not charge its diffuse energy. For compact tests in the ball the determinant
+correction from the interior tends to zero, since it equals the correction for the glued function minus
+the fixed exterior determinant times $2\epsilon$. The first tends to zero by the double-divergence
+formula and the exterior determinant is integrable. Polynomial convergence on the whole ball follows as
+in \sref{lower}. Thus, if $P$ denotes the limiting glued gradient and $\boldsymbol\Phi$ the polynomial
+pair,
+\[
+ \big|\operatorname{div}\boldsymbol\Phi(P)
+            -\mathbf{1}_{\rm out}f_{\rm out}\,dx\big|\le m
+\]
+in the ball, with $m$ supported on $\bu$. The exterior gradient has the prescribed mean trace at
+length-almost every boundary point by the Sobolev trace theorem. The same applies to its polynomial
+fields. Indeed $DG\in W^{1,2}$ on the larger ball gives $DG\in L^s$ for all finite $s$ locally there, and
+the cubic fields belong to $W^{1,r}$ locally for $1<r<2$. Smooth approximation of the lift and continuity
+of traces identify their traces with the polynomial fields at $-\nu$. The interior gradient has the
+one-sided mean trace of Lemma~\ref{trace}. Rescale and differentiate on the rectifiable boundary, whose
+tangent exists almost everywhere. The density of the variation is $8/3$ on $W_{\partial}$ and zero on the
+remaining boundary, since the exterior $L^1$ term has zero linear density almost everywhere there. The
+interior measure bound of Lemma~\ref{measures} together with Theorem~\ref{main} now gives the measure
+inequality
+\begin{equation}\label{eq:clower}
+ m\ \ge\ \lambda+\tfrac83\HH\rest W_{\partial}\qquad\text{on }\bu .
+\end{equation}
+This proves the lower bound, including the infinite cases by trace continuity
+and the free lower bound.
+
+\section{Means and fluxes in a graph chart}\label{graph}
+
+For the upper bound let $u$ be of finite free energy with zero scalar trace,
+and let $d(x)=\dist(x,\partial\Omega)$ in $\Omega$, $q=Dd$. The segment to a
+nearest boundary point is interior except for its endpoint, so $|u|\le d$.
+We will use
+\[
+        p=Du,\qquad g=d-u\ge0,\qquad C=\{x\in\Omega:g(x)=0\}.
+\]
+The set $C$ is always taken inside the open domain.
+
+We record details of the boundary convention used below. In a fixed graph chart
+\[
+ Z(s,t)=(s,f(s)-t),\qquad
+ \ell(s)=\sqrt{1+f'(s)^2},\quad q_0(s)=(f'(s),-1)/\ell(s)
+\]
+the interior is $t>0$, the Jacobian is one and $c t\le d(Z(s,t))\le t$ on smaller charts for small
+positive $t$. For a bounded field $b$ with strong one-sided mean trace $b_0$,
+\begin{equation}\label{eq:x24}
+ \lim_{h\downarrow0}\frac1h\int_I\int_0^{C h}
+               |b(Z(s,t))-b_0(s)|^j\,dt\,ds=0
+\end{equation}
+for every fixed $C$, compact subinterval $I$ and finite $j\ge1$. Average over nearby base parameters $s'$
+with $|s-s'|<h$, insert $b_0(s')$, use the mean trace on balls of radius $C' h$ and translation
+continuity of $b_0$. This also implies the same normalized vanishing for differences $b(x+h z)-b(x)$ on
+strips of thickness $O(h)$ where both points are interior, for bounded $z$, by translating the base
+variable. At almost every base point,
+\begin{equation}\label{eq:x25}
+  d(Z(s,h a))/h\to a/\ell(s),\qquad
+  u(Z(s,h a))/h\to
+       \begin{cases}a/\ell(s)&p_{\rm in}=q_0,\\
+                    -a/\ell(s)&p_{\rm in}=-q_0
+       \end{cases}
+\end{equation}
+for bounded $a\ge0$. The first is distance convergence to the tangent line, the second is the unique
+plane blow-up of Lemma~\ref{trace} for zero scalar trace. Nearest points to targets approaching such a
+base point stay local and their rescaled segments converge to normal segments away from the limiting
+line. This gives the one-sided mean trace $q_0$ for $q$, by discarding a strip of arbitrarily small
+relative area.
+
+A bounded vector field with interior measure divergence of finite total mass and such a mean trace
+satisfies the following integration formula for a Lipschitz scalar $\phi$,
+\begin{equation}\label{eq:gauss}
+ \int_\Omega\phi\,d\operatorname{div} b+\int_\Omega b\cdot D\phi\,dx
+    =\int_{\partial\Omega}\phi\,b_0\cdot\nu\,ds .
+\end{equation}
+In a graph chart test with a cutoff linear in $t/h$ on $0<t<h$, first cutting off an arbitrarily small
+further inner strip if necessary. The derivative is $(f',-1)/h$ there. Formula \e{x24} gives the normal
+term with the surface factor $\ell$. A finite partition proves the assertion. Continuous Lipschitz tests,
+including the clipping weights, follow by uniform approximation and bounded-gradient mollification in the
+interior.
+
+\section{The distance and the contact set}\label{contact}
+
+\topic{Finite wall mass of the distance} The distance is locally semiconcave on $\Omega$ by its
+supporting cones, so $q\in BV_{\rm loc}$. In each smaller boundary chart it takes values in a fixed
+closed arc strictly inside an open semicircle. Indeed the interior nearest ball is tangent at a graph
+point, and the exterior cone of directions $(v_1,v_2)$ with $v_2>L|v_1|$, $L=\operatorname{Lip}f$, cannot
+enter that ball. Thus $q\cdot v\le0$ on this cone and $-q_2\ge(1+L^2)^{-1/2}$. The jump sign of $d$ is
+concave. Use the entropy $\Psi$ of \sref{cones} on a slightly larger proper arc to obtain
+\[
+ -\operatorname{div}\Psi(q)\ \ge\ \tfrac14 J(d;\cdot)
+\]
+there in the interior. Testing with an interior cutoff approaching the graph, with bounded integrated
+derivative, gives finite mass up to the graph on smaller patches. A finite cover gives
+$J(d;\Omega)<\infty$, and every smooth entropy of $q$ has finite variation of its divergence by the
+shorter-arc bound and local BV, all dominated up to constants by $J(d;\cdot)$. Thus $d$ has finite free
+limit. This argument does not require \e{x1}.
+
+\topic{When two folds coincide} At length-almost every point of $C$, compare blow-ups of $u\le d$ based
+at their common value. The upper model is a plane or the minimum of two unit planes. The lower model is a
+plane along subsequences at a vanishing-oscillation point, or a two-plane wedge. If the upper model is a
+nontrivial minimum, the lower one must be the identical minimum. In fact each upper slope must belong to
+the convex hull of the lower slopes by separation of linear functions, and a unit vector in a chord of
+the unit circle is an endpoint. A nontrivial maximum cannot lie below a plane touching at the origin. If
+the upper model is a plane with slope $q$, the only nontrivial possibility below it is $\min(q\cdot
+x,p'\cdot x)$. In particular
+\begin{equation}\label{eq:x12}
+                J(d;C)=\lambda(C\cap J_q).
+\end{equation}
+At the other jumps on $C$, the lower potential departs from an approximately affine upper plane. The next
+estimate controls precisely this case.
+
+\section{The cost of a cut in the interior}\label{clocal}
+
+The potentials $\min(d,v_i+t)$ with $v_i$ from Theorem~\ref{main} will carry
+a new wall on $\{d-v_i=t\}$. Averaging over $t$ contributes an extra factor
+of the jump amplitude by coarea. This leads to the fourth power in the
+following estimate.
+\begin{lemma}[Averaged clipping]\label{clipping}
+\begin{equation}\label{eq:x13}
+ \limsup_{\delta\downarrow0}\frac1{3\delta}
+       \int_{\{0<g<\delta\}}|q-p|^4\,dx
+ \ \le\ \lambda(C\setminus J_q)+\frac83\HH(W_{\partial}).
+\end{equation}
+
+\end{lemma}
+The proof occupies this section and \sref{strip}. Write
+$\chi_\delta=(1-g/\delta)_+$. We first prove, for
+$0\le\phi\in C_c^\infty(\Omega)$,
+\begin{equation}\label{eq:x26}
+ \limsup_{\delta\downarrow0}
+ \int\phi\,d\mu_\delta\le\int_{C\setminus J_q}\phi\,d\lambda,\qquad
+ \mu_\delta=\frac{\mathbf1_{0<g<\delta}}{3\delta}|q-p|^4\,dx.
+\end{equation}
+
+Since $q\cdot Dg=|q-p|^2/2$, integration by parts gives
+\begin{equation}\label{eq:x14}
+ \frac{1}{2\delta}\int_{0<g<\delta}\phi |q-p|^2\,dx
+  =\int\phi\chi_\delta\,d\operatorname{div}q
+    +\int\chi_\delta q\cdot D\phi\,dx
+  \le \|\phi\|_\infty |Dq|(\operatorname{supp}\phi)\sqrt{2}+\|D\phi\|_1 .
+\end{equation}
+The gradient of $g$ vanishes a.e. on each level. The bound is local, as it must
+be since the total variation of $q$ near the boundary is not controlled.
+
+\topic{An entropy for two states} For $N\ge2$ take the Fej\'er kernel
+\[
+ K_N(\theta)=N^{-1}\left|\sum_{j=0}^{N-1}e^{ij\theta}\right|^2,
+ \qquad b_N'=\tfrac43(K_N-1).
+\]
+There is a periodic trigonometric polynomial primitive $b_N$ since $K_N$ has mean one. Set
+$Y=(1-\cos\theta)b_N(\theta)$. With $q$ fixed and $p$ obtained by rotating $q$ through $\theta$, put
+\[
+              B_N(q,p)=Y'(\theta)p-Y(\theta)p^\perp .
+\]
+This is a smooth finite trigonometric polynomial in both angles. It vanishes on the diagonal and its
+angular derivative in the second variable is $(Y''+Y)p$, so it is an entropy there. Direct contraction
+gives
+\begin{equation}\label{eq:x15}
+ \begin{split}
+ B_N(q,p)\cdot(q-p)
+   &=-(1-\cos\theta)^2 b_N'(\theta)
+     =\tfrac13(1-K_N(\theta))|q-p|^4,\\
+ \tfrac13|q-p|^4-\tfrac4{3N}|q-p|^2
+   &\le B_N(q,p)\cdot(q-p)\le\tfrac13|q-p|^4 .
+ \end{split}
+\end{equation}
+Indeed $|q-p|^2K_N(\theta)=4\sin^2(N\theta/2)/N$. The \emph{upper} inequality at every angle avoids any
+integrability assumption on the linear variation of $Du$.
+
+\topic{The derivative in the first state}
+For fixed $N$ expand $B=B_N(q,p)$ as a finite sum of $h(q)\Phi(p)$ by
+Fourier expansion in the first angular variable. Each $\Phi$ is an entropy
+by linearity, and $h(q)$ is locally BV. The divergence of each product is
+a locally finite measure. Indeed, after mollifying $h(q)$ locally, its two
+product-rule terms are bounded on compact subsets by the supremum of
+$h$ times the variation of $\operatorname{div}\Phi(p)$ and by the supremum
+of $\Phi$ times the variation of $h(q)$ on slightly larger sets.
+We claim the signed inequality
+\[
+ (\operatorname{div} B)\rest C\ \le\ \lambda\rest(C\setminus J_q).
+\]
+On $J_q\cap C$ both models coincide by the contact argument of \sref{contact}.
+The two traces of $B$ are zero, so differentiation as in \sref{jumps}
+gives zero on this set. We treat the rest of $C$ using the product rule
+just described.
+
+Off $J_q$ the first term of the product rule for $h(q)\Phi(p)$ has the precise coefficient $h(q^\#)$ on
+the jumps of $p$, by BV approximate continuity at length-almost every point off $J_q$. For the second
+term, on $C\setminus J_q$ at diffuse $|Dq|$-almost every point, $q$ has an approximate value $q^\#$ and
+$p$ has the same approximate value except possibly on $J_p$, a set of zero diffuse $|Dq|$-mass. Indeed
+diffuse BV variation ignores length-null sets and countably rectifiable curves. At a point with vanishing
+mean oscillation of $p$, any subsequential unit plane must agree with the touching upper plane, hence
+there is a unique approximate value. In the mollified pairing the convolution of the test times $\Phi(p)$
+therefore converges there to its precise value. No contribution from the complementary part of $D h(q)$
+can migrate onto this set in the limit, since its weak limits are dominated by a constant times the
+variation restricted to the complementary part, by convolution of continuous tests. The diffuse chain
+rule now gives the contraction of the first angular derivative of $B_N$ with the angle derivative of $q$.
+On the diagonal the contraction vanishes because the former is parallel to $q^\#$, while the latter is
+perpendicular to $q^\#$ by symmetry and the unit constraint.
+
+More explicitly, the diffuse derivative of $q$ has the form
+$(q^\#)^\perp\otimes\zeta$ by the BV chain rule for $|q|^2=1$,
+where the vector measure $\zeta$ is parallel to $(q^\#)^\perp$ by Hessian symmetry.
+On differentiating $B_N(q,q)=0$, the first angular derivative is the negative
+of the second, a multiple of $q$. Hence its pairing with $\zeta$ vanishes.
+
+At a remaining jump the two lower slopes are $q$ and $p'\ne q$. The normal
+from the $q$-side to the $p'$-side is $(q-p')/|q-p'|$ since the lower
+potential is a minimum. Its flux density is
+\[
+ \frac{B_N(q,p')\cdot(q-p')}{|q-p'|}\le j(|q-p'|)
+\]
+by \e{x15}. All length-null exceptions are invisible to the divergence.
+This proves the claim.
+
+Testing with $\phi\chi_\delta$ gives
+\[
+ \frac1\delta\int_{0<g<\delta}\phi B\cdot(q-p)\,dx
+  =\int\phi\chi_\delta\,d\operatorname{div} B+
+      \int\chi_\delta B\cdot D\phi\,dx .
+\]
+As $\delta\downarrow0$ the first term tends to the integral of $\phi$ over
+$C$ against the divergence. The second vanishes, since $q=p$ a.e. on $C$.
+By \e{x14} the error in using \e{x15} to bound $\int\phi\,d\mu_\delta$
+is at most $C_\phi/N$, uniformly in $\delta$. Letting $N\to\infty$ proves \e{x26}.
+
+\section{Clipping near a Lipschitz boundary}\label{strip}
+
+A fixed interior test misses any cost that moves towards the graph. The strip
+$d<A\delta$ can be evaluated directly from the trace. The issue is to exclude
+a loss in the intermediate region $A\delta<d<r$ as $r\downarrow0$.
+
+\topic{Large discrepancies} We prove \e{x13} by supplementing \e{x26} with a boundary estimate. In the
+next argument one first fixes a positive chord threshold $\kappa_0$, unrelated to the earlier shape
+parameter. For $A$ sufficiently large depending on this threshold,
+\begin{equation}\label{eq:x27}
+ \lim_{r\downarrow0}\limsup_{\delta\downarrow0}\frac1\delta
+ \left|\{A\delta<d<r,\ 0<g<\delta,\ |p-q|\ge\kappa_0\}\right|=0 .
+\end{equation}
+The reason is that a large slope discrepancy at a near contact forces oscillation of the \emph{lower}
+gradient over a ball of radius comparable to $\delta$.
+
+Apply \e{x28} to the polynomial pair at $p$. Fix $L=4/\kappa_0$ (decrease $\kappa_0$ to at most one),
+take $A>16L^2$, and let $h=\delta z,\ |z|\le2L$. Use a distance cutoff equal to one on $A\delta<d<r$,
+vanishing for $d<A\delta/2$ and $d>2r$, with reciprocal-width derivative bounds. All shifts stay in
+$\Omega\cap\{d<3r\}$ for small $\delta$. At the outer transition the derivative error tends to zero for
+fixed $r$ by translation continuity. At the inner transition it tends to zero by \e{x24}. The determinant
+lower bound gives
+\[
+ \limsup_{\delta\downarrow0}\frac1\delta
+ \int_{A\delta<d<r}\!\!\int_{|z|\le2L}
+                |p(x+\delta z)-p(x)|^4 dz\,dx
+       \le C_L M_u(\{0<d<3r\}).
+\]
+One can integrate the error terms first by bounded convergence in $z$, since normalized strip areas are
+bounded. Only the interior measure on the right is used.
+
+At a point of the set in \e{x27} with the gradients defined, put $v=(p(x)-q(x))/|p(x)-q(x)|$. A
+nearest-point cone gives
+\[
+ d(x+L\delta v)\le d(x)+L\delta q(x)\cdot v+ (L\delta)^2/d(x)
+\]
+by the distance Hessian on the chord or the square root inequality. Since $u\le d$ and $L\kappa_0=4$, the
+plane based at $x$ of slope $p(x)$ exceeds $u(x+L\delta v)$ by at least $\delta$. The inner integral in
+the preceding display is therefore at least $c_L>0$. Otherwise rescale to $B_{2L}$ and use the $W^{1,4}$
+Morrey bound for the oscillation of the difference from that plane, which is zero at the base point. This
+proves \e{x27}.
+
+\topic{The inner strip} For every continuous weight $\phi$ on the closure and $A>1$, \e{x24}--\e{x25} give
+\begin{equation}\label{eq:x29}
+ \begin{split}
+ \lim_{\delta\downarrow0}\int_{d<A\delta}\phi\,d\mu_\delta
+       &=\tfrac83\int_{W_{\partial}} \phi\,ds,\\
+ \lim_{\delta\downarrow0}
+  \frac1\delta\int_{\{0<g<\delta,\ d<A\delta\}}\phi\,B\cdot(q-p)\,dx
+       &=-\int_{\partial\Omega}\phi\,B_{\rm in}\cdot\nu\,ds ,
+ \end{split}
+\end{equation}
+where $B=\Psi(q)-\Psi(p)$ for any fixed smooth entropy. Work in chart variables $t=\delta a$. The
+$a$-range is bounded by $A/c$. At correct traces the gradient differences tend to zero in the integrated
+sense regardless of the zero-level indicator. At reversed traces $g/\delta\to 2a/\ell(s)$, so
+$0<a<\ell(s)/2$ contributes, with chord two and $q-p\to2q_0$. Endpoints have parameter measure zero. This
+gives both identities including the surface Jacobian.
+
+\topic{Small discrepancies} In each of finitely many smaller boundary charts fix the proper-arc entropy
+of \sref{contact}. Choose $\kappa_0>0$ small enough that for $|q-p|<\kappa_0$ both states belong to its
+enlarged arc. Then
+\[
+ B\cdot(q-p)\ge |q-p|^4/12
+ \quad\text{for }|q-p|<\kappa_0,\qquad
+ |B\cdot(q-p)|\le C|q-p|^4\quad\text{always}.
+\]
+The interior divergence of $B$ is a finite signed measure by \sref{contact} and \sref{finish}. Take
+nonnegative boundary chart partition weights multiplied by a Lipschitz cutoff equal to one on $d<r$, zero
+for $d>2r$, denoting one product by $\phi_r$. Formula \e{gauss} gives
+\[
+ \frac1\delta\int_{0<g<\delta}\phi_r B\cdot(q-p)
+   =\int\phi_r\chi_\delta\,d\operatorname{div}B
+       +\int\chi_\delta B\cdot D\phi_r
+       -\int_{\partial\Omega}\phi_r B_{\rm in}\cdot\nu .
+\]
+For fixed $r$ the middle term tends to zero, as $B=0$ almost everywhere on $C$. Subtract the second
+identity of \e{x29}, which cancels the boundary term. On the remaining strip the large discrepancies have
+negligible contribution in the iterated limit by \e{x27}. The small ones have the positive lower bound
+just proved. The first term is bounded by $|\operatorname{div} B|(\{0<d<2r\})$, tending to zero as
+$r\downarrow0$. Summing the finite partition,
+\[
+       \lim_{r\downarrow0}\limsup_{\delta\downarrow0}
+                   \mu_\delta(\{A\delta\le d<r\})=0 .
+\]
+Distance levels have zero area by the eikonal constraint. Applying \e{x26} with cutoffs equal to one on
+$d\ge r$ and using the first identity in \e{x29} proves \e{x13} on the Lipschitz domain. This proof used
+no global bound on $|Dq|$.\qed
+
+\section{Selecting the clipping level}\label{clip}
+
+Take the approximants $v_i$ of Proposition~\ref{dense}, so their wall measures on $\bu$ converge to
+$\lambda$ with no boundary mass. Fix $0<\sigma<1$ and average in $t\in(\sigma\delta,\delta)$ the eikonal
+potentials
+\[
+                     z_{i,t}=\min(d,v_i+t).
+\]
+
+For all sufficiently large $i$ they equal $d$ in a collar of positive width,
+uniformly in this interval of $t$, by uniform convergence of $v_i$ to zero
+on the boundary. Indeed $|v_i|$ is bounded by $\sup_{\partial\Omega}|v_i|+d$
+using a segment to a nearest boundary point.
+Write $g_i=d-v_i$. Coarea and BV gluing on a countable interior exhaustion
+give locally BV gradients for a.e. threshold. The old costs are those of $v_i$
+on $\{g_i>t\}$ and $d$ on $\{g_i<t\}$. Almost every level misses the old
+jump sets up to length zero, by their $\sigma$-finite length, and the
+remaining exceptional points for approximate continuity are length-null.
+On the reduced boundary of the cutting set the new cost is the cube of the
+difference of the two approximate gradients divided by three. Its average
+over the thresholds is therefore
+\begin{equation}\label{eq:x16}
+ \frac1{3(1-\sigma)\delta}
+       \int_{\sigma\delta<g_i<\delta}|Dd-Dv_i|^4\,dx .
+\end{equation}
+One factor of the chord in \e{x16} comes from $|Dg_i|$.
+
+Let $i\to\infty$ first. The old costs are integrated with continuous piecewise linear weights in $g_i$,
+the fractions of thresholds below and above $g_i$. These converge uniformly to the corresponding weights
+in $g$. Use weak convergence of the wall measures and the finite fixed distance measure. In \e{x16} use
+strong gradient convergence and uniform convergence of $g_i$, since $Dg=0$ almost everywhere on the two
+endpoint levels. As $\delta\downarrow0$, the old costs tend to $\lambda(\Omega\setminus C)+J(d;C)$. The
+new cost has limsup at most the right side of \e{x13} divided by $1-\sigma$. Sending $\sigma\downarrow0$
+and using \e{x12} gives exactly the upper bound in Theorem~\ref{dirichlet} for the wall costs.
+
+Select a threshold with cost at most the average plus a vanishing error along a diagonal of these
+choices. The selected potentials converge uniformly to $u$, since $u\le d$, and strongly in gradients by
+equality of unit norms and weak convergence.
+
+In particular there is a sequence of eikonal potentials $z_j$ with locally
+BV gradients, each equal to $d$ on its own interior collar, such that
+\begin{equation}\label{eq:sharpclip}
+ z_j\to u\text{ in }X,\qquad
+ \limsup_j J(z_j;\Omega)\le\lambda(\Omega)+\tfrac83\HH(W_{\partial}).
+\end{equation}
+Each has finite wall cost. It remains to smooth such a potential while
+imposing the two traces exactly.
+
+\section{Summable distance estimates from the fractional trace}\label{fractional}
+
+The distance need not be smooth even arbitrarily close to the boundary.
+A scale-independent BV estimate on each dyadic strip alone would accumulate
+over the strips. We use fractional regularity to gain a positive power of the
+width in the squared translation estimate \e{x32}.
+
+Assume \e{x1}. All constants in the next estimates can depend on the fixed boundary charts and their
+$H^{1/2}$ seminorms. In each graph chart as above and for almost every sufficiently small $t$,
+\begin{equation}\label{eq:x30}
+ \int_I |q(Z(s,t))-q_0(s)|^2 ds\le C t^{1/2}.
+\end{equation}
+Indeed put $e(s,t)=\int_{s-t}^{s+t}|f'(b)-f'(s)|\,db$. On this interval the graph differs from its
+tangent at $s$ by at most $e(s,t)$ at differentiability points. A nearest point has horizontal
+displacement at most $t$, and the foot on the affine tangent line does too. Comparing the two distances
+gives
+$|d(Z(s,t))-t/\ell(s)|\le e(s,t)$. The vector from a nearest graph point to $Z(s,t)$ has scalar product
+with $q_0(s)$ within $e(s,t)$ of $t/\ell(s)$. Therefore $1-q\cdot q_0\le 2e(s,t)/(ct)$. Finally
+\[
+ \int_I e(s,t)\,ds
+ \le (2t|I|)^{1/2}
+     \left(\int_I\int_{|b-s|\le t}|f'(b)-f'(s)|^2\,db\,ds\right)^{1/2}
+ \le C t^{3/2}[f']_{H^{1/2}},
+\]
+using a slightly larger chart interval. This proves \e{x30}.
+
+\topic{Wall mass and variation} We deduce the two collar estimates, for small $r$,
+\begin{equation}\label{eq:x31}
+ J(d;\{0<d<r\})\le C r^{1/4},\qquad
+        |Dq|(\{r/4<d<4r\})\le C .
+\end{equation}
+For the first, integrate the signed proper-arc entropy of \sref{contact} between the graph and a vertical
+translate $t=T$ with $T$ a fixed multiple of $r$ large enough to cover $d<r$ in the smaller chart. Take a
+generic such $T$ in an interval of comparable lengths. Multiply by a nonnegative cutoff in $s$ equal to
+one on the desired interval and compactly supported in the chart. The end fluxes have the same
+area-normal factor $( -f',1)$ with opposite signs. Their difference is bounded by $C T^{1/4}$ by \e{x30}
+and the trace $q_0$. The derivative of the cutoff costs $O(T)$. This proves the first estimate by sign
+and a finite cover, using \e{x24} at the boundary. For the second, the positive absolutely continuous
+Laplacian is at most $C/r$ on a slightly enlarged strip by the upper touching cones, and the singular
+Hessian is nonpositive. The enlarged strip has area $O(r)$. A distance cutoff with derivative $O(1/r)$
+bounds the negative mass by the positive mass plus a constant. The absolutely continuous Hessian has rank
+at most one by the eikonal equation, so the Laplacian estimate bounds the full variation there. This
+proves \e{x31}.
+
+\topic{An increment estimate} For $|h|\le r/16$ we claim
+\begin{equation}\label{eq:x32}
+       \int_{r<d<2r}|q(x+h)-q(x)|^2 dx \le C |h|\, r^{1/12}.
+\end{equation}
+Use \e{x28} for the polynomial pair on $q$ with cutoff one on this strip, supported in $r/2<d<3r$, with
+derivative at most $C/r$. The divergence term is bounded by $C r^{1/4}$ by \e{x31} and local BV. The
+cutoff term has the same bound. To see this, on each smaller chart both points have vertical depths in
+$(0,C r)$. Integrate the comparison with $q_0$ at both base parameters using \e{x30}, giving an $L^1$
+error $O(r^{5/4})$. The translated base parameters differ by the fixed horizontal component of $h$ in
+this chart. For a function $b\in H^{1/2}$,
+\[
+   \int_I |b(s+a)-b(s)|^2\,ds\le C|a|[b]_{H^{1/2}}^2
+\]
+on a smaller interval for small $a$. Insert an intermediate point averaged over the interval from $s$ to
+$s+a$, apply the squared triangle inequality and use the seminorm on the enlarged interval. Apply this to
+$q_0$. Its additional $L^1$ error integrated over the strip is $O(r |h|^{1/2})$. Dividing by $r$ proves
+the cutoff bound. Thus the fourth-power integral of the increment is at most $C |h|r^{1/4}$. Its
+first-power integral is at most $C|h|$ by the second part of \e{x31} and the local BV translation
+estimate. H\"older with powers $2/3$ on the first-power integral and $1/3$ on the fourth-power integral
+proves \e{x32}. The exponent is positive, which is essential for summing over the distance scales.
+
+\section{Diffuse recovery with both traces fixed}\label{recover}
+
+\begin{proof}[Conclusion of the proof of Theorem~\ref{dirichlet}]
+
+Fix an eikonal potential $z$ with locally BV gradient and finite wall mass from the threshold selection
+in \sref{clip}. It equals $d$ on $0<d<r_0$ for some fixed $r_0>0$. We prove the localized diffuse upper
+bound
+\begin{equation}\label{eq:x33}
+          \limsup_{\epsilon\downarrow0}
+                     A_\epsilon^D(z_\epsilon)\le J(z;\Omega),
+           \qquad z_\epsilon\to z\quad\text{in }W^{1,1}.
+\end{equation}
+Take one even nonnegative smooth probability kernel $\rho$ supported in the unit ball. Where $d>\epsilon$
+and the full convolution lies in this collar set $d_\epsilon=\rho_\epsilon*d$. For $r\ge16\epsilon,\
+2r+\epsilon<r_0$,
+\begin{equation}\label{eq:x34}
+ \int_{r<d<2r}\left(\epsilon|D^2d_\epsilon|^2+
+               \epsilon^{-1}(1-|Dd_\epsilon|^2)^2\right)
+ \le C r^{1/12}.
+\end{equation}
+Indeed subtract $q(x)$ under the differentiated convolution and use Cauchy--Schwarz. The variance
+$1-|Dd_\epsilon|^2$ lies in $[0,1]$ and is bounded by the convolution average of $|q(x-\epsilon
+y)-q(x)|^2$. Both energies are bounded after integration by $C/\epsilon$ times the average of the squared
+increments in \e{x32} against a bounded kernel on the unit ball. This proves \e{x34}. Summing on dyadic
+strips from a fixed multiple of $\epsilon$ up to $r_1\ll r_0$ costs at most $C r_1^{1/12}$ by geometric
+summation.
+
+\topic{The transition to the lift} Near the physical boundary use the fixed lift $G$ from
+\sref{admissible}, with $DG$ bounded, $D^2G\in L^2$, trace zero and gradient trace $q_0$. On every
+fixed-width multiple of $\epsilon$, \e{x24} for $q,DG$ gives
+\begin{equation}\label{eq:x35}
+ \int_{0<d<C\epsilon}|q-DG|^2=o(\epsilon),\qquad
+ \int_{0<d<C\epsilon}|d-G|^2=o(\epsilon^3).
+\end{equation}
+For the second inequality integrate the vertical derivative from the common zero graph trace and use the
+first on a slightly wider strip. On $20\epsilon<d<60\epsilon$ the corresponding estimates hold with
+$d_\epsilon,Dd_\epsilon$ in place of $d,q$. For the gradients this follows by \e{x24} for translated
+points. For values use evenness to subtract the affine term in
+\[
+ d_\epsilon(x)-d(x)
+  =-\epsilon\int \rho(y)\int_0^1
+          [q(x-t\epsilon y)-q(x)]\cdot y\,dt\,dy.
+\]
+Jensen and \e{x24} give the required little-oh estimate. Also
+$\epsilon\int_{20\epsilon<d<60\epsilon}|D^2d_\epsilon|^2=o(1)$
+by subtracting $q(x)$ as in \e{x34}.
+
+Choose a smooth scalar cutoff zero for $d\le 24\epsilon$, one for $d\ge 48\epsilon$, with derivatives of
+order $j=1,2$ bounded by $C\epsilon^{-j}$. For instance convolve the indicator of $\{d>36\epsilon\}$ with
+a kernel of radius $\epsilon$, extending the indicator by zero. Blend from $G$ to $d_\epsilon$ using this
+cutoff. It imposes both traces exactly. The second derivative terms from the cutoff have scaled squared
+integrals bounded by
+\[
+ C\epsilon^{-1}\int |DG-Dd_\epsilon|^2
+       + C\epsilon^{-3}\int |G-d_\epsilon|^2=o(1)
+\]
+on the transition. The term from $G$ costs at most $\epsilon\|D^2G\|_2^2$. The blended gradient is
+bounded independently of $\epsilon$, because the potentials are $O(\epsilon)$ there by the zero scalar
+trace and bounded gradients. Its squared distance to $q$ integrates to $o(\epsilon)$ by \e{x35} including
+the derivative-of-cutoff term. Hence the well energy also tends to zero on the whole inner strip. No
+second derivative of the rough distance cutoff is being assumed.
+
+\topic{Matching the interior kernels} Fix a small $r_1<r_0/8$ with $|D(Dz)|(\{d=r_1\})=0$, possible by
+local BV. On $\{d\ge r_1\}$ choose the finite kernels and smooth weights of \sref{kernels} to within a
+prescribed wall-cost error, on a compact interior neighborhood. On the boundary side use the fixed
+$\rho$. Make a smooth transition between the kernel mixtures in a band $|d-r_1|<b$ with $b<r_1/4$. Such
+cutoffs exist by positive separation of the two closed sides. Choose the band after fixing the finite
+list. Its limiting cost by \e{x10} is bounded by a list-dependent constant times gradient variation on
+the closed band, which tends to zero as $b\downarrow0$. Weight derivatives may depend on $b$, since the
+diffuse limit is taken for fixed weights. The default convolution below the band and above the lifted
+strip costs $O(r_1^{1/12})$ by \e{x34}, allowing a final overlapping dyadic strip. The entire operation
+is defined by interior convolutions where their supports fit, and by the lift near the boundary. For
+fixed choices the functions converge strongly in $W^{1,1}$ by local convolution convergence and
+boundedness on the shrinking strip. Send the interior tolerance and $r_1$ to zero diagonally. This proves
+\e{x33}.
+
+Finally apply \e{x33} to each $z_j$ of \e{sharpclip}. For each $j$ choose
+a threshold below which the error in $X$ and the excess over $J(z_j;\Omega)$
+are at most $1/j$. Make the thresholds strictly decreasing to zero and use
+the corresponding recoveries between successive thresholds. This yields
+the clamped $\Gamma$-upper bound for the full family. Together with
+\e{clower} and \e{x1} it proves the theorem.
+\end{proof}
+
+\section{Quantitative compactness}\label{compact}
+
+We turn to Theorem~\ref{selectionthm}. The local determinant argument used in
+\sref{strip} has a global version for gradients before taking the limit.
+
+Put $P=\HH(\partial\Omega)$, $S=|\Omega|$, and extend a gradient by zero to the whole plane, denoting the
+result by $\widetilde p$. There is a numerical constant $C_*$ such that for $E=A_\epsilon(v)<\infty$
+\begin{equation}\label{eq:x17}
+ \|\widetilde {Dv}(\cdot+h)-\widetilde {Dv}\|_{L^4(\mathbb R^2)}^4
+ \le C_*\left\{|h|(E+P)+\sqrt{S\epsilon E}+\epsilon E\right\}.
+\end{equation}
+
+To apply \e{x18} we truncate the fluxes because $p=Dv$ may be unbounded.
+
+Apply \e{x18} to the fields in \e{3} multiplied by a fixed smooth compact radial cutoff equal to one
+around the unit circle, evaluated at $Dv$ and extended by zero. Their suprema are bounded, and the
+divergence variations are $O(E+P)$ by the skew derivative on the circle, Cauchy--Schwarz and the boundary
+trace. In the overlap of translated domains replace each gradient by its unit projection, using an
+arbitrary unit choice at zero. The integrated determinant error is $O(\sqrt{S\epsilon E})$ by Lipschitz
+continuity of the truncated fields and $|p-\hat p|\le|1-|p|^2|$. The region outside the overlap with
+exactly one point in the domain has area at most $P|h|$ by the BV translation inequality. On unit states
+the determinant is at least $(2/9)|\hat p(x+h)-\hat p(x)|^4$ by the chord formula in \sref{lower}.
+Finally $\int |p-\hat p|^4\le\epsilon E$. The elementary bound $|a+b+c|^4\le27(|a|^4+|b|^4+|c|^4)$ now
+gives \e{x17}.
+
+As $\epsilon_i\to0$, bounded energy implies precompactness of the gradients in $L^4$ by the translation
+criterion, since finitely many initial terms have their own translation continuity. Subtract means
+componentwise for free boundary, or use the zero trace in the Dirichlet case. Poincar\'e then yields
+strong $W^{1,4}$ compactness along subsequences. An explicit approximation bound follows for $\Pi_h$,
+averaging zero-extended gradients on squares of side $h$. Jensen's inequality on each square and
+integration over translations in $[-h,h]^2$ give
+\begin{equation}\label{eq:x19}
+ \|\widetilde {Dv}-\Pi_h\widetilde {Dv}\|_4^4
+ \le 4 C_* \big(\sqrt2 h(E+P)+\sqrt{S\epsilon E}+\epsilon E\big).
+\end{equation}
+
+The same bounds with $\epsilon=0$ hold at finite limit energy, by recovery
+and lower semicontinuity of the fourth-power integral under $L^1$ convergence.
+
+\topic{Stronger topologies}
+The same $\Gamma$-limits hold in strong $W^{1,s}(\Omega)$ for every finite
+$s\ge1$, in particular for the exponent $3$ in \cite{ADLM}. The lower bound
+follows by inclusion. The recoveries at finite values can be chosen with a
+uniform gradient bound. In \sref{kernels} each $P_\epsilon$ is an average of unit
+vectors. For each fixed kernel list and partition, decrease the threshold for
+$\epsilon$ until the error in $Dv_\epsilon-P_\epsilon$ is at most one in supremum
+norm. This also applies to the transition between kernel mixtures in \sref{recover}.
+At the physical boundary the bound depends only on the fixed lift and cutoff,
+independently of the width of the collar on which the clipped potential equals $d$.
+These bounds persist under the diagonal choices. Interpolation and the Poincar\'e
+inequality with component means give the assertion.
+
+\section{Zero states and a disk estimate}\label{zero}
+
+At fixed $\epsilon>0$ the free zero states are exactly unit affine functions on each connected component.
+More quantitatively, for a connected domain,
+\[
+ \inf_{|e|=1}\|Dv-e\|_{L^2}
+       \le 2 C_{\rm P}\sqrt{E/\epsilon}
+                    +\sqrt{\epsilon E}.
+\]
+Here $C_{\rm P}$ is the $L^2$ Poincar\'e constant. Subtract the gradient mean, apply Poincar\'e, then
+project that mean onto the circle using the triangle inequality and the well defect.
+
+At the free $\Gamma$-limit the zero set consists exactly of eikonal potentials with all smooth entropy
+productions zero. Necessity follows from \sref{finish}. Conversely the zero measure controls all the
+productions, so \e{13} and \e{x4} give zero cost. Equivalently, on each interior ball the field is either
+a single signed radial field about a point in that ball or has a continuous representative with complete
+straight gradient chords in the ball. The forward implication is the classification in \sref{rigidity}.
+Conversely the continuous case is locally Lipschitz by the line intersection estimate there. In the
+radial case the $1/r$ gradient derivative is integrable and no point divergence occurs, by a circle
+cutoff. Both cases give zero entropy productions by the chain rule. On a convex domain one may apply the
+classification on the entire domain. The free minimizing set thus includes nonaffine functions even
+though every exact positive-parameter zero state is affine.
+
+For a connected domain satisfying \e{x1} a zero state of $\mathcal D$ exists precisely for a disk and is
+its inward distance. Here is a proof without convexity of the domain. The continuous potential vanishes
+on the boundary, is nonconstant, and has a nonzero interior extremum. A continuous unit gradient is
+impossible at that extremum. The local classification gives a signed radial field near it, with center
+the extremum $z$. On each ray every closed segment from $z$ ending strictly before first exit
+lies in a thin open convex tube compactly contained in $\Omega$. In the tube the radial alternative is
+forced by the cluster directions at $z$. Thus $u(z+r e)=u(z)\pm r$ with the same sign on every ray up to
+first exit. The first exit radius is $|u(z)|$ in every direction, so the full sphere is boundary and
+connectedness gives exactly the disk. The wrong sign has positive boundary cost. On a disk the inward
+distance is a unit field potential with one radial singularity and zero cost.
+
+\topic{A quantitative disk estimate}
+In $B_R(0)$ put $r=|x|$, $n=x/r$ and $p_*=-n$. With the center and sign fixed in
+this way, the clamped limit satisfies
+\begin{equation}\label{eq:x20}
+             \int_{B_R}|Du-p_*|^4\,dx\le 3R\,\mathcal D(u).
+\end{equation}
+The constant is sharp. For $u=-d$ both sides are $16\pi R^2$.
+
+The polynomial pair in \e{3} detects the angular error when tested against
+twice the polar angle. Write $n=(\cos\theta,\sin\theta)$, and take
+$\psi=rL(r)(\cos2\theta,\sin2\theta)$ with $\psi(0)=0$. We use $L=1$ and
+$L=\log_+(r/s)=\max(0,\log(r/s))$ for $0<s<R$. Both tests are Lipschitz.
+If $|z|=1$ and $w=z\cdot n$, the double-angle rule gives
+\[
+ \sum_{j=0}^1 D\psi_j\cdot\big(\Phi_{n_j}(z)-\Phi_{n_j}(p_*)\big)
+ =\tfrac43\big[L(1+w)^2(2-w)+rL'(1+w^3)\big].
+\]
+Indeed in the radial frame the two derivatives have factors $L+rL'$ and $2L$,
+and the corresponding components of the fluxes at $z$ are $4w^3/3$ and
+$2w-4w^3/3$. Subtract their values at $w=-1$.
+
+Take $z=Du$ at finite energy. By \e{gauss} the absolute integral of the left
+side is at most $\|\psi\|_\infty\mathcal D(u)$. The reference field has zero
+production and trace $-\nu$, so the boundary difference has exactly the
+variation in Theorem~\ref{dirichlet}. With $L=1$ the integrand is
+$(2-w)|Du-p_*|^4/3$, which proves \e{x20}. With the logarithmic weight,
+$1+w^3\ge 3(1+w)/4$ yields
+\[
+         \int_{B_R}|Du-p_*|^2\,dx
+             \le 4\pi s^2+2R\log(R/s)\mathcal D(u).
+\]
+
+For $p=Dv$, $E=A_\epsilon^D(v)<\infty$, write
+$\beta=(E+\sqrt{\epsilon E})/R$. The boundary contributions of $p$ and $p_*$
+cancel exactly. By \e{7} the total variation of the production pair at $p$
+is bounded by $\sqrt2 E$. Projecting $p$ to a unit vector $\hat p$ in the flux
+integral, with any choice at zero, incurs an error at most
+\[
+ C\|D\psi\|_\infty\int_{B_R}(1+|p|^2)\big|1-|p|^2\big|
+ \le C\|D\psi\|_\infty(R\sqrt{\epsilon E}+\epsilon E).
+\]
+Also $\int|p-\hat p|^2\le\epsilon E$. For $0<\beta<1/2$ choose
+$s=R\sqrt\beta$. Since $\epsilon E/R^2\le\beta^2$ and
+$\|D\psi\|_\infty\le C(1+\log(R/s))$, the same logarithmic test gives
+\[
+ R^{-2}\int_{B_R}|Dv-p_*|^2\,dx\le C\beta(1+|\log\beta|).
+\]
+In particular the left side is bounded by
+$C(\beta^{1/3}+\epsilon E/R^2)$ for all $\beta$, using the unit chord
+bound when $\beta\ge1/2$.
+
+For $0<\epsilon<R$, the trial potential $R-r$ outside $r=\epsilon$, continued by
+$R-\epsilon/2-r^2/(2\epsilon)$ inside, is $C^1$ across the join. Direct integration gives
+\[
+       \min A_\epsilon^D
+       \le 2\pi\epsilon\log(R/\epsilon)+7\pi\epsilon/3.
+\]
+For minimizers this gives $\beta=O((\epsilon/R)\log(R/\epsilon))$ as
+$\epsilon/R\downarrow0$. The logarithmic test therefore bounds the mean squared
+gradient error by $O((\epsilon/R)\log^2(R/\epsilon))$. For a near-minimizer add
+its excess to the trial bound before estimating $\beta$.
+
+\section{Minimizing sequences and separation}\label{minima}
+
+For free data or clamped data satisfying \e{x1} let $\mathcal E$ denote the corresponding limit,
+$a=\min\mathcal E$, and $\mathcal M$ its set of minimizing gradients extended by zero. Fix component
+means in the free case. The limit sublevels are compact in $W^{1,4}$ by \e{x17} and lower semicontinuity.
+There is a finite competitor, affine in the free case and $d$ in the clamped case by \sref{contact}. The
+direct method gives positive-parameter minimizers as well, using the Hessian bound at fixed $\epsilon$,
+compact gradient embedding into $L^4$, and closed traces. The two $\Gamma$ inequalities and compactness
+imply convergence of the minima and that every sequence with vanishing excess has subsequences converging
+strongly in $W^{1,4}$ to minimizers. Every limit minimizer occurs as the limit of such a sequence by
+recovery. In particular for a connected nondisk satisfying \e{x1} the Dirichlet minimum is strictly
+positive.
+
+There is a further characterization of absence of excess. For a strongly converging sequence tending to a
+minimizing potential and with bounded energies, vanishing excess is equivalent to convergence of the full
+diffuse energy measures on the closure to
+\[
+ \lambda\qquad\text{or}\qquad
+ \lambda+\tfrac83\HH\rest W_{\partial}
+\]
+in the free or clamped case respectively. Indeed the proof of the lower bound gives domination of these
+measures by every subsequential limit, using \e{clower} in the second case. Equality of masses then
+forces equality of measures. The converse follows by testing with one.
+
+\topic{A description by continuous tests}
+Consider eikonal potentials with component means fixed in the free case
+and zero scalar trace in the clamped case. In the free case use all pairings
+of $\mu_u$ in \e{3} with smooth compactly supported vector tests in $\Omega$
+of pointwise Euclidean norm at most one. In the clamped case replace these by
+\[
+ -\sum_{j=0,1}\int_\Omega \Phi_{n_j}(Du)\cdot D\psi_j\,dx
+   +\sum_{j=0,1}\int_{\partial\Omega}\psi_j\,\Phi_{n_j}(-\nu)\cdot\nu\,ds ,
+\]
+where $\psi=(\psi_0,\psi_1)$ is smooth and compactly supported in a ball
+containing $\bu$, with $|\psi|\le1$. On the finite class, \e{gauss}
+identifies the measure tested here as the interior pair plus the boundary
+flux difference. The latter has variation $\tfrac83\HH\rest W_{\partial}$ by \e{12}.
+
+Include the zero test. The observables are continuous under strong $X$ convergence
+on the eikonal class, and their supremum equals $\mathcal E$. Indeed for finite
+energy this is the formula for variation just established. If the supremum is
+finite, testing inside $\Omega$ gives $M_u(\Omega)<\infty$. Theorems~\ref{main}
+and~\ref{dirichlet} then give finite energy under the stated hypotheses.
+Thus the polynomial tests alone suffice, also for infinite values.
+
+\topic{Separation on a fixed domain} Take a countable dense list of the tests in the smooth topology on a
+compact exhaustion and let $E_n$ be the maximum of the first $n$ observables including zero. Such a list
+suffices by separability and continuity of each pairing in the test data. Choose any finite $K>a$, for
+instance one more than the above competitor cost. Let $\mathcal K$ consist of normalized unit-gradient
+potentials with the scalar trace if required and satisfying the limit bound \e{x17} with $E=K$ for all
+translations. This is compact by the translation criterion and closedness. Then
+\begin{equation}\label{eq:x21}
+ a=\lim_n\min_{\mathcal K}E_n,\qquad
+ \mathcal M=\{\widetilde{Du}:u\in\mathcal K,\ E_n(u)\le a
+                                      \text{ for every }n\}.
+\end{equation}
+The monotone minima converge by extraction of minimizers on the compact set and testing first at every
+fixed smaller index. For a disconnected domain all mean normalizations and trace restrictions here are
+imposed componentwise.
+
+In particular, put $r_h=(4\sqrt2 C_*h(K+P))^{1/4}$. For each $h,t>0$ restrict $\mathcal K$ to the closed condition
+$\operatorname{dist}_4(\Pi_h\widetilde{Du},\Pi_h\mathcal M)\ge t$.
+On this restriction the increasing minima of the $E_n$ eventually exceed $a$, by \e{x21} and compactness,
+with empty minimum interpreted as infinity. For any such index put $b=\min(K,\min_{\rm
+restriction}E_n)>a$. Then
+\begin{equation}\label{eq:x22}
+ \mathcal E(u)< b
+       \quad\Longrightarrow\quad
+       \operatorname{dist}_4(\widetilde{Du},\mathcal M)
+                                      \le t+2r_h .
+\end{equation}
+Indeed $\mathcal E(u)<b$ puts the normalized $u$ in $\mathcal K$ by \e{x17}
+and excludes the indicated closed restriction since $E_n(u)\le\mathcal E(u)$.
+Apply \e{x19} to $Du$ and to a minimizing gradient whose cell averages are within
+$t$ of those of $Du$. The threshold is variational and domain dependent. This completes the proof of
+Theorem~\ref{selectionthm}.\qed
+
 \section*{Scope of the companion checks}
-The proof is analytic. The companion program checks polynomial and angular identities, model height
-costs and turns, and local formulas for lenses and boundary caps.
-It also tests component counts on finite triangulations, including pairs of functions with four
-disjoint open vertex stars removed.
-These computations neither establish the continuum estimates nor certify the compactness, visibility
-and gluing arguments.
+The proofs are analytic. The companion program checks identities for the fluxes,
+determinants, profiles, signed turns and height costs. It tests finite component counts
+on triangulated disks, including paired functions with four disjoint open vertex stars
+removed. Further checks concern the polygonal turning formula on affine examples,
+the angular matching in Lemma~\ref{pair}, the entropy contraction in \e{x15},
+strip factors in \e{x29}, the oriented tails in the proof of \e{x10} and the
+radial test in \sref{zero}. These tests do not certify the continuum compactness,
+covering, trace, gluing or recovery arguments.
 
 \section*{Acknowledgments}
 AI assistance disclosure: Parts of the proof exploration, verification scripting, and manuscript editing were carried out with assistance from Antigravity and Codex. All mathematical claims, proofs, and verification artifacts were reviewed and are taken full responsibility for by the authors.
@@ -1895,6 +3085,21 @@ C.~De Lellis and F.~Otto,
 \doi{10.1007/s10097-002-0048-7}{Structure of entropy solutions to the eikonal equation},
 J. Eur. Math. Soc. \textbf{5} (2003), no.~2, 107--145.
 
+\bibitem[DMKO]{DMKO}
+A.~DeSimone, S.~M\"uller, R.~V. Kohn and F.~Otto,
+\doi{10.1017/S030821050000113X}{A compactness result in the gradient theory of phase transitions},
+Proc. Roy. Soc. Edinburgh Sect. A \textbf{131} (2001), no.~4, 833--844.
+
+\bibitem[Gey]{Gey}
+G.~Geymonat,
+\doi{10.5802/ambp.232}{Trace theorems for Sobolev spaces on Lipschitz domains. Necessary conditions},
+Ann. Math. Blaise Pascal \textbf{14} (2007), no.~2, 187--197.
+
+\bibitem[GL]{GL}
+F.~Ghiraldin and X.~Lamy,
+\doi{10.1002/cpa.21868}{Optimal Besov differentiability for entropy solutions of the eikonal equation},
+Comm. Pure Appl. Math. \textbf{73} (2020), no.~2, 317--349.
+
 \bibitem[Ign]{Ign}
 R.~Ignat,
 \doi{10.1142/S1793744212300012}{Singularities of divergence-free vector fields with values into $S^1$ or $S^2$. Applications to micromagnetics},
@@ -1913,7 +3118,8 @@ Ann. Sc. Norm. Super. Pisa Cl. Sci. (5) \textbf{1} (2002), no.~1, 187--202.
 \bibitem[Jin]{Jin}
 K.~Jin,
 \href{https://github.com/MColbrook/AIM/blob/main/research/solutions/156-eikonal-entropy-concentration/paper/main.tex}{\emph{Concentration of entropy production for the planar eikonal equation}},
-AIM, problem~156, \href{https://github.com/MColbrook/AIM/pull/207}{pull request~\#207}, opened December 3, 2026, merged December 24, 2026.
+AIM, problem~156, \href{https://github.com/MColbrook/AIM/pull/207}{pull request~\#207}, opened December
+3, 2026, merged December 24, 2026.
 
 \bibitem[JK]{JK}
 W.~Jin and R.~V. Kohn,
@@ -1930,6 +3136,16 @@ X.~Lamy and E.~Marconi,
 \doi{10.4171/RMI/1614}{Rectifiability of entropy productions for weak solutions of the 2D eikonal equation with supercritical regularity},
 Rev. Mat. Iberoam. (2026), published online.
 
+\bibitem[LMV]{LMV}
+X.~Lamy and E.~Marconi,
+\doi{10.2422/2036-2145.202209_012}{Stability of the vortex in micromagnetics and related models},
+Ann. Sc. Norm. Super. Pisa Cl. Sci. (5) \textbf{25} (2024), no.~4, 2051--2100.
+
+\bibitem[Lor]{Lor}
+A.~Lorent,
+\doi{10.1051/cocv/2010102}{A simple proof of the characterization of functions of low Aviles Giga energy on a ball via regularity},
+ESAIM Control Optim. Calc. Var. \textbf{18} (2012), no.~2, 383--400.
+
 \bibitem[LP18]{LP18}
 A.~Lorent and G.~Peng,
 \doi{10.1016/j.anihpc.2017.06.002}{Regularity of the Eikonal equation with two vanishing entropies},
@@ -1939,6 +3155,11 @@ Ann. Inst. H. Poincar\'e C Anal. Non Lin\'eaire \textbf{35} (2018), no.~2, 481--
 A.~Lorent and G.~Peng,
 \doi{10.1512/iumj.2023.72.9394}{Factorization for entropy production of the Eikonal equation and regularity},
 Indiana Univ. Math. J. \textbf{72} (2023), no.~3, 1055--1105.
+
+\bibitem[Mar]{Mar}
+E.~Marconi,
+\doi{10.1007/s00205-021-01704-w}{Characterization of minimizers of Aviles--Giga functionals in special domains},
+Arch. Ration. Mech. Anal. \textbf{242} (2021), no.~2, 1289--1316.
 
 \bibitem[P07]{P07}
 A.~Poliakovsky,
