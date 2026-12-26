@@ -1,0 +1,31 @@
+{
+  "title": "The planar Aviles–Giga Γ-limit with free boundary",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "publication_date": "2026-12-26",
+  "version": "1.0.0",
+  "access_right": "open",
+  "license": "mit",
+  "creators": [
+    {
+      "name": "Peng, Qian",
+      "orcid": "0009-0009-2486-2485"
+    },
+    {
+      "name": "Wu, Peiwei",
+      "orcid": "0009-0008-3096-1669"
+    }
+  ],
+  "description": "<p>On a bounded planar domain with C² boundary, the strong W¹,¹ Γ-limit of the Aviles–Giga energy for scalar potentials with free boundary equals the lower semicontinuous envelope of the cubic jump energy on globally BV unit gradients. At each potential with finite Γ-lower limit, the common value is one third of the integral of the cubed jump amplitude over the approximate jump set of the gradient. It also equals the total variation of the normalized pair of polynomial entropy productions.</p><p>The density theorem constructs exact unit gradients of bounded variation whose potentials converge uniformly and strongly in W¹,¹. Their cubic jump measures converge on the closed domain without boundary excess. Paths parametrized by potential height and a joint count of components for two opposite boundary traces give an interior estimate. Replacing the actual jumps in thin lenses and treating the free boundary by intrinsic distance extensions gives the sharp coefficient.</p>",
+  "keywords": [
+    "Aviles–Giga functional",
+    "Γ-convergence",
+    "calculus of variations",
+    "eikonal equation",
+    "functions of bounded variation",
+    "entropy production",
+    "line energy",
+    "relaxation"
+  ],
+  "language": "eng"
+}
