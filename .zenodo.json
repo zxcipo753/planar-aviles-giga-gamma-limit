@@ -1,0 +1,33 @@
+{
+  "title": "The Aviles–Giga Γ-limit on planar Lipschitz domains with free and clamped boundary conditions",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "publication_date": "2026-12-26",
+  "version": "2.2.0",
+  "access_right": "open",
+  "license": "mit",
+  "creators": [
+    {
+      "name": "Peng, Qian",
+      "orcid": "0009-0009-2486-2485",
+      "affiliations": []
+    },
+    {
+      "name": "Wu, Peiwei",
+      "orcid": "0009-0008-3096-1669",
+      "affiliations": []
+    }
+  ],
+  "description": "<p>On every bounded Lipschitz domain in the plane, the strong W¹,¹ Γ-limit of the Aviles–Giga functional with free boundary is the relaxation of the cubic jump energy on potentials with globally BV unit gradients. At finite energy the value is one third of the integral of the cubed jump amplitude. It equals the variation of the normalized pair of polynomial entropy productions. The approximation uses exact eikonal potentials, and their wall measures converge on the closure without boundary excess.</p><p>For the exact traces v = 0 and ∂νv = −1 the diffuse admissible class is nonempty precisely when the outward unit normal belongs to H¹ᐟ² on the boundary. In that case a zero-trace potential of finite free energy pays an additional 8/3 per unit length where the interior gradient trace points outwards. Otherwise the clamped limit is infinite. A corner with distinct side normals excludes all diffuse competitors.</p><p>The construction combines descent in potential height, signed turning at polygonal approximations to boundary graphs, and clipping to the interior distance. An estimate on dyadic strips permits recovery with both traces fixed. Further results give quantitative compactness, a characterization of the zero states, and convergence of almost minimizers.</p>",
+  "keywords": [
+    "Aviles–Giga functional",
+    "Γ-convergence",
+    "eikonal equation",
+    "bounded variation",
+    "entropy production",
+    "Lipschitz domains",
+    "clamped boundary conditions",
+    "fractional Sobolev spaces"
+  ],
+  "language": "eng"
+}
