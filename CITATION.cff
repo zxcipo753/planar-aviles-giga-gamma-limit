@@ -1,4 +1,5 @@
 cff-version: "1.2.0"
+type: software
 message: "Please cite the preprint when using this work or the companion code."
 title: "The Aviles–Giga Γ-limit on planar Lipschitz domains with free and clamped boundary conditions"
 authors:
@@ -13,9 +14,10 @@ contact:
   - family-names: "Peng"
     given-names: "Qian"
     email: "qianpeng@student.unimelb.edu.au"
-version: "2.0.0"
+version: "2.3.0"
 date-released: "2026-12-26"
 license: "MIT"
+repository-code: "https://github.com/zxcipo753/planar-aviles-giga-gamma-limit"
 preferred-citation:
   type: article
   status: preprint
@@ -30,4 +32,4 @@ preferred-citation:
       orcid: "https://orcid.org/0009-0008-3096-1669"
   year: 2026
   date-published: "2026-12-26"
-  version: "2.0.0"
+  version: "2.3.0"

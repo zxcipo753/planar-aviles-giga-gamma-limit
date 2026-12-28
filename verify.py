@@ -4,13 +4,6 @@
 Requires Python 3 and SymPy. No PDE theorem or infinite covering is
 certified here. A failed check raises even under python -O.
 """
-import os
-
-os.environ["OMP_NUM_THREADS"] = "1"
-os.environ["OPENBLAS_NUM_THREADS"] = "1"
-os.environ["MKL_NUM_THREADS"] = "1"
-os.environ["VECLIB_MAXIMUM_THREADS"] = "1"
-
 from fractions import Fraction as Q
 from itertools import combinations, product
 from math import atan2, ceil, fsum, pi
@@ -63,7 +56,15 @@ def polynomial_flux():
     flux = (phi(*plus)-phi(*minus)).dot(normal)
     zero(flux - (c*c-s*s)*(2*a)**3/3, "normal jump and double angle")
     zero(2*S.integrate(a*a-x*x, (x, -a, a)) - (2*a)**3/3, "profile cost")
-    print("PASS  polynomial entropy, rotations, Hessian determinant and profile")
+    rot45 = S.Matrix(((1,-1),(1,1)))/S.sqrt(2)
+    jump_vector = plus-minus
+    prod = []
+    for basis in (S.eye(2), rot45):
+        delta = basis*(phi(*(basis.T*plus))-phi(*(basis.T*minus)))
+        prod.append(delta.dot(jump_vector))
+    zero(sum(v*v for v in prod)-jump_vector.dot(jump_vector)**4/9,
+         "variation of the polynomial cut measure")
+    print("PASS  polynomial entropy, rotations, cut measure, Hessian determinant and profile")
 
 
 def angular_and_disk():
@@ -257,13 +258,34 @@ def determinant_and_flatness():
     for coord, expected in zip(second, [2*y-4*y**3/3, 2*x-4*x**3/3]):
         zero(coord-expected, "second flux expansion")
     def pair(p):
-        return S.Matrix.hstack(phi(*p), second.subs({x:p[0],y:p[1]}))
+        return S.Matrix.hstack(phi(*p), second.subs({x:p[0],y:p[1]}, simultaneous=True))
     P = rot*S.Matrix((b,a))
     N = rot*S.Matrix((b,-a))
     F = (pair(P)-pair(N)).applyfunc(S.cancel)
     target = S.Rational(32,3)*a**4*(1-2*a*a/3)
     zero(F[0,0]*F[1,1]-F[1,0]*F[0,1]-target, "two-flux determinant")
     zero(target - S.Rational(32,9)*a**4*(1+2*b*b), "positive remainder")
+    # Rotations of both physical columns for arbitrary (not only unit) inputs.
+    P0 = S.Matrix((x, y))
+    C, S2 = c*c-d*d, 2*c*d
+    frame = S.Matrix(((C, -S2), (S2, C)))
+    for v in pair(rot*P0)-rot*pair(P0)*frame.T:
+        zero(v, "off-circle double-angle law")
+    A = S.symbols("A", real=True)
+    plus, minus = S.Matrix((x+A,y)), S.Matrix((x-A,y))
+    delta_pair = pair(plus) - pair(minus)
+    D = 1-x*x-y*y-A*A
+    off = 16*A*A*(D+2*A*A/3)*(1-2*x*x-2*A*A/3)
+    zero(delta_pair.det()-off, "off-circle chord determinant")
+    wells = (1-plus.dot(plus))**2 + (1-minus.dot(minus))**2
+    zero(wells-2*D**2-8*A*A*x*x, "off-circle paired defects")
+    ep = S.symbols("ep", positive=True)
+    scale = ep**S.Rational(3,2)
+    amp = ep/scale
+    zero(scale**2*amp**6-1, "critical sixth moment")
+    zero(scale**2*amp**4-ep, "subcritical fourth moment")
+    zero(ep*scale**2*(amp/scale)**2-1, "Hessian concentration scale")
+    zero(scale**2*amp**4/ep-1, "well concentration scale")
     delta = Q(1,1000)
     require(Q(1,2)-Q(1,20)-2*delta > Q(1,3), "skip drop")
     require(Q(1,2)+Q(1,20)<1, "skip length")
@@ -274,7 +296,7 @@ def determinant_and_flatness():
         require(Q(800,K)<delta/2, "inner scale estimate")
         require(2*a0 < delta/(4*K), "exceptional density separation")
         require(K*delta/(2*K) < delta, "last crossing below R/K")
-    print("PASS  two-flux determinant, positive factor and scale separations")
+    print("PASS  unit and off-circle determinants, critical scaling and scale separations")
 
 
 def kinetic_pair_geometry():
@@ -303,7 +325,7 @@ def kinetic_pair_geometry():
 
 
 def height_charge():
-    """Equations (31a)-(34a), in the variable x=tan(theta)."""
+    """Scalar costs in (25)-(28), (32) and (34), with x=tan(theta)."""
     x, h = S.symbols("x h", positive=True)
     r = S.sqrt(1+x*x)
     b, a = 1/r, x/r
@@ -601,7 +623,8 @@ def coupled_holes():
             require(2*sum_chi<=100+boundary_tv+2*(link_tv+budget),
                     "two-sign integrated turning count")
     require(min(changed,shared,nonzero)>0, "genuine splits, exits and holes")
-    print(f"PASS  {count} exact level intervals on 288 paired PL disks with four holes")
+    require(count==5934, "integrated level count")
+    print(f"PASS  {count} exact level intervals on 288 paired PL disks with four lifted stars")
 
 
 def boundary_caps():
@@ -619,8 +642,13 @@ def boundary_caps():
         b,a = unit(Q(1,2**j))
         k0 = a/8
         require(0<k0<=Q(1,4) and 2*k0*b < a/2, "strict inflow")
-        require(2*(2*k0) <= 4*k0, "horizontal reflection")
         for coord in (Q(0),Q(1,2),Q(3,4),Q(1)):
+            slope = 2*k0*coord
+            reflected = ((1-slope**2)/(1+slope**2), 2*slope/(1+slope**2))
+            require(dot(reflected,reflected)==1, "reflected unit vector")
+            require((reflected[0]-1)**2+reflected[1]**2 <= (4*k0)**2,
+                    "horizontal reflection")
+            require(a-b*slope > a/2, "inward margin at sample")
             require(-k0-k0*coord**2+k0/4 < -k0/2, "dilation margin")
     print("PASS  free-boundary cap derivatives and 320 inflow tests")
 
@@ -637,6 +665,11 @@ def clipping_and_translation():
              f"two polynomial productions, angular match of order {j}")
     c, s = S.cos(t), S.sin(t)
     p, perp = S.Matrix((c, s)), S.Matrix((-s, c))
+    U = S.Matrix(((1,-1),(1,1)))/S.sqrt(2)
+    for frame, coefficient in ((S.eye(2), -4*c*s), (U, 2*(c*c-s*s))):
+        flux = frame*phi(*(frame.T*p))
+        for entry in flux.diff(t) - coefficient*p:
+            zero(S.trigsimp(S.expand(entry)), "polynomial angular coefficient")
     q = S.Matrix((1, 0))
     b = S.Function("b")(t)
     Y = (1-c)*b
@@ -658,7 +691,6 @@ def clipping_and_translation():
     r, eps = S.symbols("r eps", positive=True)
     # Radial test in the frame with n=(1,0).  slope stands for r L'(r).
     w, tang, weight, slope = S.symbols("w tang weight slope", real=True)
-    U = S.Matrix([[1, -1], [1, 1]])/S.sqrt(2)
     z = S.Matrix((w, tang))
     ref = S.Matrix((-1, 0))
     diff0 = phi(*z) - phi(*ref)
@@ -719,11 +751,13 @@ def fejer_and_traces():
 def oriented_tails():
     """Discrete marginal laws test the contraction, not diffuse recovery."""
     laws = count = 0
+    distinct = set()
     for r in range(1, 5):
         for weights in product((1, 2, 4), repeat=r):
             atoms = {sign*(k+1): Q(w, 2*sum(weights))
                      for k,w in enumerate(weights) for sign in (-1,1)}
             laws += 1
+            distinct.add(tuple(atoms.items()))
             for k in range(-r-1, r+1):
                 s = Q(2*k+1, 2)
                 tail = sum((w*((0 < s < z)-(z < s < 0))
@@ -738,7 +772,40 @@ def oriented_tails():
                             "well energy from the oriented tail")
                     count += 1
     require((laws, count) == (120, 3276), "marginal count")
-    print(f"PASS  {count} exact step profiles for {laws} symmetric marginal laws")
+    require(len(distinct)==90, "distinct probability laws")
+    print(f"PASS  {count} exact step profiles for {laws} weight lists ({len(distinct)} distinct laws)")
+
+
+def normal_comparison():
+    """Circle comparison, nonlinear BV weights and local energy splitting."""
+    a, b, D = S.symbols("a b D", real=True)
+    # Lower semicircle in rational coordinates, |a|, |b| < 1.
+    c, s = unit(a)
+    v, u = unit(b)
+    q, e = (u, -v), (s, -c)
+    m = s/c
+    gap = (q[0]-e[0], q[1]-e[1])
+    zero(D*(gap[1]-m*gap[0])-D*dot(gap, gap)/(2*c),
+         "normal comparison at two points of the same circle")
+    x, y = S.symbols("x y", real=True)
+    A = S.Matrix((x, y))
+    for k in (1, 2, 3):
+        # Derivative divided by |z-e|^(k-1) away from the center.
+        M = S.eye(2)+(k-1)*A*A.T/(x*x+y*y)
+        for vec, eig in ((A,k), (S.Matrix((-y,x)),1)):
+            for item in M*vec-eig*vec:
+                zero(item, "radial and tangential eigenvalues")
+    r, t = S.symbols("r t", positive=True)
+    zero((r+t)**2-(r-t)**2-4*r*t, "local energy splitting")
+    zero((r*a+t*b)**2 - (r+t)*(r*a*a+t*b*b) + r*t*(a-b)**2,
+         "weighted variance")
+    require(Q(1,64)+Q(1,16)<Q(1,12)<Q(1,8)<Q(1,4), "translated collar balls")
+    # Normalize the width of the perturbation to epsilon^(3/2).
+    z = S.symbols("z", positive=True)
+    zero(3 + z*(-3/z), "supercritical norm exponent")
+    zero(1+3+2*(-3/z-S.Rational(3,2))-(1-6/z), "bending exponent")
+    zero(3-1-12/z-(2-12/z), "potential exponent")
+    print("PASS  tangent-ball comparison, variation weights, splitting and concentration scales")
 
 
 def polygonal_graphs():
@@ -796,5 +863,6 @@ if __name__ == "__main__":
     clipping_and_translation()
     fejer_and_traces()
     oriented_tails()
+    normal_comparison()
     polygonal_graphs()
     print("EXIT 0  Symbolic and finite checks passed. The analytic proof is not machine-certified.")
