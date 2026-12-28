@@ -3031,8 +3031,7 @@ $t$ of those of $Du$. The threshold is variational and domain dependent. This co
 Theorem~\ref{selectionthm}.\qed
 
 \section*{Scope of the companion checks}
-\subsection*{Symbolic and finite checks}
-The companion program checks identities for the fluxes,
+The proofs are analytic. The companion program checks identities for the fluxes,
 determinants, profiles, signed turns and height costs. It tests finite component counts
 on triangulated disks, including paired functions with four disjoint open vertex stars
 removed. Further checks concern the polygonal turning formula on affine examples,
@@ -3041,70 +3040,8 @@ strip factors in \e{x29}, the oriented tails in the proof of \e{x10} and the
 radial test in \sref{zero}. These tests do not certify the continuum compactness,
 covering, trace, gluing or recovery arguments.
 
-\subsection*{Formalization}
-The Lean~4 companion covers parts of Theorems~\ref{main}--\ref{selectionthm}.
-Its 123 modules contain 722 explicit proofs of theorems and lemmas, including
-116 new proofs. The checked export has 58,048 declarations counting dependencies.
-
-Let $p=Du$ be a unit weak gradient on a bounded open set. Suppose the pair of
-polynomial fluxes in \e{3} has finite dual mass. Without assuming that $p$ is
-in BV, Lean proves the open-set bound of Lemma~\ref{pair} for dual variations
-defined by compactly supported $C^1$ tests. One finite measure represents the
-paired mass. The dual variation of each smooth entropy has a bounded
-nonnegative density with respect to this measure.
-
-For two unit states at distance $s$ with equal tangential components, the norm
-of the pair of normal flux jumps is $j(s)=s^3/3$. At each $\epsilon>0$ this
-is the attained minimum of the one-dimensional wall energy over $C^1$ profiles
-with limits $-s/2$ and $s/2$ and a finite limiting energy on $[-R,R]$ as
-$R\to\infty$.
-
-In the lens of \sref{lens}, the box estimate assumes active rays from minimizing
-rim points, integrability of the wall and side terms, and the signed Gauss
-identity on a prescribed measurable wall set.
-The lens proof identifies the lower and upper source arcs on the two end faces and bounds deviations of the vertical components from $a$ and $-a$ by $\eta$.
-Set $\eta=r$ with $0<r<1$ and $r\le a$. If the rim error is at most
-$\kappa r^3/16$ and the integral of the chord lengths is at most $K/r$,
-the cubic cost on that set in the box of half-width $1-r$ and half-height
-$\kappa r/2$ differs from $2j(2a)$ by at most $(22+8K/3)r$. The outer joins
-in \e{22} and the treatment of the tips remain analytic.
-
-Lean evaluates signed turning for wedges, saddles and regular fans and derives
-the integrated Euler balance from oriented incidence. On a finite graph,
-suppose that iterating a successor map $S$ takes each vertex to the rim along
-edges. Counting first exits bounds the integral over all levels of the number
-of sublevel components missing the rim. For the two heights $u$ and $-u$
-together the bound is $\sum_i |u(S(i))-u(i)|$.
-
-On a Lipschitz domain with nonempty boundary and $H^{1/2}$ normal, Lean
-proves \e{x32} with exponent $1/4$. For small $r$ and $0<\epsilon\le r/16$,
-the scaled energy of centered moments of $Dd$ on $r<d<2r$ is at most
-$C r^{1/4}$. The averaging law is a probability on the closed unit disk,
-with prescribed bounds on the weight and its first derivatives. Identifying
-the derivative moments with the mollified Hessian in \e{x34} remains analytic.
-
-For the boundary calibration take a Lipschitz atlas with measurable normal
-and write $\sigma=\HH\rest\partial\Omega$. Assume that at $\sigma$-almost
-every point each sequence of positive radii tending to zero has a subsequence
-along which the unit gradient $p$ above converges in mean to one of $\pm\nu$.
-Lean deduces the full strong mean trace $p_{\rm in}$. With exterior state
-$-\nu$, the least finite measure satisfying the interior and signed boundary
-tests is the interior dual measure plus $\tfrac83\,\HH\rest\{p_{\rm in}=+\nu\}$.
-
-The strip calculation for \e{x29} freezes the traces.
-In the rescaled height coordinate $t$, integration uses $d\sigma(x)\,dt$ on $0<t\le B$; on reversed traces the limiting mask selects $0<t<1/2$ almost everywhere.
-The assumed limits of the rescaled gap and distance on this side are $2t$
-and $t$, respectively. Integrating the constant $16/3$ over the selected
-interval gives $8/3$.
-
-The continuum BV structure, the identification $M_u=\lambda$, the descent
-network construction and the full trace and extension theory remain analytic.
-So do the passage of diffuse limits through the tests, diffuse recovery,
-compactness and selection, and the free and clamped $\Gamma$-limit equalities.
-
-\hyphenation{formalization}
 \section*{Acknowledgments}
-AI assistance disclosure: Parts of the proof exploration, verification scripting, Lean 4 formalization, and manuscript editing were carried out with assistance from Antigravity and Codex. All mathematical claims, proofs, and verification artifacts were reviewed and are taken full responsibility for by the authors.
+AI assistance disclosure: Parts of the proof exploration, verification scripting, and manuscript editing were carried out with assistance from Antigravity and Codex. All mathematical claims, proofs, and verification artifacts were reviewed and are taken full responsibility for by the authors.
 
 \begin{thebibliography}{ADLM}
 \bibitem[ADLM]{ADLM}
