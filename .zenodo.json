@@ -3,7 +3,7 @@
   "upload_type": "publication",
   "publication_type": "preprint",
   "publication_date": "2026-12-26",
-  "version": "2.3.0",
+  "version": "2.4.0",
   "access_right": "open",
   "license": "mit",
   "creators": [
@@ -16,7 +16,7 @@
       "orcid": "0009-0008-3096-1669"
     }
   ],
-  "description": "<p>On every bounded Lipschitz domain in the plane, the strong W¹,¹ Γ-limit of the Aviles–Giga functional with free boundary is the relaxation of the cubic jump energy on potentials with globally BV unit gradients. At finite energy the value is one third of the integral of the cubed jump amplitude. It equals the variation of the normalized pair of polynomial entropy productions. The approximation uses exact eikonal potentials, and their wall measures converge on the closure without boundary excess.</p><p>For the exact traces v = 0 and ∂νv = −1 the diffuse admissible class is nonempty precisely when the outward unit normal belongs to H¹ᐟ² on the boundary. In that case a zero-trace potential of finite free energy pays an additional 8/3 per unit length where the interior gradient trace points outwards. Otherwise the clamped limit is infinite. A corner with distinct side normals excludes all diffuse competitors.</p><p>The construction combines descent in potential height, signed turning at polygonal approximations to boundary graphs, and clipping to the interior distance. The averaged cut measures converge on the closure. Weighted variation estimates control the distance gradient in shrinking strips and permit recovery with both traces fixed. At convergence to the limiting energy, the bending and potential terms each carry half of the limiting measure. Almost minimizers with the free additive constants fixed are relatively compact in W¹,⁶. This exponent is sharp.</p>",
+  "description": "<p>On every bounded planar Lipschitz domain we determine the strong W¹,¹ Γ-limits of the Aviles–Giga functional with free and clamped boundary. The free limit is finite precisely when the gradient has unit length almost everywhere and both Jin–Kohn entropy productions are finite measures. Their joint variation is the cubic jump measure, with density one third of the cubed jump amplitude. We recover its mass by exact unit gradients in global BV without boundary excess. The proof uses descent in potential height, a joint count of sublevel components for the two signs of the potential, and signed turning on polygonal graphs.</p><p>The clamped data u = 0 and ∂νu = −1 are attainable precisely when the outward normal ν belongs to H¹ᐟ² on the boundary. Then the limit requires zero trace and adds 8/3 per unit length where the interior gradient trace equals ν. Clipping to the distance realizes this cost, and smoothing in a shrinking collar preserves both traces.</p>",
   "keywords": [
     "Aviles–Giga functional",
     "Γ-convergence",

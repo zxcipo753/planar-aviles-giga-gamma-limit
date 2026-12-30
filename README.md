@@ -3,71 +3,81 @@
 **Qian Peng and Peiwei Wu** · December 26, 2026  
 Correspondence to [Qian Peng](mailto:qianpeng@student.unimelb.edu.au)
 
-[Manuscript](main.pdf) · [LaTeX source](main.tex) · [Companion checks](verify.py) · [Citation](CITATION.cff) · [Checksums](SHA256SUMS.txt)
+[Manuscript source](main.tex) · [Companion checks](verify.py) · [Citation](CITATION.cff) · [Checksums](SHA256SUMS.txt)
 
-The [published edition](https://doi.org/10.5281/zenodo.25703449) precedes this revision. The [concept DOI](https://doi.org/10.5281/zenodo.25659805) links the editions.
+## Release history
+
+**v2.4.0 · 2026-12-30** is a minor revision of v2.3.0. The first release, v1.0.0, and the manuscript are dated 2026-12-26. The [earlier edition](https://doi.org/10.5281/zenodo.25703449) and the [concept DOI](https://doi.org/10.5281/zenodo.25659805) identify the publication history.
+
+The revision groups the proof into three numbered sections. It places zero-production rigidity next to the entropy bounds and states the interior approximation target before constructing paths. At each stage the path is extended to within a vanishing error of the greatest duration still possible. One signed turning argument handles disks and polygonal graphs. One integration formula accounts for the interior and boundary parts of an averaged cut. The statements of the three main theorems are unchanged.
 
 ## Results
 
-Let $\Omega$ be a bounded Lipschitz domain in the plane. The energy of a scalar potential $v\in W^{2,2}(\Omega)$ is
+Let $\Omega$ be a bounded Lipschitz domain in the plane. For $v\in W^{2,2}(\Omega)$ put
 
 $$
-A_\epsilon(v)=\int_\Omega \left(\epsilon |D^2v|^2+
-\epsilon^{-1}(1-|Dv|^2)^2\right)\,dx .
+ A_\epsilon(v)=\int_\Omega\left(\epsilon |D^2v|^2+
+             \epsilon^{-1}(1-|Dv|^2)^2\right)\,dx.
 $$
 
-Both limits use strong $W^{1,1}$ convergence. Section 35 also gives the same limits in strong $W^{1,s}$ for all $1\le s<\infty$.
+Both limits use strong $W^{1,1}$ convergence and also hold in every strong $W^{1,s}$ topology with $1\le s<\infty$.
 
-**Theorem 1 · Free boundary.** The limit is the lower semicontinuous envelope $\bar F$ of the cubic jump energy on potentials with $Du\in BV(\Omega;\mathbb S^1)$. At every $u$ of finite lower energy,
-
-$$
-\bar F(u)=\lambda(\Omega)
-=\frac13\int_{J_{Du}} |(Du)^+-(Du)^-|^3\,d\mathcal H^1=M_u(\Omega).
-$$
-
-Here $M_u$ is the Euclidean variation of the two polynomial entropy productions defined in equation (3). The approximants are exact unit gradients in global BV. Their potentials converge uniformly on the closure and strongly in $W^{1,1}$. Their cubic wall measures converge on the closure without boundary excess. The jump formula requires the finite-energy hypothesis. Sections 3 and 25 show that this hypothesis is equivalent to $|Du|=1$ almost everywhere and $M_u(\Omega)<\infty$.
-
-**Theorem 2 · Clamped boundary.** At each positive parameter impose $v=0$ and $\partial_\nu v=-1$ in the Sobolev trace sense. The admissible class is nonempty exactly when the outward normal belongs to $H^{1/2}(\partial\Omega;\mathbb R^2)$. If this fails, every clamped functional and its limit are identically infinite. If it holds, for zero-trace $u$ of finite free energy the limit is
+**Theorem 1. Free boundary and density.** The limit is the lower semicontinuous envelope $\bar F$ of the cubic wall energy on potentials with globally BV unit gradients. It is finite exactly when $p=Du$ has unit length almost everywhere and both polynomial entropy productions in (3) are finite measures. On this class
 
 $$
-\mathcal D(u)=\lambda(\Omega)+\frac83\mathcal H^1\{x\in\partial\Omega:p_{\rm in}(x)=\nu(x)\}.
+ \bar F(u)=M_u(\Omega)=\lambda(\Omega)
+          =\frac13\int_{J_p}|p^+-p^-|^3\,d\mathcal H^1.
 $$
 
-Here $p_{\rm in}$ is the strong interior mean trace of $Du$. All other potentials have infinite clamped cost. On a square the distance has free energy $8/3$ and the exact clamped class is empty. On a disk the two signs of the distance have zero interior cost, while the negative sign incurs the full boundary penalty.
+Here $M_u$ is the Euclidean variation of the pair. The jump integral alone is not the finiteness criterion. Semialgebraic approximants on neighborhoods of the closure have locally BV unit gradients, converge uniformly on the closure and strongly in $W^{1,1}$, and have wall measures converging on the closure without boundary excess.
 
-**Theorem 3 · Compactness and selection.** A fourth-power translation estimate with error $C\epsilon A_\epsilon(v)$ and the planar sixth-power bound give strong subsequential compactness in $W^{1,s}$ for $1\le s<6$ after fixing free component means. Bounded energy alone permits concentration at $s=6$. Energy convergence to a finite limit value along a convergent sequence of admissible competitors excludes it, and each of the two terms in the energy converges as a measure to half the limiting measure. Almost minimizers are relatively compact at the endpoint. Above the endpoint even free almost minimizers can fail to be compact. The free zero states are characterized by vanishing of all smooth entropy productions. For connected domains the clamped minimum is zero precisely for disks, with the inward distance as unique minimizer. On $B_R$, for finite clamped energy the estimate $\int_{B_R}\left|Du+\frac{x}{|x|}\right|^4\,dx\le 3R\mathcal D(u)$ has equality precisely for the two signs of the distance. In the admissible cases the paper characterizes the limits of almost minimizers and convergence of their energy measures. The separation threshold on general domains depends on the domain.
+**Theorem 2. Clamped boundary.** At every positive parameter the traces $v=0$ and $\partial_\nu v=-1$ are attainable exactly when the outward normal $\nu$ belongs to $H^{1/2}(\partial\Omega;\mathbb R^2)$. If this fails, all clamped functionals and their limit are infinite. Otherwise, for zero-trace potentials of finite free energy,
+
+$$
+ \mathcal D(u)=\lambda(\Omega)+\frac83\mathcal H^1
+   \{x\in\partial\Omega:p_{\rm in}(x)=\nu(x)\},
+$$
+
+where $p_{\rm in}$ is the strong interior mean trace. Every other potential has infinite clamped cost. The unit square has distance energy $8/3$ with free boundary and an empty clamped class. On a disk the two signs of the distance have zero interior cost, but the negative distance pays along the entire circle.
+
+**Theorem 3. Compactness and selection.** The fourth-power translation estimate has error $C\epsilon A_\epsilon(v)$. Bounded energy gives subsequential compactness in $W^{1,s}$ for $1\le s<6$ after fixing free component means. Concentration can occur at six. Along an admissible sequence converging in $W^{1,1}$, convergence of energies to the finite limit value gives strong $W^{1,6}$ convergence and local equipartition of the limiting measure between bending and potential energy. Almost minimizers are compact at six. Even free almost minimizers can lose compactness above six.
+
+The final part characterizes free zero states, limits of almost minimizers, their energy measures and separation on a fixed domain. For connected domains the clamped minimum vanishes precisely on disks, where the inward distance is the unique minimizer. On $B_R$ the sharp inequality $\int_{B_R}\left|Du+\frac{x}{|x|}\right|^4\,dx\le 3R\mathcal D(u)$ has equality precisely for the two signs of the distance.
 
 ## Reading the proof
 
-| Sections | Main argument |
+| Section | Main argument |
 | --- | --- |
-| 1–5 | Statements, entropy bounds, jump differentiation and the cost of local filling |
-| 6–10 | Cone extensions, arc traces, disk estimates and replacement at a jump |
-| 11–16 | Interior comparison, descent in potential height and finite sets of sources |
-| 17–20 | Turning and component counts for opposite signs, followed by interior exhaustion |
-| 21–25 | One-sided boundary traces, signed turning on polygonal graphs, global density and free recovery |
-| 26–29 | Trace admissibility, the clamped lower bound and contact with the distance |
-| 30–34 | The limiting averaged cut measure, estimates on shrinking strips and recovery with both traces fixed |
-| 35–37 | Quantitative compactness, zero states, the disk estimate and selection |
+| 1.1–1.4 | Two polynomial entropies give the necessary measure bounds. Differentiation identifies the jump part. Zero-production rigidity controls blow-ups. |
+| 2.1–2.5 | Proposition 7 gives one sequence for every interior compact set. Height intervals charge convex folds. Lemmas 9 and 10 pass from paths to a finite family of sources. |
+| 2.6–2.8 | Lemma 11 compares turning with the Laplacian. Pairing opposite sublevels leaves half the crossing count and cancels the boundary variation on each test circle. |
+| 2.9–2.13 | Disk repairs finish Proposition 7. Inward-pointing lenses recover the sharp cost at individual jumps. |
+| 3.1–3.6 | The trace plane and signed graph turns give free caps of vanishing cost. Proposition 16 yields density on the closure, followed by concentration and diffuse recovery. |
+| 3.7–3.10 | The fractional normal condition gives the trace lift. A reversed normal creates an antipodal jump. The distance supplies the reference gradient for clipping. |
+| 3.11–3.13 | Lemma 18 identifies the averaged cut measure. A chord of length two contributes $2^4/3$ on a strip of normalized width $1/2$, hence $8/3$ per unit length. Coincident distance walls are counted once. |
+| 3.14–3.15 | Tangent balls and weighted variation give $J(d;\{0<d<r\})=o(r)$ and squared translation cost $\lvert h\rvert\,o(r^{1/2})$ on $r<d<2r$ for $\lvert h\rvert\le r/16$. Summation and the lift preserve both traces. |
 
-Lemma 18 gives the limiting measure of the averaged cuts on the closure. In Section 33 a tangent ball and weighted BV estimates yield $J(d;\{0<d<r\})=o(r)$ and a squared translation bound $|h|\,o(r^{1/2})$ for the distance gradient on $r<d<2r$ when $|h|\le r/16$ and $\nu\in H^{1/2}$.
-
-The interior proof uses the pointwise structure theorem of De Lellis and Otto. Section 2 compares the density result with the concentration results stated by [Jin](https://github.com/MColbrook/AIM/pull/207) and [Tan, Wang and Wu](https://arxiv.org/abs/2612.40268). The density argument does not use either concentration result. For the finite-energy criterion, Section 3 adapts the fourth-order estimate and Taylor expansion of Tan, Wang and Wu, Lemmas 2.1–2.2.
+The argument uses the pointwise structure theorem of De Lellis and Otto. Section 1.2 adapts the fourth-order estimate and angular matching of [Tan, Wang and Wu](https://arxiv.org/abs/2612.40268), Lemmas 2.1–2.2. Lemma 5 is their Lemma 2.2 in gradient coordinates. The density proof uses neither their concentration theorem nor that of [Jin](https://github.com/MColbrook/AIM/pull/207).
 
 ## Reproduction
 
-Run the following in the package directory. Verify the files before rebuilding the PDF, since a new build may change PDF metadata.
+Run in this directory with Python 3 and SymPy installed in the active environment. The source checksums cover the distributed files. This revision was checked with Python 3.9.6 and SymPy 1.14.0.
 
 ~~~sh
 shasum -a 256 -c SHA256SUMS.txt
-python3 -I -B -W error verify.py
-tectonic main.tex
+OMP_NUM_THREADS=1 python3 -IB -W error verify.py
 ~~~
 
-The Python checks use the standard library and SymPy. They were tested with Python 3.8.10 and SymPy 1.13.3. The script checks polynomial, angular, profile, height and turning identities, including the angular coefficients and their matching, the off-circle determinant, the norm of the cut flux, the tangent-ball identity, the eigenvalues for the weighted variation estimate, the energy splitting identity, the scaling of concentrated perturbations and both radial tests. Its finite tests include 73,728 signed triangulated disks, 32,768 single-hole configurations and 5,934 level intervals on 288 paired disks with independently raised values on four disjoint open vertex stars. Further checks cover 1,326 rational Fejér cases, 201 tilted graph normals and 3,276 exact step-profile cases for 120 weight lists giving 90 distinct symmetric probability laws. The 504 affine polygonal examples use floating-point arithmetic with an absolute tolerance of 1e-11.
+The script checks polynomial, determinant, angular, height, profile, turning, clipping, tangent-ball, weighted variation, concentration, equipartition and radial identities. The finite tests include 73,728 signed triangulated disks, 32,768 single-hole configurations and 5,934 level intervals on 288 paired disks with four independently raised open vertex stars. They also include 1,326 rational Fejér checks, 201 tilted graph normals and 3,276 step profiles for 120 weight lists giving 90 distinct laws. This revision adds eight symbolic signed turn sums and 96 exact truncated cut averages. The 504 affine polygon tests use floating-point arithmetic with absolute tolerance $10^{-11}$.
 
-The continuum arguments, including the passage to limiting paths, boundary selection, clipping, Sobolev traces and recovery, are analytic. The program checks selected identities and examples and provides no formal certification of the theorems.
+Of 38,148 sector trials, 100 satisfy both sign conditions and trigger the radiality check. For 32 sawtooth slopes the script checks that the horizontal chord displacement exceeds $3a/2$. The $9/32$ check evaluates only the product $(9/8)(1/2)^2$. Auxiliary examples cover 25 rational zigzag grids, 512 gap blocks, 12,810 direction exclusions and 960 ties between sources.
+
+The limiting paths, coverings, traces, clipping and recovery require analytic proofs. The checks do not certify the continuum theorems.
+
+## Author contributions and use of AI
+
+Qian Peng and Peiwei Wu conceived the research program, shaped the mathematical framework and proof strategy, reviewed and revised the manuscript, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, verification scripting, and manuscript drafting.
 
 ## Citation and license
 
-See [CITATION.cff](CITATION.cff) for citation metadata. The manuscript, source and companion code are distributed under the [MIT License](LICENSE).
+See [CITATION.cff](CITATION.cff) for the citation metadata. The manuscript and companion code are distributed under the [MIT License](LICENSE).

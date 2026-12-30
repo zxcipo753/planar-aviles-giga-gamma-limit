@@ -112,7 +112,7 @@ def lenses():
         require(nlegs**2*length2 <= (6/eps)**2, "total length")
         require((4*eps)**2+height**2 < (5*eps)**2, "connector trim")
         require(20*eps < 1, "two cap radii")
-    print("PASS  lens support, interpolation and 25 rational zigzag grids")
+    print("PASS  lens support, interpolation and 25 auxiliary rational zigzag grids")
 
 
 def sawtooth():
@@ -121,16 +121,17 @@ def sawtooth():
     require(Q(63,64)*Q(6,7)-Q(1,16) > Q(3,4), "uniform outward margin")
     require((8+Q(1,8))*Q(16,3) < 48, "disk density constant")
     require(Q(3,2)**3/3 == Q(9,8), "join cost")
-    require(Q(9,8)*Q(1,2)*Q(1,2) == Q(9,32), "interior flux test")
+    require(Q(9,8)*Q(1,2)*Q(1,2) == Q(9,32), "arithmetic product")
     for j in range(4, 36):
         b, a = unit(Q(1, 2**j))
         require(0 < a <= Q(1,8) and b*b+a*a == 1, "two unit states")
-        require(2*a*(b*Q(6,7)-a/2) > a/4, "backward chord crosses walls")
+        require(2*a*(b*Q(6,7)-a/2) > 3*a/2, "horizontal chord displacement")
         for r in (Q(1), a, a**2, Q(1,7)):
             line_count = 1+int(8*r/a)
             upper = line_count * 2*r*(2*a)**3/3
             require(upper <= 48*a*a*r, "cubic density")
-    print("PASS  128 shallow-wall bounds, joining wall >=9/8, inner test >=9/32")
+    print("PASS  128 shallow-wall bounds, 32 horizontal displacements > 3a/2, "
+          "join cost j(3/2) = 9/8, product (9/8)(1/2)^2 = 9/32")
 
 
 def gap_series():
@@ -158,7 +159,7 @@ def gap_series():
         harmonic += Q(1,m)
         require(linear_lb == harmonic/4, "block variation lower bound")
         require(cubic_ub == Q(8,3)*pos, "finite cubic block bound")
-    print("PASS  two gap primitives, tail inequality and 512 exact gap blocks")
+    print("PASS  two gap primitives, tail inequality and 512 auxiliary gap blocks")
 
 
 def paths():
@@ -192,7 +193,7 @@ def paths():
             require((1-b)*dt/c <= Q(3,4)*charge/(xi*c), "large angle charge")
         else:
             require((1-b)*dt/c <= xi**2*dt/c, "small angle charge")
-    print(f"PASS  {n} rational exclusions for descent paths and 49 step charges")
+    print(f"PASS  {n} auxiliary direction exclusions and 49 step charges")
 
 
 def strip_sources():
@@ -242,7 +243,7 @@ def strip_sources():
                 residual = val-b*site
                 require(residual < 0 or residual**2 < x*x+(time-site)**2,
                         "strict comparison with outer sites")
-    print("PASS  weighted hyperbolas, integrated cost and 960 exact source ties")
+    print("PASS  weighted hyperbolas, integrated cost and 960 auxiliary source ties")
 
 
 
@@ -300,7 +301,7 @@ def determinant_and_flatness():
 
 
 def kinetic_pair_geometry():
-    """Algebra of (29a) and the two opposite sectors."""
+    """The two-point determinant inequality and the two opposite sectors."""
     x, y, h, k, a, b = S.symbols("x y h k a b", real=True)
     def det(p, q):
         return p[0]*q[1]-p[1]*q[0]
@@ -310,7 +311,7 @@ def kinetic_pair_geometry():
     zero(det((a*x,a*y),d)*det((b*h,b*k),d)-a*b*det(u,v)**2,
          "common radial sign")
     directions = [unit(Q(i,8)) for i in range(-16,17)] + [(Q(-1), Q(0))]
-    cases = 0
+    trials = guarded = 0
     for p,q in combinations(directions,2):
         # (p-q) rotated by a quarter turn is a strict witness.
         r = (q[1]-p[1],p[0]-q[0])
@@ -318,14 +319,16 @@ def kinetic_pair_geometry():
         for sign in (-1,1):
             z = (r[0]*sign,r[1]*sign)
             for w in directions:
+                trials += 1
                 if det(p,z)*det(w,z)>=0 and det(q,z)*det(w,z)>=0:
+                    guarded += 1
                     require(det(w,z)==0, "sector radial necessity")
-                cases += 1
-    print(f"PASS  radial determinant and {cases} exact sector tests")
+    require((trials, guarded) == (38148, 100), "sector coverage")
+    print(f"PASS  radial determinant, {trials} sector trials, {guarded} guarded radial checks")
 
 
 def height_charge():
-    """Scalar costs in (25)-(28), (32) and (34), with x=tan(theta)."""
+    """The arclength and height costs, with x=tan(theta)."""
     x, h = S.symbols("x h", positive=True)
     r = S.sqrt(1+x*x)
     b, a = 1/r, x/r
@@ -367,7 +370,7 @@ def height_charge():
 
 
 def signed_fans():
-    """Equation (35) for many rays and a saddle with unequal jump sizes."""
+    """The turning identity for many rays and an unequal saddle."""
     t, h, M = S.symbols("t h M", real=True, positive=True)
     a, b = S.sin(h), S.cos(h)
     kx = 2*(a-h*b)
@@ -456,13 +459,13 @@ def component_counts(nbr, mask, rim, marks):
     """A strict PL sign component is captured by its vertices and edges."""
     touching = interior = marked = 0
     while mask:
-        todo = mask & -mask
+        frontier = mask & -mask
         comp = 0
-        while todo:
-            bit = todo & -todo
+        while frontier:
+            bit = frontier & -frontier
             comp |= bit
-            todo ^= bit
-            todo |= nbr[bit.bit_length()-1] & mask & ~comp
+            frontier ^= bit
+            frontier |= nbr[bit.bit_length()-1] & mask & ~comp
         mask ^= comp
         if comp & rim:
             touching += 1
@@ -526,7 +529,7 @@ def finite_topology():
 
 
 def coupled_holes():
-    """PL analogue of (35)-(40). Integrate between all integer breakpoints.
+    """Paired sublevel counts. Integrate between all integer breakpoints.
 
     Four open vertex stars are disjoint. Their centers can be lifted
     independently for either potential. A fixed tree of directed edges
@@ -808,6 +811,37 @@ def normal_comparison():
     print("PASS  tangent-ball comparison, variation weights, splitting and concentration scales")
 
 
+def signed_turns_and_cuts():
+    """Test the endpoint signs in summation by parts and the cut normalization."""
+    M, ref = S.symbols("M ref")
+    for n in range(1, 9):
+        theta = S.symbols(f"theta0:{n+1}")
+        V = S.symbols(f"V0:{n+1}")
+        direct = sum((M-V[j])*(theta[j]-theta[j-1]) for j in range(1, n+1))
+        endpoints = (M-V[n])*(theta[n]-ref) - (M-V[1])*(theta[0]-ref)
+        interior = sum((V[j+1]-V[j])*(theta[j]-ref) for j in range(1, n))
+        zero(direct-endpoints-interior, "signed graph turns with reference angle")
+
+    # On the departing side of a contact fold the gap grows at speed
+    # |q-p| along its unit normal. The two old values agree on the other side.
+    cases = 0
+    for k in range(1, 33):
+        b, a = unit(Q(k, 32))
+        q, p = (b, a), (b, -a)
+        chord = 2*a
+        flux = abs(phi(*q)[1]-phi(*p)[1])
+        require(flux == chord**3/3, "normal flux at contact")
+        for sigma in (Q(1, 8), Q(1, 2), Q(15, 16)):
+            span = 1-sigma  # normalize delta to one
+            width = span/chord
+            require(width*chord**4/(3*span) == flux, "truncated average at contact")
+            if k == 32:
+                require(width == span/2 and flux == Q(8, 3), "reversed trace")
+            cases += 1
+    require(cases == 96, "contact fold count")
+    print(f"PASS  8 symbolic signed turn sums and {cases} exact truncated cut averages")
+
+
 def polygonal_graphs():
     """Affine states on graph boxes, oriented with the region on the left.
 
@@ -864,5 +898,6 @@ if __name__ == "__main__":
     fejer_and_traces()
     oriented_tails()
     normal_comparison()
+    signed_turns_and_cuts()
     polygonal_graphs()
     print("EXIT 0  Symbolic and finite checks passed. The analytic proof is not machine-certified.")
