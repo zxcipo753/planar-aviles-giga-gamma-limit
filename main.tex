@@ -174,6 +174,10 @@ class the condition is equivalent to local $H^{3/2}$ regularity of the graph fun
 It includes every bounded $C^2$ domain and excludes genuine corners.
 On a disk, both signs of the distance have zero interior cost. The inward distance
 has zero clamped cost, while its negative pays $8/3$ along the entire circumference.
+For the recovery we need to control the ridges of the distance $d$ near the boundary.
+Proposition~\ref{collar} proves that the squared jump of $Dd$, divided by $d$,
+is integrable along the ridges under the same fractional trace condition.
+Both powers are sharp.
 
 \begin{theorem}[Compactness and selection]\label{selectionthm}
 Put $P=\HH(\partial\Omega)$ and extend gradients by zero, denoted by a tilde.
@@ -185,7 +189,8 @@ For $E=A_\epsilon(v)<\infty$ and $h\in\R^2$,
 with a numerical constant. For either finite limit energy the estimate holds with that
 energy and $\epsilon=0$. Bounded-energy families as $\epsilon\downarrow0$ are relatively
 compact in $W^{1,s}$ for $1\le s<6$ after fixing the component means in the free case.
-At $s=6$ compactness holds for almost minimizers but can fail at bounded energy.
+With the same normalization, compactness at $s=6$ holds for almost minimizers
+when the minimum is finite, but can fail at bounded energy.
 
 The free limit vanishes exactly on eikonal potentials with all smooth entropy productions zero.
 Equivalently, the gradient has unit length a.e. and in every interior ball it is a signed radial field about a point
@@ -287,6 +292,7 @@ Kaiwen Jin \cite[Theorem~1]{Jin}, in a contribution merged into AIM on December 
 finite production for every $C^{1,1}$ entropy of a divergence-free unit field.
 Tan, Wang and Wu \cite[Theorems~A and~B]{TWW}, submitted on December 24, 2026, assume local
 finiteness for the two Jin--Kohn productions and also give directional increment limits.
+Their Corollary~1.1 relates local Besov and BV regularity to jump sizes.
 For the field $p^\perp=(-p_2,p_1)$ their pair $(A,B)$ satisfies
 \[
     (\Phi_{n_0}(p),\Phi_{n_1}(p))=-4\big(A(p^\perp),B(p^\perp)\big),
@@ -313,6 +319,11 @@ regularity. The disk classification goes back to \cite{JOP}. On the unit disk
 Lorent \cite[Theorem~1.2]{Lor} estimated the gradient of a minimizer with zero
 scalar trace up to sign. Lamy and Marconi \cite{LMV} proved quantitative vortex
 stability for $C^{1,1}$ domains. Our disk estimates fix both center and sign.
+For exact clamped minimizers on a disk, the degree-one Ginzburg--Landau
+results of Chen, Liu, Wei and Yang \cite[Theorem~1.1]{CLWY} and
+Ignat and Nguyen \cite[Theorem~1.1]{IN} give radial symmetry even at
+fixed positive parameter. We explain the reduction in the
+\hyperref[zero]{disk estimates} below.
 On general domains selection leaves uniqueness open at positive minimum.
 
 \section{Two polynomial entropies suffice}\label{entropy}
@@ -1275,8 +1286,10 @@ T_D(u,t)+\sum_i N_i(t),
 where $N_i$ counts level crossings of $u$ on $\partial H_i\cap\bar D$. Exclude endpoint values and
 tangencies of the two circles, choosing test radii generically. Indeed $\partial H_i\cap\bar D$ is
 an arc, a circle or empty. Its strict sublevel portions have at most $1+N_i(t)$ components when
-nonempty. On this set $v=u$. If we formally join all these portions for each $i$, at most $N_i(t)$
-classes are lost. These formal joins suffice for every $u$-connection of marks.
+nonempty. On this set $v=u$. First consider all components of $\{v<t\}$ in $\bar D$,
+including those without marks. Identifying the components incident to these portions
+for each $i$ loses at most $N_i(t)$ classes, hence at most as many marked classes.
+These formal joins suffice for every $u$-connection of marks.
 
 Indeed approximate any strict connecting path by a polygonal one in the
 convex closed disk with the same endpoints and at least half its positive
@@ -2095,7 +2108,13 @@ and using the rectifiable differentiation argument of \sref{jumps} yields
      =\big(\Phi(p^+)-\Phi(p^-)\big)\cdot n_p\,
           \HH\rest J_p ,
 \]
-where $n_p$ points from the minus to the plus side. Concentration follows here from the constructed
+where $n_p$ points from the minus to the plus side. The same formula holds
+for $C^{1,1}$ entropies. Indeed mollify the coefficient $a$ in \e{10}
+on the circle. Its two vanishing first moments are preserved, so the
+resulting smooth entropies, based at a common value, converge uniformly.
+Subtracting the midpoint coefficient on the shorter arc bounds each normal
+flux difference by $\operatorname{Lip}(a)k$ by \e{16}. Thus dominated
+convergence applies by \e{26}. Concentration follows here from the constructed
 BV sequence. We impose no concentration hypothesis on the energy measure $m$
 extracted from the original sequence in \e{5}. Its excess mass over $\lambda$
 may have a diffuse part even when $\lambda=0$.
@@ -2532,9 +2551,15 @@ $p$ has the same approximate value except possibly on $J_p$, a set of zero diffu
 diffuse BV variation ignores length-null sets and countably rectifiable curves. At a point with vanishing
 mean oscillation of $p$, any subsequential unit plane must agree with the touching upper plane, hence
 there is a unique approximate value. In the mollified pairing the convolution of the test times $\Phi(p)$
-therefore converges there to its precise value. No contribution from the complementary part of $D h(q)$
-can migrate onto this set in the limit, since its weak limits are dominated by a constant times the
-variation restricted to the complementary part, by convolution of continuous tests.
+therefore converges there to its precise value. For the restriction $\tau$ of $D h(q)$
+to the complementary set, a nonnegative continuous compactly supported test $\psi$ gives
+\[
+ \left|\int\psi\,\Phi(p)\cdot(\rho_\epsilon*\tau)\,dx\right|
+ \le \|\Phi\|_\infty\int(\check\rho_\epsilon*\psi)\,d|\tau| ,
+ \qquad \check\rho_\epsilon(x)=\rho_\epsilon(-x).
+\]
+Thus every weak limit of this part is dominated by $\|\Phi\|_\infty|\tau|$
+and contributes nothing on the set under consideration.
 
 The diffuse chain rule pairs the first angular derivative of $B_N$ with
 the angle derivative of $q$. Indeed the diffuse derivative of $q$ has the form
@@ -2715,124 +2740,291 @@ Each has finite wall cost. It remains to smooth such a potential while
 imposing the two traces exactly.
 
 \subsection{Summable distance estimates from the fractional trace}\label{fractional}
-The distance may have ridges arbitrarily close to the boundary. A bound
-on the variation of $q=Dd$ on each dyadic strip need not be summable.
-We gain a power of the width by measuring variation relative to a
-different constant normal on each ball. Two ingredients make this possible.
-The interior tangent ball compares its normal with a local average of
-the graph slope. Semiconcavity then converts the mean error into a
-weighted variation bound.
+Two nearby points can have widely separated nearest points on the graph.
+The interval between those nearest points then records a change of slope.
+The key to summing these changes is their order on a horizontal slice.
+Throughout this subsection $q=Dd$ and $[q]=q^+-q^-$ on $J_q$.
 
-\topic{Comparison on a ball}
-Assume \e{x1}. For small $r>0$ cover $\{r/4<d<4r\}$ by balls $B$ of
-radius $r/64$ with centers there, separated by $r/64$. Use a maximal
-separated set. There are $O(1/r)$ balls, by the area bound for the
-strip. Each concentric ball $B^*$ of radius $r/8$ lies in a graph
-chart as in \sref{graph}, with room to spare. In that chart take an
-interval $I_B$ centered at the first coordinate of the center, of
-length $20r$. In each chart these intervals have bounded overlap.
-Indeed the centers above any one parameter within horizontal distance
-$10r$ lie within $O(r)$ of the corresponding graph point, by the
-Lipschitz bound and the existence of a nearest point within $4r$.
-Put $m_B=|I_B|^{-1}\int_{I_B} f'$ and $e_B=(m_B,-1)/\sqrt{1+m_B^2}$. We claim
-\begin{equation}\label{eq:x30}
-             \sum_B\int_{B^*}|q-e_B|^2\,dx=o(r^2).
+\begin{proposition}[Sharp collar estimates]\label{collar}
+Assume \e{x1}. Then
+\begin{equation}\label{eq:ridge}
+        \int_{J_q}\frac{|[q]|^2}{d}\,d\HH<\infty .
 \end{equation}
-
-Fix $B$ and abbreviate $m=m_B$, $e=e_B$, $I=I_B$. At a point $x$ of
-differentiability in $B^*$ let $D=d(x)$ and let $(b,f(b))=x-Dq(x)$.
-Compare this point with $x-De$ on the same circle. Since the open ball
-of radius $D$ about $x$ is interior, for $s=x_1-De_1$ we have
-$f(s)\ge x_2-De_2$. Both $s,b$ belong to $I$. As $s-b=D(q_1-e_1)$,
-\[
- \tfrac12 D|q-e|^2
- \le D\big(q_2-e_2-m(q_1-e_1)\big)
- \le f(s)-f(b)-m(s-b)
- \le |s-b|\,\mathcal M_I(f'-m)(s).
-\]
-Here $\mathcal M_I$ is the uncentered Hardy--Littlewood maximal operator
-on the interval. The first inequality follows from
-$(-m,1)=-\sqrt{1+m^2}\,e$. At fixed $x_2$ the map $x_1\mapsto s$ is bi-Lipschitz
-since $|e_1|$ is bounded away from one and $d$ is $1$-Lipschitz.
-This change of variables avoids any regularity assumption on the
-nearest point projection.
-Thus $|q-e|\le 2\mathcal M_I(f'-m)(s)$ and the $L^2$ maximal inequality
-on horizontal slices gives
-\[
- \int_{B^*}|q-e|^2\,dx
- \le C r\int_I |f'-m|^2
- \le C r^2\int_I\int_I\frac{|f'(s)-f'(b)|^2}{|s-b|^2}\,db\,ds.
-\]
-The last step uses the identity for the variance about the average.
-The sum of the double integrals tends to zero by bounded overlap and
-absolute continuity of the fractional integral on $|s-b|\le20r$.
-This proves \e{x30}.
-
-\topic{Comparison at fixed depth}
-For a fixed compact parameter interval $I$ in a chart, a pointwise
-comparison with the tangent gives, for almost every small $t>0$,
-\[
- \int_I |q(Z(s,t))-q_0(s)|^2 ds\le C t^{1/2}.
-\]
-Indeed put $e(s,t)=\int_{s-t}^{s+t}|f'(b)-f'(s)|\,db$. On this interval the graph differs from its
-tangent at $s$ by at most $e(s,t)$ at differentiability points. A nearest point has horizontal
-displacement at most $t$, and the foot on the affine tangent line does too. Comparing the two distances
-gives
-$|d(Z(s,t))-t/\ell(s)|\le e(s,t)$. The vector from a nearest graph point to $Z(s,t)$ has scalar product
-with $q_0(s)$ within $e(s,t)$ of $t/\ell(s)$. Therefore $1-q\cdot q_0\le 2e(s,t)/(ct)$. Finally
-\[
- \int_I e(s,t)\,ds
- \le (2t|I|)^{1/2}
-     \left(\int_I\int_{|b-s|\le t}|f'(b)-f'(s)|^2\,db\,ds\right)^{1/2}
- \le C t^{3/2}[f']_{H^{1/2}},
-\]
-using a slightly larger chart interval.
-
-\topic{Variation relative to a normal}
-Return to the ball $B$ and the constant $e=e_B$.
-For $k=1,2,3$ set $T_k(z)=|z-e|^{k-1}(z-e)$, taking $T_1(z)=z-e$.
-On $B^*$ we have $Dq\le (C/r)\mathrm{Id}\,dx$ as symmetric matrix
-measures by the supporting distance cones. Consequently
-\[
- |D(T_k(q))|\le -k\operatorname{div} T_k(q)
-                  +\frac{C_k}{r}|q-e|^{k-1}\,dx .
-\]
-Indeed $A=DT_k(z)$ has eigenvalues between $w=|z-e|^{k-1}$ and $kw$.
-For a positive semidefinite matrix $H$,
-$|AH|\le kw\operatorname{tr}H\le k\operatorname{tr}(AH)$.
-Apply this to the negative part of the Hessian and use the upper bound
-on the positive part. This proves the diffuse inequality by the BV
-chain rule. At a jump replace $A$ by its average on the segment between
-the traces. This average satisfies the same eigenvalue bounds with
-$w$ averaged on that segment, and the jump Hessian is negative
-semidefinite. Also
-$|T_k(z)-T_k(z')|\ge c_k|z-z'|^k$. Indeed project the integral
-of $A(z'+t(z-z'))(z-z')$ onto the direction of $z-z'$ for $z\ne z'$.
-On at least half the segment the distance to $e$ is at least $|z-z'|/4$.
-
-Test the inequality with a cutoff supported in $B^*$, equal to one
-on the concentric ball $B'$ of radius $r/12$, with derivative bounded
-by $C/r$. Since $|q-e|\le2$, this gives
-\[
- |D(T_k(q))|(B')\le \frac{C}{r}\int_{B^*}|q-e|^{k-1}\,dx .
-\]
-Use $k=1$ for ordinary variation and $k=3$ for the cubic jumps.
-Summation using \e{x30}, followed for the jumps by dyadic summation
-toward the boundary, gives
+In particular, as $r\downarrow0$,
 \begin{equation}\label{eq:x31}
   |Dq|(\{r/4<d<4r\})\le C,\qquad J(d;\{0<d<r\})=o(r).
 \end{equation}
-For $|h|\le r/16$, all segments from $x\in B$ to $x+h$ lie in $B'$.
-With $k=2$ the BV translation inequality bounds
-$\int_B|q(x+h)-q(x)|^2\,dx$ by $C|h|\,|D(T_2(q))|(B')$.
-Summing and applying Cauchy--Schwarz to \e{x30} with
-$\sum_B |B^*|=O(r)$ yields
+Uniformly for $|h|\le r/16$,
 \begin{equation}\label{eq:x32}
-       \int_{r<d<2r}|q(x+h)-q(x)|^2\,dx
-                    \le |h|\,o(r^{1/2}) .
+       \int_{r<d<2r}|q(x+h)-q(x)|^2\,dx\le |h|\,o(r).
 \end{equation}
-The little-oh is uniform in the indicated translations. Only a positive
-power of $r$ will be needed below.
+In \e{ridge} one cannot lower the power of the jump or increase the
+power of the inverse distance. Neither little-oh in \e{x31}--\e{x32}
+admits a bound with $r^{1+\alpha}$ in place of $r$ for any $\alpha>0$,
+even on $C^1$ domains satisfying \e{x1}.
+\end{proposition}
+
+\begin{proof}
+Use finitely many graph charts as in \sref{graph}, with smaller charts
+still covering the boundary. Write $F=f'$ and
+\[
+ \mathcal S(I)=\int_I\int_I\frac{|F(s)-F(t)|^2}{|s-t|^2}\,ds\,dt
+\]
+on a chart interval. Constants may depend on the charts.
+At an interior point $(x,y)$ near the graph let $D=d(x,y)$ and choose
+a nearest point $(b,f(b))$. The vector
+$Q=((x,y)-(b,f(b)))/D$ equals $q$ at differentiability points.
+By \sref{contact}, $-Q_2\ge c>0$. The upper semicircle of the
+interior tangent ball lies below the graph. Its slope at $b$ is
+$m_Q=Q_1/(-Q_2)$, so for a fixed small $c_0>0$
+\begin{equation}\label{eq:supportarc}
+ f(b+v)\ge f(b)+m_Q v-Cv^2/D\qquad (|v|\le c_0D).
+\end{equation}
+At fixed $y$ the feet $b$ are ordered in $x$, for \emph{all} choices.
+Indeed adding the two squared-distance comparisons at $x<x'$ gives
+$(x'-x)(b'-b)\ge0$.
+
+\topic{Separated feet}
+Compare two targets on this horizontal line, at separation $l\ge0$,
+with $r/8\le D,D'\le 5r$. Allow two feet of one target when $l=0$.
+Order them so that $w=b'-b>4l$. Since
+\[
+       D(Q_1-Q'_1)=w-l+(D'-D)Q'_1,\qquad |D'-D|\le l,
+\]
+we have $Q_1-Q'_1\asymp w/r$ and $|Q-Q'|\asymp w/r$. Here and below
+$\asymp$ denotes two inequalities with positive chart constants.
+The slope difference $m_Q-m_{Q'}$ is at least $Q_1-Q'_1$.
+Take the first and last intervals of length $\kappa w$ in $[b,b']$,
+where $\kappa>0$ is fixed sufficiently small, and let $\mathcal R$
+be their Cartesian product in that order. Applying \e{supportarc}
+at the two ends, first forwards and then backwards, gives
+\[
+ \frac{1}{|\mathcal R|}\int_{\mathcal R}(F(s)-F(t))\,ds\,dt
+        \ge m_Q-m_{Q'}-C\kappa w/r\ge c w/r .
+\]
+This uses $w\le l+D+D'$ to stay on both semicircles. Discard pairs
+with $|F(s)-F(t)|<c w/(2r)$. Since $|s-t|\asymp w$, for some $c_1>0$
+\begin{equation}\label{eq:paircharge}
+ |Q-Q'|^2\le C\int_{\mathcal R}
+   \frac{a_r\,|F(s)-F(t)|}{|s-t|^2}
+       \mathbf1_{\{|F(s)-F(t)|\ge c_1 a_r\}}\,ds\,dt,
+ \qquad a_r=\frac{|s-t|}{r}.
+\end{equation}
+In particular the integrand is bounded by a constant times the
+fractional seminorm integrand. Keeping the first power of $a_r$
+will also allow summation over $r$.
+
+\topic{The weighted jump integral}
+At a jump both traces come from nearest points, by passage to the
+limit from differentiability points. For $l=0$ the identity above
+gives $w=D|[q_1]|>0$ for the two ordered feet. The wall normal is parallel to
+$[q]$ and has first component bounded away from zero in absolute value,
+since $Q_2=-\sqrt{1-Q_1^2}$ has bounded derivative on the allowed arc.
+Thus length on the wall is controlled by slicing in $y$, with
+multiplicity. At each $y$ the open intervals between the two feet of
+distinct jumps are disjoint by ordering. Apply \e{paircharge} with $l=0$
+to the jumps with $r\le D<2r$. For $(s,t)\in\mathcal R$ we have
+$|y-f(s)|\le Cr$, since $s$ is within $Cr$ of a foot.
+Summing over the slice and integrating in $dy/r$ therefore bounds
+the contribution to \e{ridge} on this strip in the smaller chart by
+\[
+ C\iint
+ \frac{a_r\,|F(s)-F(t)|}{|s-t|^2}
+       \mathbf1_{\{|F(s)-F(t)|\ge c_1 a_r\}}\,ds\,dt
+\]
+over the chart interval. For each $s\ne t$, the sum of $a_r$ over
+dyadic $r$ passing this test is at most $2|F(s)-F(t)|/c_1$.
+This proves \e{ridge} near the boundary. Local BV suffices elsewhere.
+Since $|[q]|\le2$, the cubic cost on $0<d<r$ is at most $2r/3$ times
+the integral in \e{ridge} there, proving the little-oh in \e{x31}.
+
+\topic{Comparison with one normal}
+Work close enough to the graph that the whole tangent ball is in
+the chart. For an interval $I$ and a fixed $|m|\le\operatorname{Lip} f$, put
+$e=(m,-1)/\sqrt{1+m^2}$ and $s=x-De_1$. Whenever $b,s\in I$,
+comparison with the point $(x,y)-De$ on the same circle gives
+\[
+ \tfrac12D|Q-e|^2
+ \le D\big(Q_2-e_2-m(Q_1-e_1)\big)
+ \le f(s)-f(b)-m(s-b)
+ \le |s-b|\,\mathcal M_I(F-m)(s).
+\]
+Here $\mathcal M_I$ is the uncentered maximal operator on $I$.
+The first inequality follows from $(-m,1)=-\sqrt{1+m^2}\,e$,
+and $s-b=D(Q_1-e_1)$. Thus $|Q-e|\le 2\mathcal M_I(F-m)(s)$.
+At fixed $y$ the map $x\mapsto s$ is bi-Lipschitz because $|e_1|$
+is bounded away from one. The $L^2$ maximal inequality gives
+\begin{equation}\label{eq:horizontal}
+ \int_{\{x:\,b,s\in I\}} |q(x,y)-e|^2\,dx
+           \le C\int_I |F-m|^2 .
+\end{equation}
+We integrate only over targets in the chart where the comparison applies.
+
+Cover $\{r/4<d<4r\}$ by balls $B$ of radius $r/64$ with centers
+there, separated by $r/64$. There are $O(1/r)$ balls by the area bound.
+Each concentric $B^*$ of radius $r/8$ fits in a chart, with
+$r/8\le D\le5r$. Take an interval $I_B$ of length $C_0r$ centered at
+the first coordinate of the center, with $C_0$ a sufficiently large
+fixed chart constant. In each chart these intervals have bounded overlap.
+Indeed centers above any one parameter within horizontal distance $C_0r$
+are within $O(r)$ of the corresponding graph point. With $m$ the average
+of $F$ on $I_B$, denote the resulting normal by $e_B$. By \e{horizontal}
+and the variance identity,
+\begin{equation}\label{eq:x30}
+ \sum_B\int_{B^*}|q-e_B|^2\,dx\,dy
+       \le C r^2\sum_B\mathcal S(I_B)=o(r^2).
+\end{equation}
+The last sum tends to zero by absolute continuity of the fractional
+integral on $|s-t|\le C_0r$.
+
+For completeness, the corresponding variation bound on the concentric
+ball $B'$ of radius $r/12$ is
+\[
+ |D(T_k(q))|(B')\le \frac{C}{r}\int_{B^*}|q-e_B|^{k-1}\,dx\,dy,
+ \qquad T_k(z)=|z-e_B|^{k-1}(z-e_B),\quad k=1,2,3 ,
+\]
+where $T_1(z)=z-e_B$. Indeed $Dq\le (C/r)\mathrm{Id}\,dx\,dy$ by
+the supporting cones. The eigenvalues of $A=DT_k(z)$ lie between
+$w=|z-e_B|^{k-1}$ and $kw$, so $|AH|\le k\operatorname{tr}(AH)$
+for positive semidefinite $H$. Apply this to the negative part of
+the Hessian, averaging $A$ along the chord at jumps. The chain rule gives
+\[
+ |D(T_k(q))|\le -k\operatorname{div} T_k(q)
+                    +(C/r)|q-e_B|^{k-1}\,dx\,dy .
+\]
+Testing with a cutoff for $B'$ proves the bound. Summing for $k=1$
+gives the remaining assertion of \e{x31}. For squared increments the
+$k=2$ bound loses a square root by Cauchy--Schwarz in \e{x30}.
+We can avoid this loss by choosing the comparison interval at the
+scale of the translation.
+
+\topic{Horizontal translations}
+Fix a horizontal slice of $B$ and $0<l\le r/16$.
+Both targets $(x,y),(x+l,y)$ lie in $B^*$. We claim
+\begin{equation}\label{eq:slicebound}
+  \int_{\{x:(x,y)\in B\}}|q(x+l,y)-q(x,y)|^2\,dx
+                  \le C l\,\mathcal S(I_B)
+\end{equation}
+for almost every $y$. For $b'-b>4l$ use \e{paircharge}.
+For fixed $s<t$ the set of $x$ with $b(x)<s<t<b(x+l)$
+has diameter at most $l$ by ordering. Integrating in $x$ proves
+the required bound on this part.
+
+For $b'-b\le4l$, group the pairs by the intervals $[jl,(j+1)l)$
+containing $b$, $j\in\mathbb Z$. Both feet belong to $[jl,(j+5)l]$.
+Put $I=[(j-1)l,(j+6)l]$, let $m$ be the average of $F$ on $I$,
+and set $\sigma^2=|I|^{-1}\int_I |F-m|^2$. For either target,
+applying \e{supportarc} in both directions with $|v|=\kappa l$
+gives
+\[
+     |Q-e|\le C|m_Q-m|\le C(\sigma+l/r).
+\]
+Indeed the two one-sided averages differ from $m$ by at most
+$C\sigma$. Also $|Q-Q'|\le C l/r$ by the identity for $Q_1-Q'_1$.
+
+If $\sigma\ge l/r$, then $|s-b|\le C r\sigma$. The set of first
+targets in this group has horizontal length at most $C r\sigma$
+by the bi-Lipschitz change to $s$. Its contribution is at most
+$C r\sigma(l/r)^2\le C l\sigma^2\le C l\,\mathcal S(I)$.
+If $\sigma<l/r$, both shifted parameters lie in a fixed concentric
+enlargement $I^*$ of $I$, since their displacements from their feet
+are $O(l)$. Apply \e{horizontal} on $I^*$ to both targets with the
+same $m$. The contribution is bounded by
+\[
+ C\int_{I^*}|F-m|^2\le \frac C{|I|}\int_{I^*}\int_I
+             |F(s)-F(t)|^2\,dt\,ds\le C l\,\mathcal S(I^*).
+\]
+The enlarged intervals have bounded overlap and fit in $I_B$ by the
+choice of $C_0$. This proves \e{slicebound}.
+
+Integrating over $y$ and summing over $B$ gives $l\,o(r)$ by
+the same overlap estimate as in \e{x30}. In each chart we can use
+two fixed nonparallel horizontal directions by rotating the chart
+slightly. The rotated graph is still Lipschitz and its slope is in
+$H^{1/2}$ by \e{x1}. For arbitrary $h$ decompose it along these
+directions and subdivide into a bounded number of repeated pairs
+of steps so that every intermediate displacement has length at most
+$r/8$ and each step has length at most $r/16$. This is possible by
+following the segment in equal increments and resolving each increment
+in the two directions. All translated starting points from
+$r<d<2r$ remain in the enlarged strip $r/4<d<4r$, in the working
+chart if we start on a smaller chart. Reverse negative steps and use
+Cauchy--Schwarz for the finite sum. This gives \e{x32}.
+
+\topic{Comparison at fixed depth}
+For a compact parameter interval $I$ in a chart we also have, for
+almost every small $t>0$,
+\[
+ \int_I |q(Z(x,t))-q_0(x)|^2\,dx=o(t).
+\]
+Indeed subdivide into intervals of length $t$, allowing an overlap
+at the end, and enlarge each to an interval $J$ of length $6t$.
+Take $m$ the average of $F$ on $J$. Both $b$ and
+$s(x)=x-d(Z(x,t))e_1$ lie in $J$. Along the graph at depth $t$,
+\[
+       s'=1-e_1(q_1+Fq_2)\ge c>0
+              \quad\text{where } |F-m|<c'
+\]
+for a sufficiently small chart constant $c'$, since $e_1m q_2\le0$.
+The exceptional length is at most $C\int_J|F-m|^2$.
+To use the maximal estimate above on the good part, integrate
+$(\mathcal M_J(F-m))^2(s(x))\,s'(x)$ on the whole subinterval.
+The signed integral is bounded by $\int_J(\mathcal M_J(F-m))^2$
+by taking a primitive. Removing the exceptional part costs at most
+a constant times its length since both factors are bounded.
+This bounds the squared error from $e$ by $C\int_J|F-m|^2$.
+The same bound holds for $q_0-e$ by Lipschitz dependence on the slope.
+Summing gives $o(t)$ as in \e{x30}.
+
+\topic{Sharpness}
+Replace part of a flat boundary, with the domain below it, by disjoint
+smooth indentations. Take $a_n=2^{-n}$, $r_n=2^{-n^2}$ and
+$N_n=\lfloor 4^n/n^2\rfloor$ for all sufficiently large $n$.
+Use $N_n$ centers at scale $n$, with all intervals of radius $5r_n$
+about the centers disjoint across all scales. This fits in a fixed
+segment since $\sum N_n r_n<\infty$. Around each center $c$ put
+\[
+ f(x)=a_n^2 r_n\,\varphi\big((x-c)/(a_n r_n)\big),
+\]
+where $\varphi$ is smooth, supported in $(-3,3)$, zero near zero,
+and $-|s|\le\varphi(s)\le0$ with equality to $-|s|$ for $1\le |s|\le2$.
+Close the domain smoothly away from this segment. The graph is $C^1$
+since the slopes tend uniformly to zero. Its derivative belongs to
+$H^{1/2}$ since each squared seminorm on the line is $O(a_n^2)$
+by scaling, $\sum N_n a_n^2<\infty$, and at most two summands
+contribute to the difference at any pair of points.
+
+Write $a=a_n$, $r=r_n$. At $(c,-t)$ for $5r/4<t<7r/4$ the two feet
+on the tent $-a|x-c|$ have offsets $\pm at/(1+a^2)$.
+They lie strictly inside the straight portions for $n\ge3$.
+Within $|x-c|<5r$ the graph is on or above the tent, which itself
+lies above $-t$ since $5a<5/4$. Points of the graph outside
+this interval are at horizontal distance at least $5r$ from the axis.
+Thus near this segment the distance is
+$( -y-a|x-c|)/\sqrt{1+a^2}$, with jump size $2a/\sqrt{1+a^2}$ and
+$r<d<2r$. For $p>0$ and $\alpha\ge0$ the integral of
+$|[q]|^p/d^{1+\alpha}$ over these walls is bounded below by a
+positive constant times $\sum_n N_n a_n^p r_n^{-\alpha}$.
+This diverges for $p<2$ or $\alpha>0$.
+The cubic cost below $2r_n$ is at least $c_*N_n a_n^3 r_n$.
+Horizontal translations across the segments give, for each such $n$,
+\[
+ \liminf_{l\downarrow0}\frac1l
+   \int_{r_n<d<2r_n}|q(x+l,y)-q(x,y)|^2\,dx\,dy
+       \ge c_* N_n a_n^2 r_n .
+\]
+Here $n$ is fixed before $l\downarrow0$. Since $N_n a_n^2\asymp n^{-2}$
+and $a_n=2^{-n}$, neither lower bound is $O(r_n^{1+\alpha})$ for
+any $\alpha>0$.
+
+The same example rules out a power gain at fixed depth. For
+$4r/3<t<5r/3$ and $|x-c|<\delta ar$, with $\delta$ small and fixed,
+the graph at $x$ is flat. The projections onto the tent lines have
+offsets $(x-c\pm at)/(1+a^2)$ and stay on the straight portions.
+Hence $|q(Z(x,t))-q_0(x)|\ge a/2$ off the axis.
+The squared error on a fixed interval containing all the indentations
+is at least a constant times $N_n a_n^3 r_n$.
+\end{proof}
 
 \subsection{Recovery with both traces fixed}\label{recover}
 On the innermost strip the mean trace controls the transition to the
@@ -2854,14 +3046,24 @@ and the full convolution lies in this collar set $d_\epsilon=\rho_\epsilon*d$. F
 \begin{equation}\label{eq:x34}
  \int_{r<d<2r}\left(\epsilon|D^2d_\epsilon|^2+
                \epsilon^{-1}(1-|Dd_\epsilon|^2)^2\right)
- \le C r^{1/2}.
+ =o(r).
 \end{equation}
 Indeed subtract $q(x)$ under the differentiated convolution and use Cauchy--Schwarz. The variance
 $1-|Dd_\epsilon|^2$ lies in $[0,1]$ and is bounded by the convolution average of $|q(x-\epsilon
 y)-q(x)|^2$. Both energies are bounded after integration by $C/\epsilon$ times the average of the squared
-increments in \e{x32} against a bounded kernel on the unit ball. This proves \e{x34}. Summing on dyadic
-strips from a fixed multiple of $\epsilon$ up to $r_1\ll r_0$ costs at most $C r_1^{1/2}$ by geometric
-summation.
+increments in \e{x32} against a bounded kernel on the unit ball. This proves
+\e{x34} uniformly for $\epsilon\le r/16$ as $r\downarrow0$. Summing on dyadic
+strips from a fixed multiple of $\epsilon$ up to $r_1\ll r_0$ costs $o(r_1)$
+as $r_1\downarrow0$ by geometric summation.
+
+Even the bending term in \e{x34} need not be $O(r^{1+\alpha})$ for
+any $\alpha>0$. On the preceding tents take $r=r_n$ and
+$\epsilon=\delta a_n r_n/4$ with $\delta$ as above and $n$ large.
+At each height $7r/5<-y<8r/5$,
+$\partial_x d_\epsilon$ changes by $2a_n/\sqrt{1+a_n^2}$ in absolute
+value between $c-\epsilon$ and $c+\epsilon$, since the two convolution
+balls lie on opposite affine pieces. Cauchy--Schwarz on this interval
+and integration in $y$ give a total lower bound $c_*N_n a_n^2 r_n$.
 
 \topic{The transition to the lift} Near the physical boundary use the fixed lift $G$ from
 \sref{admissible}, with $DG$ bounded, $D^2G\in L^2$, trace zero and gradient trace $q_0$. On every
@@ -2906,7 +3108,7 @@ cutoffs exist by positive separation of the two closed sides. Choose the band af
 list. Its limiting cost by \e{x10} is bounded by a list-dependent constant times gradient variation on
 the closed band, which tends to zero as $b\downarrow0$. Weight derivatives may depend on $b$, since the
 diffuse limit is taken for fixed weights. The default convolution below the band and above the lifted
-strip costs $O(r_1^{1/2})$ by \e{x34}, allowing a final overlapping dyadic strip. The entire operation
+strip costs $o(r_1)$ by \e{x34}, allowing a final overlapping dyadic strip. The entire operation
 is defined by interior convolutions where their supports fit, and by the lift near the boundary. For
 fixed choices the functions converge strongly in $W^{1,1}$ by local convolution convergence and
 boundedness on the shrinking strip. Send the interior tolerance and $r_1$ to zero diagonally. This proves
@@ -3129,6 +3331,39 @@ $\epsilon/R\downarrow0$. The logarithmic test therefore bounds the mean squared
 gradient error by $O((\epsilon/R)\log^2(R/\epsilon))$. For a near-minimizer add
 its excess to the trial bound before estimating $\beta$.
 
+\topic{Exact minimizers on the disk}
+For $0<\epsilon<R$ the core scale is sharp for the nonnegative radial
+profiles $Dv=-f(r)n$, $f\ge0$, with energy at most the trial bound.
+Put $T^2=\int_0^R(1-f)^2r\,dr$. Dropping the radial derivative and
+using $(1-f^2)^2\ge(1-f)^2$ gives, for $0<s<R$,
+\[
+ \log(R/\epsilon)+7/6
+ \ge \frac{E}{2\pi\epsilon}
+ \ge \int_s^R f^2\,\frac{dr}{r}+\frac{T^2}{\epsilon^2}
+ \ge \log(R/s)-\frac{\sqrt2\,T}{s}+\frac{T^2}{\epsilon^2}.
+\]
+The last step uses $f^2\ge1-2|1-f|$ and Cauchy--Schwarz.
+Taking $s=\epsilon$ and then $s=e^{-2}\epsilon$ gives
+$c\epsilon\le T\le C\epsilon$. Thus $\int_{B_R}|Dv-p_*|^2=2\pi T^2$
+has order $\epsilon^2$ in this class.
+
+The relevance of this class to exact minimizers follows from
+\cite[Theorem~1.1]{CLWY} or \cite[Theorem~1.1]{IN}. Indeed put
+$U(y)=-Dv(Ry)$ on $B_1$ and $\eta=\epsilon/(\sqrt2 R)$. Then
+$U(y)=y$ on the circle and
+\[
+ \frac{A_\epsilon^D(v)}{2\epsilon}
+ =\int_{B_1}\left(\frac{|DU|^2}{2}
+                   +\frac{(1-|U|^2)^2}{4\eta^2}\right)dy .
+\]
+The cited preprints identify the unique minimizer over all vector
+fields with that trace as $g(|y|)y/|y|$ with $g>0$ away from zero.
+It is admissible here since $v(r)=\int_r^R g(s/R)\,ds$ has the required
+traces and its gradient belongs to $H^1$.
+Only this identification uses the vortex results. The preceding
+estimates for arbitrary competitors and the three main theorems
+are independent of them.
+
 \subsection*{Minimizing sequences and separation}\label{minima}
 For free data or clamped data satisfying \e{x1} let $\mathcal E$ denote the corresponding limit,
 $a=\min\mathcal E$, and $\mathcal M$ its set of minimizing gradients extended by zero. Fix component
@@ -3244,7 +3479,8 @@ disjoint open vertex stars. It checks the graph summation by parts symbolically
 and the polygonal turning formula on 504 affine examples with tolerance
 $10^{-11}$. Further checks concern
 the \hyperref[compact]{off-circle determinant expansion},
-the tangent-ball comparison in \sref{fractional},
+the tangent-ball comparison, the ordering identity and the two feet
+in the sharpness example of \sref{fractional},
 the angular matching in Lemma~\ref{pair}, the entropy contraction in \e{x15},
 strip factors in \e{x29}, truncated cut averages in \e{x16},
 the oriented tails in the proof of \e{x10} and the
@@ -3281,6 +3517,11 @@ Proc. Roy. Soc. Edinburgh Sect. A \textbf{126} (1996), no.~5, 923--938.
 P.~Aviles and Y.~Giga,
 \doi{10.1017/S0308210500027438}{On lower semicontinuity of a defect energy obtained by a singular limit of the Ginzburg--Landau type energy for gradient fields},
 Proc. Roy. Soc. Edinburgh Sect. A \textbf{129} (1999), no.~1, 1--17.
+
+\bibitem[CLWY]{CLWY}
+H.-G.~Chen, Y.~Liu, J.~Wei and W.~Yang,
+\emph{On Brezis' open problem 2.2},
+\href{https://arxiv.org/abs/2608.15957}{arXiv:2608.15957}, August 2026.
 
 \bibitem[C06]{C06}
 S.~Conti (joint work with C.~De Lellis),
@@ -3321,6 +3562,11 @@ Confluentes Math. \textbf{4} (2012), no.~3, 1230001, 80~pp.
 R.~Ignat and B.~Merlet,
 \doi{10.1007/s00526-011-0438-3}{Entropy method for line-energies},
 Calc. Var. Partial Differential Equations \textbf{44} (2012), nos.~3--4, 375--418.
+
+\bibitem[IN]{IN}
+R.~Ignat and L.~Nguyen,
+\emph{Global minimality of the degree-one Ginzburg--Landau vortex solution in the unit ball in dimensions $n\ge 2$},
+\href{https://arxiv.org/abs/2609.35398}{arXiv:2609.35398}, September 2026.
 
 \bibitem[JOP]{JOP}
 P.-E.~Jabin, F.~Otto and B.~Perthame,

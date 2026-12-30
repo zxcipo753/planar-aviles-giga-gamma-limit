@@ -811,6 +811,39 @@ def normal_comparison():
     print("PASS  tangent-ball comparison, variation weights, splitting and concentration scales")
 
 
+def collar_geometry():
+    """Algebra for ordered nearest points and the two contacts in one indentation."""
+    x, y, b, B, z, Z, step = S.symbols("x y b B z Z step", real=True)
+    def dist2(X, foot, height):
+        return (X-foot)**2 + (y-height)**2
+    saving = (dist2(x,B,Z)-dist2(x,b,z)
+              + dist2(x+step,b,z)-dist2(x+step,B,Z))
+    zero(saving-2*step*(B-b), "order of horizontal feet")
+    D, D1 = S.symbols("D D1", positive=True)
+    u, v = (x-b)/D, (x+step-B)/D1
+    zero(D*(u-v)-(B-b-step+(D1-D)*v), "separated feet")
+    a, t = S.symbols("a t", positive=True)
+    foot = a*t/(1+a*a)
+    zero(b*b+(t-a*b)**2-t*t/(1+a*a)-(1+a*a)*(b-foot)**2,
+         "nearest point on a tent side")
+    count = 0
+    for n in range(2, 34):
+        slope = Q(1, 2**n)
+        copies = 4**n // (n*n)
+        require(Q(1, 2*n*n) <= copies*slope**2 <= Q(1, n*n), "slope budget")
+        for j in range(20, 29):
+            depth = Q(j, 16)  # in units of the strip width
+            ratio = depth/(1+slope**2)
+            require(1 < ratio < 2, "feet in the straight portions")
+            distance2 = depth*ratio
+            require(1 < distance2 < 4, "ridge in the strip")
+            jump2 = (2*slope*ratio)**2/distance2
+            require(jump2 == 4*slope**2/(1+slope**2), "ridge amplitude")
+            count += 1
+    require(count == 288, "tent samples")
+    print(f"PASS  order of feet, secant identity and {count} rational tent samples")
+
+
 def signed_turns_and_cuts():
     """Test the endpoint signs in summation by parts and the cut normalization."""
     M, ref = S.symbols("M ref")
@@ -898,6 +931,7 @@ if __name__ == "__main__":
     fejer_and_traces()
     oriented_tails()
     normal_comparison()
+    collar_geometry()
     signed_turns_and_cuts()
     polygonal_graphs()
     print("EXIT 0  Symbolic and finite checks passed. The analytic proof is not machine-certified.")

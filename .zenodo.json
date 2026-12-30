@@ -3,7 +3,7 @@
   "upload_type": "publication",
   "publication_type": "preprint",
   "publication_date": "2026-12-26",
-  "version": "2.4.0",
+  "version": "2.4.1",
   "access_right": "open",
   "license": "mit",
   "creators": [
@@ -16,7 +16,7 @@
       "orcid": "0009-0008-3096-1669"
     }
   ],
-  "description": "<p>On every bounded planar Lipschitz domain we determine the strong W¹,¹ Γ-limits of the Aviles–Giga functional with free and clamped boundary. The free limit is finite precisely when the gradient has unit length almost everywhere and both Jin–Kohn entropy productions are finite measures. Their joint variation is the cubic jump measure, with density one third of the cubed jump amplitude. We recover its mass by exact unit gradients in global BV without boundary excess. The proof uses descent in potential height, a joint count of sublevel components for the two signs of the potential, and signed turning on polygonal graphs.</p><p>The clamped data u = 0 and ∂νu = −1 are attainable precisely when the outward normal ν belongs to H¹ᐟ² on the boundary. Then the limit requires zero trace and adds 8/3 per unit length where the interior gradient trace equals ν. Clipping to the distance realizes this cost, and smoothing in a shrinking collar preserves both traces.</p>",
+  "description": "<p>On every bounded planar Lipschitz domain we determine the strong W¹,¹ Γ-limits of the Aviles–Giga functional with free and clamped boundary. The free limit is finite precisely when the gradient has unit length almost everywhere and both Jin–Kohn entropy productions are finite measures. Their joint variation is the cubic jump measure, with density one third of the cubed jump amplitude. We recover its mass by exact unit gradients in global BV without boundary excess. The proof uses descent in potential height, a joint count of sublevel components for the two signs of the potential, and signed turning on polygonal graphs.</p><p>The clamped data u = 0 and ∂νu = −1 are attainable precisely when the outward normal ν belongs to H¹ᐟ² on the boundary. Then the limit requires zero trace and adds 8/3 per unit length where the interior gradient trace equals ν. Clipping to the distance realizes this cost, and smoothing in a shrinking collar preserves both traces.</p><p>Under the same fractional normal condition, the squared jump of the distance gradient divided by the distance is integrable along its jump set. Both powers are sharp. Ordering nearest points on parallel slices also gives a sharp translation estimate for smoothing near the boundary.</p>",
   "keywords": [
     "Aviles–Giga functional",
     "Γ-convergence",
