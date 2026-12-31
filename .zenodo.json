@@ -3,7 +3,7 @@
   "upload_type": "publication",
   "publication_type": "preprint",
   "publication_date": "2026-12-26",
-  "version": "2.4.1",
+  "version": "2.4.2",
   "access_right": "open",
   "license": "mit",
   "creators": [
@@ -27,5 +27,22 @@
     "clamped boundary conditions",
     "fractional Sobolev spaces"
   ],
-  "language": "eng"
+  "language": "eng",
+  "related_identifiers": [
+    {
+      "identifier": "10.5281/zenodo.25659805",
+      "relation": "isVersionOf",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.25791982",
+      "relation": "isNewVersionOf",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "https://github.com/zxcipo753/planar-aviles-giga-gamma-limit",
+      "relation": "isSupplementedBy",
+      "scheme": "url"
+    }
+  ]
 }

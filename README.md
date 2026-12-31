@@ -7,7 +7,7 @@ Correspondence to [Qian Peng](mailto:qianpeng@student.unimelb.edu.au)
 
 ## Publication record
 
-The [archived manuscript](https://doi.org/10.5281/zenodo.25788790) and the [concept DOI](https://doi.org/10.5281/zenodo.25659805) identify the published work. The source here strengthens the distance estimates in Section 3.14 and gives matching examples. The scope of the three main theorems is unchanged.
+The [concept DOI](https://doi.org/10.5281/zenodo.25659805) links all published editions (previous v2.4.1 baseline: [Zenodo 25791982](https://doi.org/10.5281/zenodo.25791982)). The v2.4.2 edition refines exposition and attribution precision while preserving all numbered theorems, lemmas, and propositions verbatim.
 
 ## Results
 
@@ -61,15 +61,15 @@ For inward radial gradients with nonnegative profile and energy at most the disk
 | 2.6–2.8 | Lemma 11 compares turning with the Laplacian. Pairing opposite sublevels leaves half the crossing count and cancels the boundary variation on each test circle. |
 | 2.9–2.13 | Disk repairs finish Proposition 7. Inward-pointing lenses recover the sharp cost at individual jumps. |
 | 3.1–3.6 | The trace plane and signed graph turns give free caps of vanishing cost. Proposition 16 yields density on the closure, followed by concentration and diffuse recovery. |
-| 3.7–3.10 | The fractional normal condition gives the trace lift. A reversed normal creates an antipodal jump. The distance supplies the reference gradient for clipping. |
-| 3.11–3.13 | Lemma 18 identifies the averaged cut measure. A chord of length two contributes $2^4/3$ on a strip of normalized width $1/2$, hence $8/3$ per unit length. Coincident distance walls are counted once. |
-| 3.14–3.15 | Ordered nearest points and tangent balls give $J(d;\{0<d<r\})=o(r)$ and squared translation cost $\lvert h\rvert\,o(r)$ on $r<d<2r$ for $\lvert h\rvert\le r/16$. Summation and the lift preserve both traces. |
+| 4.1–4.4 | The fractional normal condition gives the trace lift. A reversed normal creates an antipodal jump. The distance supplies the reference gradient for clipping. |
+| 4.5–4.7 | Lemma 18 identifies the averaged cut measure. A chord of length two contributes $2^4/3$ on a strip of normalized width $1/2$, hence $8/3$ per unit length. Coincident distance walls are counted once. |
+| 4.8–4.9 | Ordered nearest points and tangent balls give $J(d;\{0<d<r\})=o(r)$ and squared translation cost $\lvert h\rvert\,o(r)$ on $r<d<2r$ for $\lvert h\rvert\le r/16$. Summation and the lift preserve both traces. |
 
 The argument uses the pointwise structure theorem of De Lellis and Otto. Section 1.2 adapts the fourth-order estimate and angular matching of [Tan, Wang and Wu](https://arxiv.org/abs/2612.40268), Lemmas 2.1–2.2. Lemma 5 is their Lemma 2.2 in gradient coordinates. The density proof uses neither their concentration theorem nor that of [Jin](https://github.com/MColbrook/AIM/pull/207).
 
 ## Reproduction
 
-Run in this directory with Python 3 and SymPy installed in the active environment. The checksums cover the six files listed in the manifest. The checks were run with Python 3.9.7 and SymPy 1.14.0.
+Run in this directory with Python 3 and SymPy installed in the active environment. The checksums cover the five files listed in the manifest. The checks were run with Python 3.9.7 and SymPy 1.14.0.
 
 ~~~sh
 shasum -a 256 -c SHA256SUMS.txt
